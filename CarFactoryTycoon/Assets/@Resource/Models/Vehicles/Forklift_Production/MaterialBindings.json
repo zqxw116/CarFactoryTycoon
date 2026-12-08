@@ -1,0 +1,590 @@
+{
+  "source": "Forklift_Production_Normal_Bake_Comparison.blend",
+  "note": "Texture inputs use Unity UV0, linear roughness must be inverted into smoothness for stock URP Lit, scalar colors are linear RGBA",
+  "ground_offset": [
+    0.0,
+    -0.44999998807907104,
+    -0.005279541015625
+  ],
+  "objects": {
+    "Overhead_Guard": {
+      "triangles": 3332,
+      "pivot": [
+        0.0,
+        -0.45,
+        -0.00528
+      ],
+      "bounds": [
+        [
+          -0.006279,
+          0.3455
+        ],
+        [
+          -0.155,
+          0.155
+        ],
+        [
+          0.189582,
+          0.58872
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -0.070809,
+          6.368421
+        ],
+        [
+          -0.070809,
+          6.368421
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Satin coated black steel": 3332
+      }
+    },
+    "tripo_part_0": {
+      "triangles": 3552,
+      "pivot": [
+        0.197219,
+        0.002848,
+        0.327789
+      ],
+      "bounds": [
+        [
+          -0.054935,
+          0.490204
+        ],
+        [
+          -0.168496,
+          0.168596
+        ],
+        [
+          0.048523,
+          0.420143
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -1.668701,
+          12.193499
+        ],
+        [
+          0.0,
+          13.311039
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Safety yellow": 1193,
+        "Forklift finish | Dark molded trim": 568,
+        "Forklift finish | Black steel": 126,
+        "Forklift finish | Safety yellow with slotted fastener": 27,
+        "Forklift finish | Charcoal vinyl": 1251,
+        "Forklift finish | Tread and floor rubber": 61,
+        "Forklift finish | Matte underbody lining": 326
+      }
+    },
+    "tripo_part_1": {
+      "triangles": 2880,
+      "pivot": [
+        -0.050836,
+        0.000801,
+        0.338585
+      ],
+      "bounds": [
+        [
+          -0.103,
+          -0.03
+        ],
+        [
+          -0.113,
+          0.114
+        ],
+        [
+          0.01572,
+          0.605721
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -1.084211,
+          6.43158
+        ],
+        [
+          -1.010526,
+          6.315773
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Satin coated black steel": 2120,
+        "Forklift finish | Dark guide steel": 760
+      }
+    },
+    "tripo_part_2": {
+      "triangles": 1148,
+      "pivot": [
+        -0.014496,
+        -0.137779,
+        0.08297
+      ],
+      "bounds": [
+        [
+          -0.092888,
+          0.063896
+        ],
+        [
+          -0.170181,
+          -0.105377
+        ],
+        [
+          0.000977,
+          0.164963
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -1.4418,
+          5.384731
+        ],
+        [
+          0.117935,
+          5.384732
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Tread and floor rubber": 759,
+        "Forklift finish | Black steel": 389
+      }
+    },
+    "tripo_part_3": {
+      "triangles": 1148,
+      "pivot": [
+        -0.014244,
+        0.137817,
+        0.083023
+      ],
+      "bounds": [
+        [
+          -0.093666,
+          0.065178
+        ],
+        [
+          0.104904,
+          0.170731
+        ],
+        [
+          -0.0,
+          0.166046
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -1.453833,
+          9.698916
+        ],
+        [
+          0.10293,
+          9.698916
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Tread and floor rubber": 763,
+        "Forklift finish | Black steel": 385
+      }
+    },
+    "tripo_part_4": {
+      "triangles": 1148,
+      "pivot": [
+        0.377898,
+        0.142443,
+        0.079205
+      ],
+      "bounds": [
+        [
+          0.304047,
+          0.452423
+        ],
+        [
+          0.112946,
+          0.169571
+        ],
+        [
+          0.00473,
+          0.151947
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          3.573448,
+          9.680795
+        ],
+        [
+          0.174522,
+          9.680795
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Tread and floor rubber": 756,
+        "Forklift finish | Black steel": 392
+      }
+    },
+    "tripo_part_5": {
+      "triangles": 999,
+      "pivot": [
+        -0.137734,
+        0.002643,
+        0.05597
+      ],
+      "bounds": [
+        [
+          -0.490265,
+          -0.013761
+        ],
+        [
+          -0.135574,
+          0.135788
+        ],
+        [
+          -0.001465,
+          0.165451
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -5.160684,
+          6.166189
+        ],
+        [
+          0.040155,
+          6.166189
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Satin coated black steel": 951,
+        "Forklift finish | Worn fork load faces": 48
+      }
+    },
+    "tripo_part_6": {
+      "triangles": 1148,
+      "pivot": [
+        0.378082,
+        -0.141388,
+        0.078247
+      ],
+      "bounds": [
+        [
+          0.305573,
+          0.450592
+        ],
+        [
+          -0.169434,
+          -0.113342
+        ],
+        [
+          0.007477,
+          0.149017
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          2.97449,
+          7.036307
+        ],
+        [
+          0.216739,
+          5.260276
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Tread and floor rubber": 746,
+        "Forklift finish | Black steel": 402
+      }
+    },
+    "tripo_part_7": {
+      "triangles": 616,
+      "pivot": [
+        -0.114606,
+        6.1e-05,
+        0.221582
+      ],
+      "bounds": [
+        [
+          -0.131714,
+          -0.098427
+        ],
+        [
+          -0.139358,
+          0.13945
+        ],
+        [
+          0.167053,
+          0.277805
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -1.374897,
+          6.204738
+        ],
+        [
+          -1.386462,
+          6.153019
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Satin coated black steel": 616
+      }
+    },
+    "tripo_part_8": {
+      "triangles": 404,
+      "pivot": [
+        -0.120178,
+        0.024118,
+        0.133088
+      ],
+      "bounds": [
+        [
+          -0.14006,
+          -0.111229
+        ],
+        [
+          -0.133911,
+          0.134033
+        ],
+        [
+          0.041412,
+          0.162521
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          -1.474321,
+          6.147718
+        ],
+        [
+          0.491493,
+          6.147718
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Satin coated black steel": 404
+      }
+    },
+    "tripo_part_new_0": {
+      "triangles": 516,
+      "pivot": [
+        0.117775,
+        9e-05,
+        0.379209
+      ],
+      "bounds": [
+        [
+          0.062874,
+          0.173187
+        ],
+        [
+          -0.056171,
+          0.05521
+        ],
+        [
+          0.366592,
+          0.390152
+        ]
+      ],
+      "uv_layers": 1,
+      "uv_bounds": [
+        [
+          0.669392,
+          5.143156
+        ],
+        [
+          3.893034,
+          5.277698
+        ]
+      ],
+      "material_triangles": {
+        "Forklift finish | Grippy molded steering rubber": 516
+      }
+    }
+  },
+  "materials": {
+    "Forklift finish | Black steel": {
+      "Base Color": [
+        0.01415928639471531,
+        0.015524769201874733,
+        0.016545282676815987,
+        1.0
+      ],
+      "Metallic": 0.3700000047683716,
+      "Roughness": 0.5,
+      "Normal Strength": 0.14000000059604645,
+      "Normal": {
+        "file": "Textures/Forged_steel_Lengthwise_tool_marks_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Charcoal vinyl": {
+      "Base Color": [
+        0.02006887085735798,
+        0.021736375987529755,
+        0.022975236177444458,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.5799999833106995,
+      "Normal Strength": 0.4000000059604645,
+      "Normal": {
+        "file": "Textures/Vinyl_Fine_pebble_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Dark guide steel": {
+      "Base Color": [
+        0.023482024669647217,
+        0.025041257962584496,
+        0.02638549543917179,
+        1.0
+      ],
+      "Metallic": 0.6200000047683716,
+      "Roughness": 0.49000000953674316,
+      "Normal Strength": 0.10999999940395355,
+      "Normal": {
+        "file": "Textures/Forged_steel_Lengthwise_tool_marks_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Dark molded trim": {
+      "Base Color": [
+        0.020302340388298035,
+        0.021736375987529755,
+        0.022724255919456482,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.550000011920929,
+      "Normal Strength": 0.23999999463558197,
+      "Normal": {
+        "file": "Textures/Vinyl_Fine_pebble_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Grippy molded steering rubber": {
+      "Base Color": [
+        0.01899999938905239,
+        0.019999999552965164,
+        0.020999999716877937,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.6899999976158142,
+      "Normal Strength": 0.47999998927116394,
+      "Normal": {
+        "file": "Textures/Rubber_Fine_molded_grain_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Matte underbody lining": {
+      "Base Color": [
+        0.01415928639471531,
+        0.015524769201874733,
+        0.016545282676815987,
+        1.0
+      ],
+      "Metallic": 0.1899999976158142,
+      "Roughness": 0.6600000262260437,
+      "Normal Strength": 0.04500000178813934,
+      "Normal": {
+        "file": "Textures/Forged_steel_Lengthwise_tool_marks_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Safety yellow": {
+      "Base Color": [
+        0.5870163440704346,
+        0.33034372329711914,
+        0.020774012431502342,
+        1.0
+      ],
+      "Metallic": 0.10000000149011612,
+      "Roughness": 0.4399999976158142,
+      "Normal Strength": 0.30000001192092896,
+      "Normal": {
+        "file": "Textures/Paint_Orange_peel_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Safety yellow with slotted fastener": {
+      "Base Color": [
+        0.5870163440704346,
+        0.33034372329711914,
+        0.020774012431502342,
+        1.0
+      ],
+      "Metallic": 0.10000000149011612,
+      "Roughness": 0.4399999976158142,
+      "Normal Strength": 0.8299999833106995,
+      "Normal": {
+        "file": "Textures/Quarter_panel_Slotted_fastener_and_paint_peel_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Satin coated black steel": {
+      "Base Color": [
+        0.01415928639471531,
+        0.015524769201874733,
+        0.016545282676815987,
+        1.0
+      ],
+      "Metallic": 0.47999998927116394,
+      "Roughness": {
+        "file": "Textures/Coated_steel_Faint_handling_scuff_roughness.png",
+        "color_space": "linear"
+      },
+      "Normal Strength": 0.11999999731779099,
+      "Normal": {
+        "file": "Textures/Forged_steel_Lengthwise_tool_marks_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Tread and floor rubber": {
+      "Base Color": [
+        0.011143718846142292,
+        0.011645430698990822,
+        0.01198708638548851,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.7599999904632568,
+      "Normal Strength": 0.30000001192092896,
+      "Normal": {
+        "file": "Textures/Rubber_Fine_molded_grain_tangent_normal.png",
+        "color_space": "linear"
+      }
+    },
+    "Forklift finish | Worn fork load faces": {
+      "Base Color": {
+        "file": "Textures/Fork_contact_steel_Restrained_wear_color.png",
+        "color_space": "sRGB"
+      },
+      "Metallic": 0.5299999713897705,
+      "Roughness": {
+        "file": "Textures/Fork_contact_steel_Satin_roughness.png",
+        "color_space": "linear"
+      },
+      "Normal Strength": 0.30000001192092896,
+      "Normal": {
+        "file": "Textures/Fork_tops_Forged_longitudinal_tangent_normal.png",
+        "color_space": "linear"
+      }
+    }
+  }
+}

@@ -1,0 +1,860 @@
+{
+  "summary": {
+    "groups": 28,
+    "materials": 71,
+    "triangles": 791906,
+    "textures": 46,
+    "sourceUnmodified": true,
+    "sourceVehicleConveyorWorkersArmsExcluded": true,
+    "optimizedMeshes": "Evaluated v29 active meshes used; forklift5974T per source. Existing optimized rack meshes retained. Runtime LOD switching not baked into game assets.",
+    "meshRenderers": 1329,
+    "roundTripValidated": true,
+    "previewCarsAndScanStatusRemoved": true,
+    "allFBXMarkersVerified": true,
+    "runtimeAllNearTriangles": 777650,
+    "zeroGeometryLODMeshesRemoved": true
+  },
+  "checks": [
+    {
+      "group": "CeilingServices",
+      "triangles": 38612,
+      "renderers": 137,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Pipe_00dae0",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Translucent_Industrial_Skylight_a93c97",
+        "Factory_Warm_Lamp_ccdef5"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "CellFixtures_Lane01",
+      "triangles": 71606,
+      "renderers": 96,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Cell_vent_slots_4a1ce1",
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Rubber_4c7cfb",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Signal_Amber_059b44",
+        "Factory_Signal_Green_35b78e",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "CellFixtures_Lane02",
+      "triangles": 59152,
+      "renderers": 90,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Cell_vent_slots_4a1ce1",
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Rubber_4c7cfb",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Signal_Amber_059b44",
+        "Factory_Signal_Green_35b78e",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "CellFixtures_Lane03",
+      "triangles": 60160,
+      "renderers": 46,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Cell_vent_slots_4a1ce1",
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Rubber_4c7cfb",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Signal_Amber_059b44",
+        "Factory_Signal_Green_35b78e",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "CellFixtures_Lane04",
+      "triangles": 57192,
+      "renderers": 46,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Cell_vent_slots_4a1ce1",
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Rubber_4c7cfb",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Signal_Amber_059b44",
+        "Factory_Signal_Green_35b78e",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "ExteriorYard",
+      "triangles": 10649,
+      "renderers": 93,
+      "removedPreviewMeshes": [
+        {
+          "name": "Staged finished sedan.009",
+          "materials": [
+            "Factory_tripo_node_4145d2e4_04bf_4432_9728_92ccc57a9582_efa66a6"
+          ]
+        },
+        {
+          "name": "Staged finished sedan.012",
+          "materials": [
+            "Factory_tripo_node_4145d2e4_04bf_4432_9728_92ccc57a9582_efa66a6"
+          ]
+        },
+        {
+          "name": "Staged finished sedan.017",
+          "materials": [
+            "Factory_tripo_node_4145d2e4_04bf_4432_9728_92ccc57a9582_efa66a6"
+          ]
+        },
+        {
+          "name": "Tile_ExteriorYard_010",
+          "triangles": 46492,
+          "reason": "Merged preview sedan geometry"
+        },
+        {
+          "name": "Tile_ExteriorYard_016",
+          "triangles": 46492,
+          "reason": "Merged preview sedan geometry"
+        },
+        {
+          "name": "Tile_ExteriorYard_020",
+          "triangles": 46492,
+          "reason": "Merged preview sedan geometry"
+        }
+      ],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Concrete_9a469c",
+        "Factory_Dispatch_annex_silver_cladding_68f04a",
+        "Factory_Dispatch_glazing_756e01",
+        "Factory_Dispatch_markings_navy_blue_d0c91d",
+        "Factory_Galvanized_yard_fixtures_0d195d",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Worn_traffic_white_2313da",
+        "Factory_Yard_weathered_asphalt_645e1f"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "Floor",
+      "triangles": 420,
+      "renderers": 14,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Photo_Concrete_PolyHaven_0570cf",
+        "Factory_Pipe_001_094d4a"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "FloorMarkings",
+      "triangles": 23484,
+      "renderers": 46,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Ochre_001_b55174",
+        "Factory_Ochre_a2c692",
+        "Factory_Steel_Blue_001_ec15e0",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Wall_Cream_001_e5f4cf",
+        "Factory_Wall_Cream_8c287f",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "Forklift_Dock",
+      "triangles": 5974,
+      "renderers": 18,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Logistics_wheel_sidewall_and_stamped_hub_6507d0",
+        "Factory_Logistics_wheel_solid_tread_a9a418",
+        "Factory_UnityWarehouse_truck_Amber_beacon_lens_0180d0",
+        "Factory_UnityWarehouse_truck_Beacon_light_17c5c4",
+        "Factory_UnityWarehouse_truck_Clear_headlight_lens_873c9e",
+        "Factory_UnityWarehouse_truck_Instrument_panel_cf6baf",
+        "Factory_UnityWarehouse_truck_Lamp_reflectors_facab8",
+        "Factory_UnityWarehouse_truck_Mirror_307652",
+        "Factory_UnityWarehouse_truck_Ochre_painted_sheet_metal__a076e5c",
+        "Factory_UnityWarehouse_truck_Paint_tire_and_seat_atlas__04a5ced",
+        "Factory_UnityWarehouse_truck_Paint_tire_and_seat_atlas__552abca",
+        "Factory_UnityWarehouse_truck_Paint_tire_and_seat_atlas_d92471"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "Forklift_Supply",
+      "triangles": 5974,
+      "renderers": 18,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Logistics_wheel_sidewall_and_stamped_hub_6507d0",
+        "Factory_Logistics_wheel_solid_tread_a9a418",
+        "Factory_UnityWarehouse_truck_Amber_beacon_lens_0180d0",
+        "Factory_UnityWarehouse_truck_Beacon_light_17c5c4",
+        "Factory_UnityWarehouse_truck_Clear_headlight_lens_873c9e",
+        "Factory_UnityWarehouse_truck_Instrument_panel_cf6baf",
+        "Factory_UnityWarehouse_truck_Lamp_reflectors_facab8",
+        "Factory_UnityWarehouse_truck_Mirror_307652",
+        "Factory_UnityWarehouse_truck_Ochre_painted_sheet_metal__a076e5c",
+        "Factory_UnityWarehouse_truck_Paint_tire_and_seat_atlas__04a5ced",
+        "Factory_UnityWarehouse_truck_Paint_tire_and_seat_atlas__552abca",
+        "Factory_UnityWarehouse_truck_Paint_tire_and_seat_atlas_d92471"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "InfeedStatic",
+      "triangles": 14278,
+      "renderers": 25,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Dark_Brown_f752f0",
+        "Factory_LeakBooth_Observation_Glass_692ce9",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "InspectionDriveMoving",
+      "triangles": 468,
+      "renderers": 39,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Rubber_4c7cfb",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "InspectionDriveStatic",
+      "triangles": 5096,
+      "renderers": 14,
+      "removedPreviewMeshes": [
+        {
+          "name": "Scan_status_PASS.001",
+          "materials": [
+            "Factory_Signal_Green_001_5e40da"
+          ]
+        },
+        {
+          "name": "Scan_status_SCANNING.001",
+          "materials": [
+            "Factory_Signal_Amber_001_253064"
+          ]
+        }
+      ],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_001_ef8348",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "InspectionScan",
+      "triangles": 5772,
+      "renderers": 11,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "InspectionWater",
+      "triangles": 16532,
+      "renderers": 24,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_LeakBooth_Brushed_Stainless_22f7bd",
+        "Factory_LeakBooth_Observation_Glass_692ce9",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "OutfeedStatic",
+      "triangles": 7428,
+      "renderers": 19,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Concrete_9a469c",
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_a2c692",
+        "Factory_Pipe_00dae0",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_Wall_Cream_8c287f",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "Roof",
+      "triangles": 28356,
+      "renderers": 85,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Steel_Blue_001_ec15e0",
+        "Factory_Wall_Cream_001_e5f4cf"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "Utilities",
+      "triangles": 66816,
+      "renderers": 141,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Dark_Brown_001_0eb7b7",
+        "Factory_Dark_Brown_f752f0",
+        "Factory_Fire_Red_09fc4d",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_Machine_Sage_001_0ddae0",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_001_274227",
+        "Factory_Monitor_ec0f10",
+        "Factory_Ochre_001_b55174",
+        "Factory_Ochre_a2c692",
+        "Factory_Orange_001_4c1a3f",
+        "Factory_Orange_09fb6a",
+        "Factory_Pipe_001_094d4a",
+        "Factory_Pipe_00dae0",
+        "Factory_Steel_Blue_001_ec15e0",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_001_06fd2d",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_Warm_Lamp_ccdef5",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "Walls",
+      "triangles": 81504,
+      "renderers": 101,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Machine_Sage_001_0ddae0",
+        "Factory_Steel_Blue_001_ec15e0",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_Wall_Cream_001_e5f4cf",
+        "Factory_Wall_Cream_8c287f",
+        "Factory_Window_Light_001_a7e3ed",
+        "Factory_Window_Light_91bdd6"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "WarehouseProps",
+      "triangles": 203153,
+      "renderers": 164,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Cardboard_001_20c53b",
+        "Factory_Cardboard_73be77",
+        "Factory_Dark_Brown_001_0eb7b7",
+        "Factory_Fire_Red_09fc4d",
+        "Factory_Industrial_Blue_ad3c97",
+        "Factory_Machine_Sage_001_0ddae0",
+        "Factory_Machine_Sage_0dc9ab",
+        "Factory_Mesh_Dark_4cc148",
+        "Factory_Monitor_001_274227",
+        "Factory_Ochre_001_b55174",
+        "Factory_Ochre_a2c692",
+        "Factory_Pallet_Wood_001_f7d517",
+        "Factory_Pallet_Wood_7599ba",
+        "Factory_Pipe_001_094d4a",
+        "Factory_Pipe_00dae0",
+        "Factory_Rubber_4c7cfb",
+        "Factory_Safety_Yellow_2c331a",
+        "Factory_Signal_Green_35b78e",
+        "Factory_Steel_Blue_001_ec15e0",
+        "Factory_Steel_Blue_eb6c88",
+        "Factory_Steel_Light_001_06fd2d",
+        "Factory_Steel_Light_9cc04e",
+        "Factory_UW_Receiving_Cardboard_A_bbab73",
+        "Factory_UW_Receiving_Pallet_429a9e",
+        "Factory_UW_Receiving_PlasticBox_B_a8983a",
+        "Factory_UW_Receiving_Trolley_5b15b6",
+        "Factory_Wall_Cream_001_e5f4cf",
+        "Factory_Wall_Cream_8c287f",
+        "Factory_White_Label_d46405"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "WarehouseRack_01",
+      "triangles": 3756,
+      "renderers": 21,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc",
+        "Factory_Warehouse_rack_v26_Screw_cc7e56"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "WarehouseRack_01_LOD1",
+      "triangles": 3564,
+      "renderers": 4,
+      "removedPreviewMeshes": [
+        {
+          "name": "UW rack 01 | Screw_LOD1.001",
+          "triangles": 0,
+          "reason": "Geometry-free LOD screw mesh"
+        }
+      ],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc"
+      ],
+      "lodSimplification": [
+        {
+          "object": "Tile_WarehouseRack_01_LOD1_000",
+          "before": 960,
+          "after": 960
+        },
+        {
+          "object": "Tile_WarehouseRack_01_LOD1_004",
+          "before": 2112,
+          "after": 2112
+        },
+        {
+          "object": "UW rack 01 | Guard_LOD1.001",
+          "before": 24,
+          "after": 24
+        },
+        {
+          "object": "UW rack 01 | Pillar_LOD1.001",
+          "before": 468,
+          "after": 468
+        },
+        {
+          "object": "UW rack 01 | Screw_LOD1.001",
+          "before": 192,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "group": "WarehouseRack_02",
+      "triangles": 3756,
+      "renderers": 21,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc",
+        "Factory_Warehouse_rack_v26_Screw_cc7e56"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "WarehouseRack_02_LOD1",
+      "triangles": 3564,
+      "renderers": 4,
+      "removedPreviewMeshes": [
+        {
+          "name": "UW rack 02 | Screw_LOD1.001",
+          "triangles": 0,
+          "reason": "Geometry-free LOD screw mesh"
+        }
+      ],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc"
+      ],
+      "lodSimplification": [
+        {
+          "object": "Tile_WarehouseRack_02_LOD1_000",
+          "before": 960,
+          "after": 960
+        },
+        {
+          "object": "Tile_WarehouseRack_02_LOD1_004",
+          "before": 2112,
+          "after": 2112
+        },
+        {
+          "object": "UW rack 02 | Guard_LOD1.001",
+          "before": 24,
+          "after": 24
+        },
+        {
+          "object": "UW rack 02 | Pillar_LOD1.001",
+          "before": 468,
+          "after": 468
+        },
+        {
+          "object": "UW rack 02 | Screw_LOD1.001",
+          "before": 192,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "group": "WarehouseRack_03",
+      "triangles": 3756,
+      "renderers": 21,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc",
+        "Factory_Warehouse_rack_v26_Screw_cc7e56"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "WarehouseRack_03_LOD1",
+      "triangles": 3564,
+      "renderers": 5,
+      "removedPreviewMeshes": [
+        {
+          "name": "UW rack 03 | Screw_LOD1.001",
+          "triangles": 0,
+          "reason": "Geometry-free LOD screw mesh"
+        }
+      ],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc"
+      ],
+      "lodSimplification": [
+        {
+          "object": "Tile_WarehouseRack_03_LOD1_000",
+          "before": 960,
+          "after": 960
+        },
+        {
+          "object": "Tile_WarehouseRack_03_LOD1_004",
+          "before": 1584,
+          "after": 1584
+        },
+        {
+          "object": "Tile_WarehouseRack_03_LOD1_005",
+          "before": 528,
+          "after": 528
+        },
+        {
+          "object": "UW rack 03 | Guard_LOD1.001",
+          "before": 24,
+          "after": 24
+        },
+        {
+          "object": "UW rack 03 | Pillar_LOD1.001",
+          "before": 468,
+          "after": 468
+        },
+        {
+          "object": "UW rack 03 | Screw_LOD1.001",
+          "before": 192,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "group": "WarehouseRack_04",
+      "triangles": 3756,
+      "renderers": 21,
+      "removedPreviewMeshes": [],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc",
+        "Factory_Warehouse_rack_v26_Screw_cc7e56"
+      ],
+      "lodSimplification": []
+    },
+    {
+      "group": "WarehouseRack_04_LOD1",
+      "triangles": 3564,
+      "renderers": 5,
+      "removedPreviewMeshes": [
+        {
+          "name": "UW rack 04 | Screw_LOD1.001",
+          "triangles": 0,
+          "reason": "Geometry-free LOD screw mesh"
+        }
+      ],
+      "materialLayoutsRepaired": [],
+      "markerMaxError": 6.728624039583799e-06,
+      "materials": [
+        "Factory_Warehouse_rack_v26_Beam_31ec93",
+        "Factory_Warehouse_rack_v26_Brace_0a56fa",
+        "Factory_Warehouse_rack_v26_Guard_c671e8",
+        "Factory_Warehouse_rack_v26_Pallet_6ddc93",
+        "Factory_Warehouse_rack_v26_Post_aa64cc"
+      ],
+      "lodSimplification": [
+        {
+          "object": "Tile_WarehouseRack_04_LOD1_000",
+          "before": 960,
+          "after": 960
+        },
+        {
+          "object": "Tile_WarehouseRack_04_LOD1_004",
+          "before": 1584,
+          "after": 1584
+        },
+        {
+          "object": "Tile_WarehouseRack_04_LOD1_005",
+          "before": 528,
+          "after": 528
+        },
+        {
+          "object": "UW rack 04 | Guard_LOD1.001",
+          "before": 24,
+          "after": 24
+        },
+        {
+          "object": "UW rack 04 | Pillar_LOD1.001",
+          "before": 468,
+          "after": 468
+        },
+        {
+          "object": "UW rack 04 | Screw_LOD1.001",
+          "before": 192,
+          "after": 0
+        }
+      ]
+    }
+  ],
+  "tutorialAisle": {
+    "blenderBounds": [
+      [
+        -3.1500000953674316,
+        23.3799991607666,
+        -0.2199999988079071
+      ],
+      [
+        0.30000001192092896,
+        26.850000381469727,
+        3.200000047683716
+      ]
+    ],
+    "trianglesBefore": 78720,
+    "trianglesAfter": 71606,
+    "modifiedObjects": [
+      [
+        "Tile_CellFixtures_Lane01_018",
+        224
+      ],
+      [
+        "Tile_CellFixtures_Lane01_019",
+        448
+      ],
+      [
+        "Tile_CellFixtures_Lane01_020",
+        336
+      ],
+      [
+        "Tile_CellFixtures_Lane01_021",
+        112
+      ],
+      [
+        "Tile_CellFixtures_Lane01_022",
+        296
+      ],
+      [
+        "Tile_CellFixtures_Lane01_023",
+        448
+      ],
+      [
+        "Tile_CellFixtures_Lane01_039",
+        32
+      ],
+      [
+        "Tile_CellFixtures_Lane01_069",
+        168
+      ],
+      [
+        "Tile_CellFixtures_Lane01_070",
+        328
+      ],
+      [
+        "Tile_CellFixtures_Lane01_071",
+        336
+      ],
+      [
+        "Tile_CellFixtures_Lane01_072",
+        1476
+      ],
+      [
+        "Tile_CellFixtures_Lane01_073",
+        56
+      ],
+      [
+        "Tile_CellFixtures_Lane01_074",
+        56
+      ],
+      [
+        "Tile_CellFixtures_Lane01_075",
+        80
+      ],
+      [
+        "Tile_CellFixtures_Lane01_076",
+        4
+      ]
+    ],
+    "removedObjects": [],
+    "markerPass": true,
+    "roundTripEmptyAisle": true
+  }
+}

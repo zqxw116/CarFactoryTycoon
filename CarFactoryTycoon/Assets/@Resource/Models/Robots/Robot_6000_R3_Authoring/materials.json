@@ -1,0 +1,247 @@
+{
+  "materials": [
+    {
+      "id": "R3_M01",
+      "sourceName": "6000 | Plate back fine satin stainless",
+      "baseColorFactor": [
+        0.4000000059604645,
+        0.41499999165534973,
+        0.42800000309944153,
+        1.0
+      ],
+      "metallic": 0.8799999952316284,
+      "smoothness": 0.699999988079071,
+      "cutout": false,
+      "normalStrengthSource": 0.0,
+      "baseMap": "",
+      "metallicSmoothnessMap": "",
+      "normalMap": "",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M02",
+      "sourceName": "6000 | Smooth satin flange steel",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 0.4999999701976776,
+      "baseMap": "Textures/R3_M02_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M02_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M02_Normal.png",
+      "hsvSource": [
+        0.0,
+        0.0,
+        1.3000000715255737,
+        1.0
+      ],
+      "sourceBaseColor": "Unlinked HSV Color input",
+      "normalMappingSource": {
+        "scale": [
+          1.5,
+          0.05000000074505806,
+          1.0
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sourceSpecularRoughness": 0.5,
+      "sourceDiffuseRoughnessLinked": true,
+      "blenderDiffuseRoughnessReference": "Textures/R3_M02_BlenderDiffuseRoughness.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M03",
+      "sourceName": "Housing finish | Sparse screw patches color and reflection integrated",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M03_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M03_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M03_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M04",
+      "sourceName": "Housing finish | Sparse screw patches smoothed reflection",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M04_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M04_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M04_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M05",
+      "sourceName": "Housing paint | Integrated screw surrounds.001 | Shoulder paint cleanup",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M05_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M05_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M05_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M06",
+      "sourceName": "Housing paint | Smoothed casing reflection",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M06_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M06_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M06_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M07",
+      "sourceName": "Material",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M07_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M07_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M07_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M08",
+      "sourceName": "Material | Shoulder paint cleanup",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M08_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M08_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M08_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M09",
+      "sourceName": "tripo_part_15 | Continuous steel cap +1Y",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M09_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M09_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M09_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M10",
+      "sourceName": "tripo_part_15 | Continuous steel cap -Y",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M10_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M10_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M10_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M11",
+      "sourceName": "tripo_part_3 | Continuous steel cap +1Y",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M11_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M11_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M11_Normal.png",
+      "normalStrengthUnity": 1.0
+    },
+    {
+      "id": "R3_M12",
+      "sourceName": "tripo_part_3 | Continuous steel cap -1Y",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 1.0,
+      "smoothness": 1.0,
+      "cutout": false,
+      "normalStrengthSource": 1.0,
+      "baseMap": "Textures/R3_M12_BaseColor.png",
+      "metallicSmoothnessMap": "Textures/R3_M12_MetallicSmoothness.png",
+      "normalMap": "Textures/R3_M12_Normal.png",
+      "normalStrengthUnity": 1.0
+    }
+  ]
+}

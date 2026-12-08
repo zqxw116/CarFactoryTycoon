@@ -1,0 +1,365 @@
+{
+  "sourceGLB": "Robot_Tripo_V2_Clean.glb",
+  "sha256": "90888361c7806ef85816ad88ae5fb626c1a9248682816b5b82e0218970bf13e9",
+  "materials": [
+    {
+      "name": "Rebuilt base graphite",
+      "baseColorFactor": [
+        0.07500000298023224,
+        0.08500000089406967,
+        0.0949999988079071,
+        1
+      ],
+      "metallicFactor": 0.6499999761581421,
+      "roughnessFactor": 0.3799999952316284,
+      "baseColorTexture": null,
+      "normalTexture": null,
+      "normalScale": 1,
+      "sourceMetalRoughTexture": null,
+      "unityMetallicSmoothness": null
+    },
+    {
+      "name": "Rebuilt machined steel",
+      "baseColorFactor": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.46000000834465027,
+        1
+      ],
+      "metallicFactor": 0.8199999928474426,
+      "roughnessFactor": 0.2800000011920929,
+      "baseColorTexture": null,
+      "normalTexture": null,
+      "normalScale": 1,
+      "sourceMetalRoughTexture": null,
+      "unityMetallicSmoothness": null
+    },
+    {
+      "name": "Rebuilt joint rim",
+      "baseColorFactor": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1
+      ],
+      "metallicFactor": 0.699999988079071,
+      "roughnessFactor": 0.2800000011920929,
+      "baseColorTexture": null,
+      "normalTexture": null,
+      "normalScale": 1,
+      "sourceMetalRoughTexture": null,
+      "unityMetallicSmoothness": null
+    },
+    {
+      "name": "Brushed cap steel",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.8199999928474426,
+      "roughnessFactor": 0.2800000011920929,
+      "baseColorTexture": "Unity_Textures/image_00.png",
+      "normalTexture": null,
+      "normalScale": 1,
+      "sourceMetalRoughTexture": null,
+      "unityMetallicSmoothness": null
+    },
+    {
+      "name": "tripo_part_0_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_02.jpg",
+      "normalTexture": "Unity_Textures/image_01.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_03.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_0_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_1_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_05.jpg",
+      "normalTexture": "Unity_Textures/image_04.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_06.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_1_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_3_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_08.jpg",
+      "normalTexture": "Unity_Textures/image_07.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_09.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_3_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_4_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_11.jpg",
+      "normalTexture": "Unity_Textures/image_10.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_12.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_4_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_5_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_14.jpg",
+      "normalTexture": "Unity_Textures/image_13.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_15.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_5_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_7_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_17.jpg",
+      "normalTexture": "Unity_Textures/image_16.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_18.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_7_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_10_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_20.jpg",
+      "normalTexture": "Unity_Textures/image_19.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_21.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_10_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_11_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_23.jpg",
+      "normalTexture": "Unity_Textures/image_22.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_24.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_11_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_12_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_26.jpg",
+      "normalTexture": "Unity_Textures/image_25.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_27.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_12_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_13_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_29.jpg",
+      "normalTexture": "Unity_Textures/image_28.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_30.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_13_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_14_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_32.jpg",
+      "normalTexture": "Unity_Textures/image_31.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_33.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_14_material_MetallicSmoothness.png"
+    },
+    {
+      "name": "tripo_part_15_material",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "baseColorTexture": "Unity_Textures/image_35.jpg",
+      "normalTexture": "Unity_Textures/image_34.jpg",
+      "normalScale": 1,
+      "sourceMetalRoughTexture": "Unity_Textures/image_36.png",
+      "unityMetallicSmoothness": "Unity_MetallicSmoothness\\tripo_part_15_material_MetallicSmoothness.png"
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cylinder",
+      "materialSlots": [
+        "Rebuilt base graphite",
+        "Rebuilt machined steel"
+      ]
+    },
+    {
+      "name": "Cylinder.015",
+      "materialSlots": [
+        "Rebuilt joint rim",
+        "Brushed cap steel"
+      ]
+    },
+    {
+      "name": "Cylinder.013",
+      "materialSlots": [
+        "Rebuilt joint rim",
+        "Brushed cap steel"
+      ]
+    },
+    {
+      "name": "Cylinder.011",
+      "materialSlots": [
+        "Rebuilt joint rim",
+        "Brushed cap steel"
+      ]
+    },
+    {
+      "name": "meshes[0]",
+      "materialSlots": [
+        "tripo_part_0_material"
+      ]
+    },
+    {
+      "name": "meshes[1]",
+      "materialSlots": [
+        "tripo_part_1_material"
+      ]
+    },
+    {
+      "name": "meshes[3]",
+      "materialSlots": [
+        "tripo_part_3_material"
+      ]
+    },
+    {
+      "name": "meshes[4]",
+      "materialSlots": [
+        "tripo_part_4_material"
+      ]
+    },
+    {
+      "name": "meshes[5]",
+      "materialSlots": [
+        "tripo_part_5_material"
+      ]
+    },
+    {
+      "name": "meshes[7]",
+      "materialSlots": [
+        "tripo_part_7_material"
+      ]
+    },
+    {
+      "name": "meshes[10]",
+      "materialSlots": [
+        "tripo_part_10_material"
+      ]
+    },
+    {
+      "name": "meshes[11]",
+      "materialSlots": [
+        "tripo_part_11_material"
+      ]
+    },
+    {
+      "name": "meshes[12]",
+      "materialSlots": [
+        "tripo_part_12_material"
+      ]
+    },
+    {
+      "name": "meshes[13]",
+      "materialSlots": [
+        "tripo_part_13_material"
+      ]
+    },
+    {
+      "name": "meshes[14]",
+      "materialSlots": [
+        "tripo_part_14_material"
+      ]
+    },
+    {
+      "name": "meshes[15]",
+      "materialSlots": [
+        "tripo_part_15_material"
+      ]
+    }
+  ],
+  "unityInstructions": "Use base-color texture as sRGB; normal as Normal Map; metallic-smoothness as linear (sRGB off), smoothness from metallic alpha. Multiply material factors as applicable. Rebuilt materials use constant metallic and 1-roughness smoothness."
+}

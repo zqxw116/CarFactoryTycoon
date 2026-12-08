@@ -1,0 +1,758 @@
+{
+  "materials": [
+    {
+      "name": "BA V2 extended forearm orange",
+      "baseColorFactor": [
+        0.699999988079071,
+        0.10499999672174454,
+        0.02500000037252903,
+        1.0
+      ],
+      "metallicFactor": 0.11999999731779099,
+      "roughnessFactor": 0.3400000035762787,
+      "images": []
+    },
+    {
+      "name": "BA V2 forearm graphite trim",
+      "baseColorFactor": [
+        0.02500000037252903,
+        0.02800000086426735,
+        0.03099999949336052,
+        1.0
+      ],
+      "metallicFactor": 0.550000011920929,
+      "roughnessFactor": 0.28999999165534973,
+      "images": []
+    },
+    {
+      "name": "Brushed cap steel",
+      "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallicFactor": 0.8199999928474426,
+      "roughnessFactor": 0.2800000011920929,
+      "images": [
+        {
+          "name": "Cap_BrushedSteel_BaseColor.png",
+          "path": "//Cap_BrushedSteel_BaseColor.png",
+          "colorSpace": "sRGB"
+        }
+      ]
+    },
+    {
+      "name": "Rebuilt base graphite",
+      "baseColorFactor": [
+        0.07500000298023224,
+        0.08500000089406967,
+        0.0949999988079071,
+        1.0
+      ],
+      "metallicFactor": 0.6499999761581421,
+      "roughnessFactor": 0.3799999952316284,
+      "images": []
+    },
+    {
+      "name": "Rebuilt joint rim",
+      "baseColorFactor": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "metallicFactor": 0.699999988079071,
+      "roughnessFactor": 0.2800000011920929,
+      "images": []
+    },
+    {
+      "name": "Rebuilt machined steel",
+      "baseColorFactor": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.46000000834465027,
+        1.0
+      ],
+      "metallicFactor": 0.8199999928474426,
+      "roughnessFactor": 0.2800000011920929,
+      "images": []
+    },
+    {
+      "name": "tripo_part_0_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_10_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_11_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_12_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_13_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_14_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_15_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_1_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_3_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_4_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_5_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "tripo_part_7_material",
+      "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_basecolor.jpg",
+          "path": "",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_rm.png",
+          "path": "",
+          "colorSpace": "Non-Color"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_normal.jpg",
+          "path": "",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    }
+  ],
+  "fbxReimportedMaterials": {
+    "Rebuilt joint rim": {
+      "baseColorLinear": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "metallic": 0.699999988079071,
+      "roughness": 0.2800000011920929,
+      "images": []
+    },
+    "Brushed cap steel": {
+      "baseColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.2800000011920929,
+      "images": [
+        {
+          "name": "Cap_BrushedSteel_BaseColor.png",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Cap_BrushedSteel_BaseColor.png",
+          "colorSpace": "sRGB"
+        }
+      ]
+    },
+    "BA V2 extended forearm orange": {
+      "baseColorLinear": [
+        0.699999988079071,
+        0.10499999672174454,
+        0.02500000037252903,
+        1.0
+      ],
+      "metallic": 0.11999999731779099,
+      "roughness": 0.3400000035762787,
+      "images": []
+    },
+    "BA V2 forearm graphite trim": {
+      "baseColorLinear": [
+        0.02500000037252903,
+        0.02800000086426735,
+        0.03099999949336052,
+        1.0
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.28999999165534973,
+      "images": []
+    },
+    "tripo_part_11_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_11_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_12_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_12_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_4_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_4_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_7_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_7_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_13_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_13_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_14_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_14_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_15_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_15_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_3_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_3_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_5_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_5_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_1_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_1_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_0_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_0_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "tripo_part_10_material": {
+      "baseColorLinear": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "images": [
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_basecolor.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_basecolor_jpg",
+          "colorSpace": "sRGB"
+        },
+        {
+          "name": "Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_normal.jpg",
+          "path": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\robot_tripo_ba_v2_2026-11-15\\Robot_Tripo_V2_Articulated.fbm\\Robot_Tripo_BA_PBR_Raw_2026-11-15_tripo_part_10_normal_jpg",
+          "colorSpace": "Non-Color"
+        }
+      ]
+    },
+    "Rebuilt base graphite": {
+      "baseColorLinear": [
+        0.07500000298023224,
+        0.08500000089406967,
+        0.0949999988079071,
+        1.0
+      ],
+      "metallic": 0.6499999761581421,
+      "roughness": 0.3799999952316284,
+      "images": []
+    },
+    "Rebuilt machined steel": {
+      "baseColorLinear": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.46000000834465027,
+        1.0
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.2800000011920929,
+      "images": []
+    }
+  },
+  "metallicSmoothnessFolder": "Unity_MetallicSmoothness",
+  "note": "Assign provided metallic-smoothness maps in URP Lit; FBX does not preserve packed glTF metallic/roughness connections."
+}

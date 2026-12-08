@@ -1,0 +1,5711 @@
+{
+ "materials": [
+  {
+   "id": "SourceMat_af51aab5e93a",
+   "source": "V30 | Black coated architectural steel",
+   "baseColor": [
+    0.022173885256052017,
+    0.03189603239297867,
+    0.039546236395835876,
+    1.0
+   ],
+   "metallic": 0.550000011920929,
+   "smoothness": 0.7299999892711639,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_abbf17898e40",
+   "source": "V30 | Cool low-tint glazing",
+   "baseColor": [
+    0.6514056324958801,
+    0.7529422044754028,
+    0.7835378050804138,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8999999985098839,
+   "alpha": 1.0,
+   "transmission": 0.23999999463558197,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_68f04a09a5b7",
+   "source": "Dispatch annex silver cladding",
+   "baseColor": [
+    0.4399999976158142,
+    0.5299999713897705,
+    0.5699999928474426,
+    1.0
+   ],
+   "metallic": 0.36000001430511475,
+   "smoothness": 0.3500000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_6e23811417a1",
+   "source": "V32 | Warm-neutral painted wall",
+   "baseColor": [
+    0.35640013217926025,
+    0.38642942905426025,
+    0.38642942905426025,
+    1.0
+   ],
+   "metallic": 0.20999999344348907,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_500b94f4d1dc.png",
+   "normalMap": "Textures/Source_ab96a7c6afff.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_1afc41e9c6e0",
+   "source": "V36 | Warm-neutral raised-crown wall steel",
+   "baseColor": [
+    0.35640013217926025,
+    0.38642942905426025,
+    0.38642942905426025,
+    1.0
+   ],
+   "metallic": 0.20999999344348907,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_bb37565f1a40.png",
+   "normalMap": "Textures/Source_b0eafab7a7e0.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0499999523162842,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_00dae071c082",
+   "source": "Pipe",
+   "baseColor": [
+    0.4699999988079071,
+    0.49000000953674316,
+    0.5,
+    1.0
+   ],
+   "metallic": 0.8500000238418579,
+   "smoothness": 0.7299999892711639,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_09fb6aaba794",
+   "source": "Orange",
+   "baseColor": [
+    0.6104955673217773,
+    0.27049779891967773,
+    0.07227185368537903,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f752f0b0ad90",
+   "source": "Dark_Brown",
+   "baseColor": [
+    0.05448027700185776,
+    0.04373503103852272,
+    0.03560131415724754,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_a2c692bdd893",
+   "source": "Ochre",
+   "baseColor": [
+    0.6299999952316284,
+    0.3799999952316284,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.20000000298023224,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0dc9abb02b93",
+   "source": "Machine_Sage",
+   "baseColor": [
+    0.2199999988079071,
+    0.27000001072883606,
+    0.2549999952316284,
+    1.0
+   ],
+   "metallic": 0.3499999940395355,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_ec0f10698082",
+   "source": "Monitor",
+   "baseColor": [
+    0.2462013214826584,
+    0.5028864741325378,
+    0.6307571530342102,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    0.2462013214826584,
+    0.5028864741325378,
+    0.6307571530342102,
+    1.0
+   ],
+   "emissionStrength": 0.699999988079071
+  },
+  {
+   "id": "SourceMat_9cc04e9d80d8",
+   "source": "Steel_Light",
+   "baseColor": [
+    0.4000000059604645,
+    0.4300000071525574,
+    0.44999998807907104,
+    1.0
+   ],
+   "metallic": 0.7200000286102295,
+   "smoothness": 0.6599999964237213,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0570cf20c06a",
+   "source": "Photo_Concrete_PolyHaven",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_6db84a6d87dc.jpg",
+   "normalMap": "Textures/Source_fcda391b57a8.jpg",
+   "roughnessMap": "Textures/Source_c7f026a611b7.jpg",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_0570cf20c06a_Surface.png",
+   "normalScale": 0.3499999940395355,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_9a469ce88c90",
+   "source": "Concrete",
+   "baseColor": [
+    0.23999999463558197,
+    0.2549999952316284,
+    0.25999999046325684,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.2200000286102295,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_c5c90106fc9a",
+   "source": "V37 | Concrete saw-cut fill",
+   "baseColor": [
+    0.11697066575288773,
+    0.11697066575288773,
+    0.10702310502529144,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.32999998331069946,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_ec15e0d11942",
+   "source": "Steel_Blue.001",
+   "baseColor": [
+    0.1599999964237213,
+    0.1899999976158142,
+    0.20999999344348907,
+    1.0
+   ],
+   "metallic": 0.800000011920929,
+   "smoothness": 0.6699999868869781,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_eb6c88f98ffa",
+   "source": "Steel_Blue",
+   "baseColor": [
+    0.1599999964237213,
+    0.1899999976158142,
+    0.20999999344348907,
+    1.0
+   ],
+   "metallic": 0.800000011920929,
+   "smoothness": 0.6699999868869781,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_2c69022901cc",
+   "source": "Storage | Blue powder coat",
+   "baseColor": [
+    0.08699999749660492,
+    0.14499999582767487,
+    0.20499999821186066,
+    1.0
+   ],
+   "metallic": 0.3199999928474426,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7fc40ae3d5df",
+   "source": "Storage | Perforated blue upright",
+   "baseColor": [
+    0.09000000357627869,
+    0.1599999964237213,
+    0.23000000417232513,
+    1.0
+   ],
+   "metallic": 0.3199999928474426,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_d707388c00b5.png",
+   "normalMap": "Textures/Source_8349319e6760.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.6499999761581421,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_eb8755a63d90",
+   "source": "Storage | Galvanized shelf",
+   "baseColor": [
+    0.24500000476837158,
+    0.2669999897480011,
+    0.28200000524520874,
+    1.0
+   ],
+   "metallic": 0.5600000023841858,
+   "smoothness": 0.550000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f201cc58a052",
+   "source": "Storage | Red beam enamel",
+   "baseColor": [
+    0.38999998569488525,
+    0.04800000041723251,
+    0.03400000184774399,
+    1.0
+   ],
+   "metallic": 0.25,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_bd7822bbc7b7",
+   "source": "Storage | Two-fastener connector plate",
+   "baseColor": [
+    0.44999998807907104,
+    0.11999999731779099,
+    0.02800000086426735,
+    1.0
+   ],
+   "metallic": 0.550000011920929,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_993a1653aaa6.png",
+   "normalMap": "Textures/Source_2e136810aad8.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.6499999761581421,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_35b78eb97db8",
+   "source": "Signal_Green",
+   "baseColor": [
+    0.03999999910593033,
+    0.44999998807907104,
+    0.07999999821186066,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.75,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    0.03999999910593033,
+    0.44999998807907104,
+    0.07999999821186066,
+    1.0
+   ],
+   "emissionStrength": 2.0
+  },
+  {
+   "id": "SourceMat_09fc4dde5224",
+   "source": "Fire_Red",
+   "baseColor": [
+    0.47999998927116394,
+    0.02500000037252903,
+    0.017999999225139618,
+    1.0
+   ],
+   "metallic": 0.25,
+   "smoothness": 0.5999999940395355,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_123905a75cca",
+   "source": "V32 | Printed factory sign and ID atlas",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.7699999809265137,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.42000001668930054,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_4aab0b9dd676.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "Textures/Source_4aab0b9dd676.png",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_4cc1482c75a8",
+   "source": "Mesh_Dark",
+   "baseColor": [
+    0.06499999761581421,
+    0.07500000298023224,
+    0.07999999821186066,
+    1.0
+   ],
+   "metallic": 0.75,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_2c135d7862a8",
+   "source": "Floor paint | Safety yellow",
+   "baseColor": [
+    0.6200000047683716,
+    0.3400000035762787,
+    0.017999999225139618,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25999999046325684,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_14dcce039457",
+   "source": "Floor paint | Crosswalk ivory",
+   "baseColor": [
+    0.6800000071525574,
+    0.6899999976158142,
+    0.6000000238418579,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25999999046325684,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_bf7c039dacc4",
+   "source": "North Site | Utility concrete",
+   "baseColor": [
+    0.3324515223503113,
+    0.34191441535949707,
+    0.3049873113632202,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.17000001668930054,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_638f7e7806e9",
+   "source": "V37 | Graphite gray painted roof steel",
+   "baseColor": [
+    0.0802198201417923,
+    0.08437620848417282,
+    0.09084171056747437,
+    1.0
+   ],
+   "metallic": 0.27000001072883606,
+   "smoothness": 0.550000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d054540a4a27",
+   "source": "Fine galvanized wire | binary opacity",
+   "baseColor": [
+    0.12213877588510513,
+    0.1441284716129303,
+    0.15292614698410034,
+    1.0
+   ],
+   "metallic": 0.550000011920929,
+   "smoothness": 0.5200000107288361,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "Textures/Source_9a44c78440e6.png",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0f2e9eb6bd69",
+   "source": "Floor paint | Pedestrian green",
+   "baseColor": [
+    0.03500000014901161,
+    0.3100000023841858,
+    0.1899999976158142,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25999999046325684,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_8cb663e602fa",
+   "source": "North Site | Rubber wheel stop",
+   "baseColor": [
+    0.03071344457566738,
+    0.03189603239297867,
+    0.03310476616024971,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0d195d26793d",
+   "source": "Galvanized yard fixtures",
+   "baseColor": [
+    0.46000000834465027,
+    0.5299999713897705,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.6600000262260437,
+   "smoothness": 0.6200000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_2313dade8853",
+   "source": "Worn traffic white",
+   "baseColor": [
+    0.699999988079071,
+    0.7200000286102295,
+    0.699999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3500000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d0c91d5041af",
+   "source": "Dispatch markings navy blue",
+   "baseColor": [
+    0.039000000804662704,
+    0.10199999809265137,
+    0.13699999451637268,
+    1.0
+   ],
+   "metallic": 0.27000001072883606,
+   "smoothness": 0.3500000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_de0a84d2307f",
+   "source": "North Site | Compacted gray aggregate",
+   "baseColor": [
+    0.22696587443351746,
+    0.23074005544185638,
+    0.2015562504529953,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0899999737739563,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0553003e3308",
+   "source": "North Site | Mown muted verge",
+   "baseColor": [
+    0.13286831974983215,
+    0.14702726900577545,
+    0.09084171056747437,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.06000000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_645e1f01aa60",
+   "source": "Yard weathered asphalt",
+   "baseColor": [
+    0.10499999672174454,
+    0.12300000339746475,
+    0.13600000739097595,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12999999523162842,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_b55174e4cf44",
+   "source": "Ochre.001",
+   "baseColor": [
+    0.6299999952316284,
+    0.3799999952316284,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.20000000298023224,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0ddae0c5206a",
+   "source": "Machine_Sage.001",
+   "baseColor": [
+    0.2199999988079071,
+    0.27000001072883606,
+    0.2549999952316284,
+    1.0
+   ],
+   "metallic": 0.3499999940395355,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d4640599f3c8",
+   "source": "White_Label",
+   "baseColor": [
+    0.7799999713897705,
+    0.8100000023841858,
+    0.7900000214576721,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3500000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_665fa4bc12f3",
+   "source": "Storage | Blue tote interior",
+   "baseColor": [
+    0.04800000041723251,
+    0.10400000214576721,
+    0.14800000190734863,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4599999785423279,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f4f2a01c33f4",
+   "source": "Storage | Molded blue tote with stock label",
+   "baseColor": [
+    0.07500000298023224,
+    0.1599999964237213,
+    0.23000000417232513,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5600000023841858,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_445685e96c6b.png",
+   "normalMap": "Textures/Source_e59544cba863.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.36000001430511475,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_4c7cfb2e92b9",
+   "source": "Rubber",
+   "baseColor": [
+    0.05951123684644699,
+    0.052860647439956665,
+    0.04666508734226227,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7e1503ed6bab",
+   "source": "Neutral automotive glass.001",
+   "baseColor": [
+    0.1599999964237213,
+    0.20999999344348907,
+    0.23000000417232513,
+    1.0
+   ],
+   "metallic": 0.10999999940395355,
+   "smoothness": 0.8299999982118607,
+   "alpha": 1.0,
+   "transmission": 0.8500000238418579,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f96cf01fc893",
+   "source": "EPDM seals.001",
+   "baseColor": [
+    0.014000000432133675,
+    0.01600000075995922,
+    0.017999999225139618,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_4a1b903b9227",
+   "source": "Satin black polymer.001",
+   "baseColor": [
+    0.035999998450279236,
+    0.04500000178813934,
+    0.05000000074505806,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5200000107288361,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_541e3809b556",
+   "source": "Mineral silver metallic.001",
+   "baseColor": [
+    0.28999999165534973,
+    0.3199999928474426,
+    0.3400000035762787,
+    1.0
+   ],
+   "metallic": 0.5199999809265137,
+   "smoothness": 0.6599999964237213,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_c63b987baaf3",
+   "source": "Graphite leather.001",
+   "baseColor": [
+    0.04100000113248825,
+    0.04800000041723251,
+    0.04899999871850014,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.49000000953674316,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_249f77fb33cd",
+   "source": "V31 | Structural galvanized steel",
+   "baseColor": [
+    0.1441284716129303,
+    0.177888423204422,
+    0.19806931912899017,
+    1.0
+   ],
+   "metallic": 0.4300000071525574,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_055ead2f2dc1",
+   "source": "V31 | Frosted LED strip",
+   "baseColor": [
+    0.715693473815918,
+    0.7758222222328186,
+    0.7835378050804138,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6100000143051147,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    0.8399999737739563,
+    0.9200000166893005,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 2.799999952316284
+  },
+  {
+   "id": "SourceMat_b6d795485659",
+   "source": "V31 | Powder coated fixture body",
+   "baseColor": [
+    0.06480326503515244,
+    0.08437620848417282,
+    0.09989872574806213,
+    1.0
+   ],
+   "metallic": 0.3499999940395355,
+   "smoothness": 0.6299999952316284,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_21e7d37b131d",
+   "source": "V34 | Ribbed roof sheet, opaque to shadow",
+   "baseColor": [
+    0.35640013217926025,
+    0.38642942905426025,
+    0.38642942905426025,
+    1.0
+   ],
+   "metallic": 0.20999999344348907,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_b7baa297d139.png",
+   "normalMap": "Textures/Source_34c22bd96def.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.1200000047683716,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_977a6b50bbcd",
+   "source": "V34 | Neutral skylight glass",
+   "baseColor": [
+    0.6795424818992615,
+    0.7454041838645935,
+    0.7454041838645935,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7199999988079071,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_a0432cec7acd",
+   "source": "Wheel test | Slate structural paint.001",
+   "baseColor": [
+    0.11599999666213989,
+    0.1770000010728836,
+    0.21899999678134918,
+    1.0
+   ],
+   "metallic": 0.2800000011920929,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_bd0a765bae5c",
+   "source": "UnitySource_KenneyBeltStripe_URP",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12000000476837158,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_375d3b796ac0.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_3e82d0a694d5",
+   "source": "Wheel test | Machined guide steel.001",
+   "baseColor": [
+    0.5099999904632568,
+    0.550000011920929,
+    0.5699999928474426,
+    1.0
+   ],
+   "metallic": 0.6399999856948853,
+   "smoothness": 0.6800000071525574,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_1354e11d67d0",
+   "source": "UnitySource_KenneyColormap_URP",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12000000476837158,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_96b0e62eb69f.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_cd79ff62f38d",
+   "source": "V42 | equipment grey textured powder",
+   "baseColor": [
+    0.17144110798835754,
+    0.20507873594760895,
+    0.20863686501979828,
+    1.0
+   ],
+   "metallic": 0.36000001430511475,
+   "smoothness": 0.5600000023841858,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_1671e567211e.png",
+   "normalMap": "Textures/Source_4b7090e7d0c4.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.18000000715255737,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_135e1150bee6",
+   "source": "V42 | shafts and polished rail steel",
+   "baseColor": [
+    0.42869049310684204,
+    0.46207699179649353,
+    0.4507857859134674,
+    1.0
+   ],
+   "metallic": 0.7300000190734863,
+   "smoothness": 0.6500000059604645,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_0413ea3b1e20.png",
+   "normalMap": "Textures/Source_16c214120bdf.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.18000000715255737,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_2842267a714a",
+   "source": "V37 | Galvanized EMT",
+   "baseColor": [
+    0.2622506618499756,
+    0.2917706370353699,
+    0.30054378509521484,
+    1.0
+   ],
+   "metallic": 0.6399999856948853,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_9a9fa2cb7ca9",
+   "source": "V37 | Zinc pipe straps",
+   "baseColor": [
+    0.18447498977184296,
+    0.2015562504529953,
+    0.20863686501979828,
+    1.0
+   ],
+   "metallic": 0.5799999833106995,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f9cbe31921ad",
+   "source": "V37 | Neutral junction enclosure",
+   "baseColor": [
+    0.27049779891967773,
+    0.28744083642959595,
+    0.28744083642959595,
+    1.0
+   ],
+   "metallic": 0.1899999976158142,
+   "smoothness": 0.38999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_95d0752ffe7f",
+   "source": "V37 | Ivory hardware pictogram",
+   "baseColor": [
+    0.7230551242828369,
+    0.672443151473999,
+    0.577580451965332,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3700000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f816ca5f8a21",
+   "source": "V37 | Yellow powdercoat on impact guards",
+   "baseColor": [
+    0.5711248517036438,
+    0.26635560393333435,
+    0.016807375475764275,
+    1.0
+   ],
+   "metallic": 0.17000000178813934,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_8c6cf31faf35",
+   "source": "V37 | Rubber line and socket inserts",
+   "baseColor": [
+    0.039546236395835876,
+    0.045186202973127365,
+    0.04373503103852272,
+    1.0
+   ],
+   "metallic": 0.019999999552965164,
+   "smoothness": 0.3199999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_e0f8bf8b516b",
+   "source": "V37 | Vermilion fire equipment enclosure",
+   "baseColor": [
+    0.3762621283531189,
+    0.02955683507025242,
+    0.020288562402129173,
+    1.0
+   ],
+   "metallic": 0.10000000149011612,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7689987d75f5",
+   "source": "V37 | Neutral gray painted H columns",
+   "baseColor": [
+    0.177888423204422,
+    0.18782077729701996,
+    0.1946178376674652,
+    1.0
+   ],
+   "metallic": 0.23999999463558197,
+   "smoothness": 0.5999999940395355,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_efd000afd011",
+   "source": "V35 | Cementitious foundation grout",
+   "baseColor": [
+    0.2541520893573761,
+    0.24228112399578094,
+    0.2158605009317398,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.17000001668930054,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f0b929306949",
+   "source": "V35 | Hot-dipped anchor zinc",
+   "baseColor": [
+    0.25015828013420105,
+    0.2581828534603119,
+    0.2462013214826584,
+    1.0
+   ],
+   "metallic": 0.6299999952316284,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d116a28b024e",
+   "source": "Pedestrian Crosswalk | Ivory paint cutout",
+   "baseColor": [
+    0.8713670969009399,
+    0.8631572127342224,
+    0.8227857351303101,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.2799999713897705,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_e57a7941d2de.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "Textures/Source_e57a7941d2de.png",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_e08bee85ea64",
+   "source": "V40 | Satin blue-black mechanical frame",
+   "baseColor": [
+    0.052860647439956665,
+    0.07227185368537903,
+    0.08437620848417282,
+    1.0
+   ],
+   "metallic": 0.6700000166893005,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_392efd0c7030",
+   "source": "V40 | Desaturated blue guide housings",
+   "baseColor": [
+    0.05448027700185776,
+    0.17144110798835754,
+    0.22696587443351746,
+    1.0
+   ],
+   "metallic": 0.5199999809265137,
+   "smoothness": 0.6200000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7ac54d3b4487",
+   "source": "V43 | Smooth galvanized structural steel",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.6200000047683716,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_8867779f422c.png",
+   "normalMap": "Textures/Source_bdbf78a41408.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.44999998807907104,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_f05799834c0e",
+   "source": "V40 | Zinc fork pads and tubular stock",
+   "baseColor": [
+    0.3049873113632202,
+    0.3324515223503113,
+    0.31854677200317383,
+    1.0
+   ],
+   "metallic": 0.7400000095367432,
+   "smoothness": 0.550000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7187f407e9d9",
+   "source": "V40 | Industrial ochre carriage steel",
+   "baseColor": [
+    0.6653872728347778,
+    0.32314321398735046,
+    0.022173885256052017,
+    1.0
+   ],
+   "metallic": 0.41999998688697815,
+   "smoothness": 0.5999999940395355,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_c57853dad537",
+   "source": "V41 | Slate blue cover and bearing housings",
+   "baseColor": [
+    0.04373503103852272,
+    0.13013647496700287,
+    0.18782077729701996,
+    1.0
+   ],
+   "metallic": 0.41999998688697815,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0725b0f67b14",
+   "source": "V41 | Hardened guide and roller ends",
+   "baseColor": [
+    0.43415364623069763,
+    0.4793201684951782,
+    0.46207699179649353,
+    1.0
+   ],
+   "metallic": 0.800000011920929,
+   "smoothness": 0.6800000071525574,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f3b803741ce8",
+   "source": "V41 | Belt, elastomer and roller coating",
+   "baseColor": [
+    0.03433980792760849,
+    0.04373503103852272,
+    0.045186202973127365,
+    1.0
+   ],
+   "metallic": 0.05999999865889549,
+   "smoothness": 0.3399999737739563,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_37bd260e6569",
+   "source": "V41 | Satin lift chassis",
+   "baseColor": [
+    0.09305896610021591,
+    0.13563333451747894,
+    0.14702726900577545,
+    1.0
+   ],
+   "metallic": 0.5899999737739563,
+   "smoothness": 0.5399999916553497,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_8a3523584e9a",
+   "source": "V41 | Warm safety enamel on forks and pit",
+   "baseColor": [
+    0.6514056324958801,
+    0.3324515223503113,
+    0.040915198624134064,
+    1.0
+   ],
+   "metallic": 0.3199999928474426,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_21baa6e3e3bd",
+   "source": "V46 Inspection | Charcoal rolled structural steel",
+   "baseColor": [
+    0.32499998807907104,
+    0.3499999940395355,
+    0.3720000088214874,
+    1.0
+   ],
+   "metallic": 0.7599999904632568,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_7167b5b95304.png",
+   "normalMap": "Textures/Source_2c88068880a0.png",
+   "roughnessMap": "Textures/Source_dd7b4882f402.png",
+   "metallicMap": "Textures/Source_dd7b4882f402.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_21baa6e3e3bd_Surface.png",
+   "normalScale": 0.7099999785423279,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_39c129428044",
+   "source": "V46 Inspection | Zinc machined slotted fastener",
+   "baseColor": [
+    0.6200000047683716,
+    0.6399999856948853,
+    0.6499999761581421,
+    1.0
+   ],
+   "metallic": 0.8899999856948853,
+   "smoothness": 0.6399999856948853,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_0fea625a7a61.png",
+   "normalMap": "Textures/Source_311be730afec.png",
+   "roughnessMap": "Textures/Source_564237f67ee6.png",
+   "metallicMap": "Textures/Source_564237f67ee6.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_39c129428044_Surface.png",
+   "normalScale": 0.8399999737739563,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_05a9a75e99cf",
+   "source": "V46 Inspection | Charcoal splice plate with baked fasteners",
+   "baseColor": [
+    0.32499998807907104,
+    0.3499999940395355,
+    0.3720000088214874,
+    1.0
+   ],
+   "metallic": 0.7599999904632568,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_60c63e9b4ead.png",
+   "normalMap": "Textures/Source_3bfb4a1fb07d.png",
+   "roughnessMap": "Textures/Source_d5c02777dc31.png",
+   "metallicMap": "Textures/Source_d5c02777dc31.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_05a9a75e99cf_Surface.png",
+   "normalScale": 0.7099999785423279,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_84994736ed1f",
+   "source": "V40 | Mechanical walk deck and painted checker tread",
+   "baseColor": [
+    0.08650045841932297,
+    0.10461648553609848,
+    0.109461709856987,
+    1.0
+   ],
+   "metallic": 0.6100000143051147,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_5e4276666bd9",
+   "source": "V43 | Zinc pressed checker plate catch deck",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.699999988079071,
+   "smoothness": 0.5099999904632568,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_8867779f422c.png",
+   "normalMap": "Textures/Source_bdbf78a41408.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.8999999761581421,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_352568077246",
+   "source": "V43 | Serrated galvanized grating, cutout",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.7200000286102295,
+   "smoothness": 0.49000000953674316,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_8867779f422c.png",
+   "normalMap": "Textures/Source_bdbf78a41408.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "Textures/Source_8867779f422c.png",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.8999999761581421,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_36105d91e485",
+   "source": "Registration frame.001",
+   "baseColor": [
+    0.008999999612569809,
+    0.012000000104308128,
+    0.014999999664723873,
+    1.0
+   ],
+   "metallic": 0.05000000074505806,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_160c6d730fd7",
+   "source": "Registration enamel.001",
+   "baseColor": [
+    0.7200000286102295,
+    0.7400000095367432,
+    0.7099999785423279,
+    1.0
+   ],
+   "metallic": 0.07999999821186066,
+   "smoothness": 0.6500000059604645,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_16277e7ac135",
+   "source": "Satin aluminium.001",
+   "baseColor": [
+    0.46000000834465027,
+    0.5,
+    0.5299999713897705,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.7699999958276749,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_32b04ce892ee",
+   "source": "UnitySource_T_C_F_0",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12000000476837158,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_04cf320d0213.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_0d7c85c35eb8",
+   "source": "V40 | Dark E-coated steel",
+   "baseColor": [
+    0.07199999690055847,
+    0.08299999684095383,
+    0.0949999988079071,
+    1.0
+   ],
+   "metallic": 0.7200000286102295,
+   "smoothness": 0.5999999940395355,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_630e5d77bf02.png",
+   "normalMap": "Textures/Source_de3dcdea581e.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.4300000071525574,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_6476aa00b36f",
+   "source": "V40 | Rough cast aluminium",
+   "baseColor": [
+    0.4099999964237213,
+    0.4399999976158142,
+    0.46000000834465027,
+    1.0
+   ],
+   "metallic": 0.9599999785423279,
+   "smoothness": 0.6200000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_630e5d77bf02.png",
+   "normalMap": "Textures/Source_de3dcdea581e.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.3400000035762787,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_ebe3a27d0283",
+   "source": "V40 | Glass-filled nylon cover",
+   "baseColor": [
+    0.05000000074505806,
+    0.05700000002980232,
+    0.06599999964237213,
+    1.0
+   ],
+   "metallic": 0.019999999552965164,
+   "smoothness": 0.5200000107288361,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_630e5d77bf02.png",
+   "normalMap": "Textures/Source_de3dcdea581e.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.15000000596046448,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_8321adc864e4",
+   "source": "V40 | Zinc plated bolts",
+   "baseColor": [
+    0.5199999809265137,
+    0.550000011920929,
+    0.5600000023841858,
+    1.0
+   ],
+   "metallic": 0.949999988079071,
+   "smoothness": 0.7699999958276749,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_630e5d77bf02.png",
+   "normalMap": "Textures/Source_de3dcdea581e.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.36000001430511475,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_01d66b89c6e0",
+   "source": "V40 | Carbon rubber belt and gasket",
+   "baseColor": [
+    0.017999999225139618,
+    0.020999999716877937,
+    0.023000000044703484,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.20999997854232788,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_630e5d77bf02.png",
+   "normalMap": "Textures/Source_de3dcdea581e.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.6700000166893005,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_03ac28a1a9c1",
+   "source": "V40 | Ceramic heat shield.002",
+   "baseColor": [
+    0.20000000298023224,
+    0.14499999582767487,
+    0.08399999886751175,
+    1.0
+   ],
+   "metallic": 0.5400000214576721,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_b176f3d679d6",
+   "source": "V40 | Warm graphite upholstery.002",
+   "baseColor": [
+    0.0689999982714653,
+    0.054999999701976776,
+    0.04699999839067459,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4599999785423279,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_9f5a8c7a4037",
+   "source": "V40 | Smoked glass panel.002",
+   "baseColor": [
+    0.024000000208616257,
+    0.03700000047683716,
+    0.04899999871850014,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7800000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_090e899eca7d",
+   "source": "V40 | Ice blue indicator.002",
+   "baseColor": [
+    0.09600000083446503,
+    0.38999998569488525,
+    0.5400000214576721,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7100000083446503,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_c9fccbaeacf3",
+   "source": "V40 | Signal red.002",
+   "baseColor": [
+    0.5299999713897705,
+    0.017000000923871994,
+    0.013000000268220901,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.699999988079071,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_20852f5ad937",
+   "source": "V40 | Safety yellow.002",
+   "baseColor": [
+    0.75,
+    0.47999998927116394,
+    0.024000000208616257,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6299999952316284,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_1ce36e8e088c",
+   "source": "V40 | Enclosure powder coat.002",
+   "baseColor": [
+    0.23999999463558197,
+    0.3100000023841858,
+    0.32499998807907104,
+    1.0
+   ],
+   "metallic": 0.18000000715255737,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_b53c101928b7",
+   "source": "V40 | Amber beacon.002",
+   "baseColor": [
+    0.8100000023841858,
+    0.28999999165534973,
+    0.014000000432133675,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7299999892711639,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_733feb5dd6e3",
+   "source": "V40 | Run green.002",
+   "baseColor": [
+    0.03799999877810478,
+    0.41999998688697815,
+    0.11999999731779099,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.699999988079071,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_44e1c9959d16",
+   "source": "V40 | Machined pulley faces",
+   "baseColor": [
+    0.44999998807907104,
+    0.4699999988079071,
+    0.49000000953674316,
+    1.0
+   ],
+   "metallic": 0.9399999976158142,
+   "smoothness": 0.7299999892711639,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_630e5d77bf02.png",
+   "normalMap": "Textures/Source_de3dcdea581e.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.4699999988079071,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_ad3c970c7f0a",
+   "source": "Industrial_Blue",
+   "baseColor": [
+    0.02500000037252903,
+    0.0949999988079071,
+    0.20000000298023224,
+    1.0
+   ],
+   "metallic": 0.3499999940395355,
+   "smoothness": 0.6200000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_73be7767d443",
+   "source": "Cardboard",
+   "baseColor": [
+    0.48514994978904724,
+    0.3324515223503113,
+    0.16202937066555023,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_8c287f9a0228",
+   "source": "Wall_Cream",
+   "baseColor": [
+    0.46000000834465027,
+    0.49000000953674316,
+    0.5099999904632568,
+    1.0
+   ],
+   "metallic": 0.3499999940395355,
+   "smoothness": 0.5200000107288361,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_2742274011ab",
+   "source": "Monitor.001",
+   "baseColor": [
+    0.2462013214826584,
+    0.5028864741325378,
+    0.6307571530342102,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    0.2462013214826584,
+    0.5028864741325378,
+    0.6307571530342102,
+    1.0
+   ],
+   "emissionStrength": 0.699999988079071
+  },
+  {
+   "id": "SourceMat_06fd2dcb5c11",
+   "source": "Steel_Light.001",
+   "baseColor": [
+    0.4000000059604645,
+    0.4300000071525574,
+    0.44999998807907104,
+    1.0
+   ],
+   "metallic": 0.7200000286102295,
+   "smoothness": 0.6599999964237213,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0eb7b7f51815",
+   "source": "Dark_Brown.001",
+   "baseColor": [
+    0.05448027700185776,
+    0.04373503103852272,
+    0.03560131415724754,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_094d4a805b0a",
+   "source": "Pipe.001",
+   "baseColor": [
+    0.4699999988079071,
+    0.49000000953674316,
+    0.5,
+    1.0
+   ],
+   "metallic": 0.8500000238418579,
+   "smoothness": 0.7299999892711639,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_f7d5176cb14c",
+   "source": "Pallet_Wood.001",
+   "baseColor": [
+    0.42869049310684204,
+    0.26635560393333435,
+    0.11697066575288773,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7599ba02b014",
+   "source": "Pallet_Wood",
+   "baseColor": [
+    0.42869049310684204,
+    0.26635560393333435,
+    0.11697066575288773,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_2c331ac41353",
+   "source": "Safety_Yellow",
+   "baseColor": [
+    0.800000011920929,
+    0.4300000071525574,
+    0.02500000037252903,
+    1.0
+   ],
+   "metallic": 0.30000001192092896,
+   "smoothness": 0.6399999856948853,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7991bdbb31c9",
+   "source": "V30 | Galvanized duct steel",
+   "baseColor": [
+    0.19806931912899017,
+    0.2345505803823471,
+    0.25015828013420105,
+    1.0
+   ],
+   "metallic": 0.6399999856948853,
+   "smoothness": 0.6200000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_0285154cab23",
+   "source": "Source fallback neutral",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_19380f165ad7",
+   "source": "V30 | Fan guard and hubs",
+   "baseColor": [
+    0.040915198624134064,
+    0.05612849071621895,
+    0.06847816705703735,
+    1.0
+   ],
+   "metallic": 0.6100000143051147,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_924e52eaa654",
+   "source": "V30 | Aluminum propeller",
+   "baseColor": [
+    0.34191441535949707,
+    0.38642942905426025,
+    0.4019777774810791,
+    1.0
+   ],
+   "metallic": 0.6100000143051147,
+   "smoothness": 0.6599999964237213,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_4c1a3ff2a58a",
+   "source": "Orange.001",
+   "baseColor": [
+    0.6104955673217773,
+    0.27049779891967773,
+    0.07227185368537903,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_fb45dcd9b643",
+   "source": "V30 | Galvanized roller profile",
+   "baseColor": [
+    0.28744083642959595,
+    0.31398871541023254,
+    0.3277781009674072,
+    1.0
+   ],
+   "metallic": 0.46000000834465027,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_692a92c70b20.png",
+   "normalMap": "Textures/Source_5e048963304c.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_cf9e0ebb4afe",
+   "source": "V36 | Electrical metallic tubing",
+   "baseColor": [
+    0.18447498977184296,
+    0.17464740574359894,
+    0.14995978772640228,
+    1.0
+   ],
+   "metallic": 0.46000000834465027,
+   "smoothness": 0.5099999904632568,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_a502d771ebc4",
+   "source": "V36 | Graphite flex and box set",
+   "baseColor": [
+    0.07618538290262222,
+    0.07036009430885315,
+    0.06301001459360123,
+    1.0
+   ],
+   "metallic": 0.11999999731779099,
+   "smoothness": 0.4700000286102295,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_aac80114d9b2",
+   "source": "V36 | Industrial satin aluminum housing",
+   "baseColor": [
+    0.38132601976394653,
+    0.38642942905426025,
+    0.3613067865371704,
+    1.0
+   ],
+   "metallic": 0.44999998807907104,
+   "smoothness": 0.5900000035762787,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_db76b5576066",
+   "source": "V36 | Opal white diffuser",
+   "baseColor": [
+    0.7230551242828369,
+    0.7454041838645935,
+    0.715693473815918,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6599999964237213,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    0.8899999856948853,
+    0.9100000262260437,
+    0.8899999856948853,
+    1.0
+   ],
+   "emissionStrength": 1.5499999523162842
+  },
+  {
+   "id": "SourceMat_f82c45a1c53d",
+   "source": "V36 | Suspension black galvanized steel",
+   "baseColor": [
+    0.04373503103852272,
+    0.04817182570695877,
+    0.05126945674419403,
+    1.0
+   ],
+   "metallic": 0.41999998688697815,
+   "smoothness": 0.4399999976158142,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_af1945f22558",
+   "source": "V35 | Dark galvanized suspension and conduit",
+   "baseColor": [
+    0.08437620848417282,
+    0.09084171056747437,
+    0.09305896610021591,
+    1.0
+   ],
+   "metallic": 0.3400000035762787,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_ccdef5b82458",
+   "source": "Warm_Lamp",
+   "baseColor": [
+    1.0,
+    0.8713670969009399,
+    0.5711248517036438,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.13999998569488525,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    0.8713670969009399,
+    0.5711248517036438,
+    1.0
+   ],
+   "emissionStrength": 3.0
+  },
+  {
+   "id": "SourceMat_4b816cae6857",
+   "source": "Reflector aluminium.001",
+   "baseColor": [
+    0.75,
+    0.7900000214576721,
+    0.8100000023841858,
+    1.0
+   ],
+   "metallic": 0.9399999976158142,
+   "smoothness": 0.880000002682209,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d296e77094ce",
+   "source": "Mirror silver.001",
+   "baseColor": [
+    0.800000011920929,
+    0.8299999833106995,
+    0.8500000238418579,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.974999999627471,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_9fb99ea60b0d",
+   "source": "Red tail lens.001",
+   "baseColor": [
+    0.3199999928474426,
+    0.004000000189989805,
+    0.00800000037997961,
+    1.0
+   ],
+   "metallic": 0.15000000596046448,
+   "smoothness": 0.7999999970197678,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7e70f491b846",
+   "source": "Amber indicator lens.001",
+   "baseColor": [
+    0.800000011920929,
+    0.17000000178813934,
+    0.00800000037997961,
+    1.0
+   ],
+   "metallic": 0.11999999731779099,
+   "smoothness": 0.7999999970197678,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_62364cf9441e",
+   "source": "Daytime running optics.001",
+   "baseColor": [
+    0.75,
+    0.8799999952316284,
+    0.9800000190734863,
+    1.0
+   ],
+   "metallic": 0.20000000298023224,
+   "smoothness": 0.8199999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    0.6000000238418579,
+    0.800000011920929,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.6000000238418579
+  },
+  {
+   "id": "SourceMat_1433bc2e0218",
+   "source": "Cast alloy.001",
+   "baseColor": [
+    0.2199999988079071,
+    0.25,
+    0.27000001072883606,
+    1.0
+   ],
+   "metallic": 0.7200000286102295,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_c380dcdf3f25",
+   "source": "V40 | Diffused panel lens",
+   "baseColor": [
+    0.9646862745285034,
+    0.8713670969009399,
+    0.6938717365264893,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6100000143051147,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    0.9800000190734863,
+    0.8999999761581421,
+    0.7300000190734863,
+    1.0
+   ],
+   "emissionStrength": 3.0
+  },
+  {
+   "id": "SourceMat_c17b6baac86f",
+   "source": "V42 | service yellow satin enamel",
+   "baseColor": [
+    0.7991027235984802,
+    0.4125426113605499,
+    0.028426039963960648,
+    1.0
+   ],
+   "metallic": 0.3199999928474426,
+   "smoothness": 0.5600000023841858,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_8d1aced1fd7d.png",
+   "normalMap": "Textures/Source_16c214120bdf.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.18000000715255737,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_7e603706c18d",
+   "source": "V41 | Machined plate with dark green status",
+   "baseColor": [
+    0.17464740574359894,
+    0.3915724754333496,
+    0.2541520893573761,
+    1.0
+   ],
+   "metallic": 0.20999999344348907,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_e8ba954a5a00",
+   "source": "V46 Finish | Industrial amber powder enamel",
+   "baseColor": [
+    0.6899999976158142,
+    0.3400000035762787,
+    0.07500000298023224,
+    1.0
+   ],
+   "metallic": 0.3400000035762787,
+   "smoothness": 0.44999998807907104,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_a45101c57258.png",
+   "normalMap": "Textures/Source_c446c2b1e409.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.5199999809265137,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_baf16d8ebb40",
+   "source": "V42 | anti-slip carriage pad",
+   "baseColor": [
+    0.027320891618728638,
+    0.039546236395835876,
+    0.0423114113509655,
+    1.0
+   ],
+   "metallic": 0.11999999731779099,
+   "smoothness": 0.3399999737739563,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_62a582620101.png",
+   "normalMap": "Textures/Source_16c214120bdf.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.18000000715255737,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_1fe10b4b06c7",
+   "source": "V44 | Matte shadow lining",
+   "baseColor": [
+    0.021219009533524513,
+    0.03071344457566738,
+    0.03688944876194,
+    1.0
+   ],
+   "metallic": 0.10000000149011612,
+   "smoothness": 0.2200000286102295,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_bb63e4fcb01c",
+   "source": "V44 | Dark blue powder coat on powered picker frame",
+   "baseColor": [
+    0.03071344457566738,
+    0.08228270709514618,
+    0.11443537473678589,
+    1.0
+   ],
+   "metallic": 0.49000000953674316,
+   "smoothness": 0.5399999916553497,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_09ddc0792488",
+   "source": "V44 | Neutral grey formed deck track",
+   "baseColor": [
+    0.08650045841932297,
+    0.109461709856987,
+    0.12477181851863861,
+    1.0
+   ],
+   "metallic": 0.4399999976158142,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_a26c153b8758",
+   "source": "V7 A metal-v2 rotor.001",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.9100000262260437,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_b97f5339886a.png",
+   "normalMap": "",
+   "roughnessMap": "Textures/Source_d7b8156b71e1.png",
+   "metallicMap": "Textures/Source_d7b8156b71e1.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_a26c153b8758_Surface.png",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_99ee28f02398",
+   "source": "V7 A cast graphite.001",
+   "baseColor": [
+    0.04800000041723251,
+    0.0560000017285347,
+    0.05999999865889549,
+    1.0
+   ],
+   "metallic": 0.47999998927116394,
+   "smoothness": 0.49000000953674316,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d3247ccf8ddf",
+   "source": "V7 A metal-v2 rim.001",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.9599999785423279,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_32aa6899e749.png",
+   "normalMap": "",
+   "roughnessMap": "Textures/Source_90d3397620c5.png",
+   "metallicMap": "Textures/Source_90d3397620c5.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_d3247ccf8ddf_Surface.png",
+   "normalScale": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_e375e84edf45",
+   "source": "V6 reviewed passenger tire rubber.001",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_71947edac0bc.png",
+   "normalMap": "Textures/Source_6970e0c73110.png",
+   "roughnessMap": "Textures/Source_05b493c2cca3.png",
+   "metallicMap": "Textures/Source_05b493c2cca3.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_e375e84edf45_Surface.png",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_9dcddc9a7049",
+   "source": "V37 | Kitting steel blue-gray",
+   "baseColor": [
+    0.08650045841932297,
+    0.13013647496700287,
+    0.16202937066555023,
+    1.0
+   ],
+   "metallic": 0.23000000417232513,
+   "smoothness": 0.4700000286102295,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_47bb543301e0",
+   "source": "V37 | Galvanized caster and retaining frame",
+   "baseColor": [
+    0.2345505803823471,
+    0.2462013214826584,
+    0.2345505803823471,
+    1.0
+   ],
+   "metallic": 0.41999998688697815,
+   "smoothness": 0.4300000071525574,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_81d272b0099f",
+   "source": "V37 | Kitting restraint and wheel rubber",
+   "baseColor": [
+    0.0382043719291687,
+    0.040915198624134064,
+    0.03688944876194,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.2900000214576721,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_309e237a0bfe",
+   "source": "V37 | Kitting shelf plywood",
+   "baseColor": [
+    0.28744083642959595,
+    0.18782077729701996,
+    0.09758734703063965,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.32999998331069946,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_fc55cadd10fc",
+   "source": "V37 | Kitting lower rail safety enamel",
+   "baseColor": [
+    0.4910208582878113,
+    0.2541520893573761,
+    0.03560131415724754,
+    1.0
+   ],
+   "metallic": 0.1599999964237213,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_fff749e0ce97",
+   "source": "V37 | Service access hatch ochre",
+   "baseColor": [
+    0.4019777774810791,
+    0.21952620148658752,
+    0.026241222396492958,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.2900000214576721,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_00b5aa4c7c59",
+   "source": "V37 | Faded ivory stencil paint",
+   "baseColor": [
+    0.6514056324958801,
+    0.6104955673217773,
+    0.5271151065826416,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.26999998092651367,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_9b4f964cb5dc",
+   "source": "tripo_mat_519ae9ba-91a8-4e25-8958-54eb8e83ecab",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.10000002384185791,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_eacd8e58b5d4.jpg",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_ab885fbd15a2",
+   "source": "V43 | Black vestibule recess, coarse charcoal",
+   "baseColor": [
+    0.01850022003054619,
+    0.024157632142305374,
+    0.027320891618728638,
+    1.0
+   ],
+   "metallic": 0.05000000074505806,
+   "smoothness": 0.11000001430511475,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_604a6dad9c9a",
+   "source": "Receiver03 | Safety slats Far",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_0f90c74e4a26.png",
+   "normalMap": "Textures/Source_c89abdbaf823.png",
+   "roughnessMap": "Textures/Source_6cf44550b7b7.png",
+   "metallicMap": "Textures/Source_6cf44550b7b7.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_604a6dad9c9a_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_4522cde8ab18",
+   "source": "Receiver03 | Safety slats Near",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_40f948dd0ec2.png",
+   "normalMap": "Textures/Source_80128345fe2d.png",
+   "roughnessMap": "Textures/Source_7a24ba7f8684.png",
+   "metallicMap": "Textures/Source_7a24ba7f8684.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_4522cde8ab18_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_65e9375044e6",
+   "source": "Return07 | zinc edge rail",
+   "baseColor": [
+    0.10999999940395355,
+    0.12999999523162842,
+    0.1599999964237213,
+    1.0
+   ],
+   "metallic": 0.7300000190734863,
+   "smoothness": 0.6200000047683716,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_34b077c17d2e",
+   "source": "Return07 | dark guide slot",
+   "baseColor": [
+    0.023000000044703484,
+    0.029999999329447746,
+    0.03700000047683716,
+    1.0
+   ],
+   "metallic": 0.46000000834465027,
+   "smoothness": 0.4100000262260437,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_1d9397cbccd4",
+   "source": "Return01 | Safety slats Far",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_f8950e171166.png",
+   "normalMap": "Textures/Source_b84ca66f0012.png",
+   "roughnessMap": "Textures/Source_150af41e0a54.png",
+   "metallicMap": "Textures/Source_150af41e0a54.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_1d9397cbccd4_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_d38c4cbab84f",
+   "source": "V44 | Warm safety enamel identification",
+   "baseColor": [
+    0.672443151473999,
+    0.35640013217926025,
+    0.02518685907125473,
+    1.0
+   ],
+   "metallic": 0.30000001192092896,
+   "smoothness": 0.5300000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_05b946c1897d",
+   "source": "V44 | Zinc-turned powered rollers",
+   "baseColor": [
+    0.366252601146698,
+    0.40724021196365356,
+    0.3967552185058594,
+    1.0
+   ],
+   "metallic": 0.7799999713897705,
+   "smoothness": 0.6299999952316284,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_626bbc4e50df",
+   "source": "Return01 | Safety slats Near",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_ad7cfd95cc3d.png",
+   "normalMap": "Textures/Source_f97eb7e80ca8.png",
+   "roughnessMap": "Textures/Source_8f52f7f11aaa.png",
+   "metallicMap": "Textures/Source_8f52f7f11aaa.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_626bbc4e50df_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_94f9cffd0305",
+   "source": "Return07 | Safety slats Far",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_e6dc79e8c66f.png",
+   "normalMap": "Textures/Source_2659a32f7ffb.png",
+   "roughnessMap": "Textures/Source_92fc8402e56a.png",
+   "metallicMap": "Textures/Source_92fc8402e56a.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_94f9cffd0305_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_6540141f394d",
+   "source": "Return07 | Safety slats Near",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_5ca148f6bda5.png",
+   "normalMap": "Textures/Source_02d48da91290.png",
+   "roughnessMap": "Textures/Source_3bfda7a2edcd.png",
+   "metallicMap": "Textures/Source_3bfda7a2edcd.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_6540141f394d_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_b340b417e62d",
+   "source": "Wheel test | Amber carriage enamel.001",
+   "baseColor": [
+    0.7400000095367432,
+    0.38999998569488525,
+    0.03700000047683716,
+    1.0
+   ],
+   "metallic": 0.2800000011920929,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_ccaa589f35f8",
+   "source": "Wheel test | Chassis head contact pads.001",
+   "baseColor": [
+    0.0560000017285347,
+    0.06199999898672104,
+    0.06700000166893005,
+    1.0
+   ],
+   "metallic": 0.03999999910593033,
+   "smoothness": 0.3500000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_e3a3804ad71c",
+   "source": "Wheel test | Machined guide steel",
+   "baseColor": [
+    0.5099999904632568,
+    0.550000011920929,
+    0.5699999928474426,
+    1.0
+   ],
+   "metallic": 0.6399999856948853,
+   "smoothness": 0.6800000071525574,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_cfc7df7eab31",
+   "source": "Wheel test | Chassis head contact pads",
+   "baseColor": [
+    0.0560000017285347,
+    0.06199999898672104,
+    0.06700000166893005,
+    1.0
+   ],
+   "metallic": 0.03999999910593033,
+   "smoothness": 0.3500000238418579,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_6fd19b938280",
+   "source": "Wheel test | Slate structural paint",
+   "baseColor": [
+    0.11599999666213989,
+    0.1770000010728836,
+    0.21899999678134918,
+    1.0
+   ],
+   "metallic": 0.2800000011920929,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_dab41e9f39e8",
+   "source": "Wheel test | Amber carriage enamel",
+   "baseColor": [
+    0.7400000095367432,
+    0.38999998569488525,
+    0.03700000047683716,
+    1.0
+   ],
+   "metallic": 0.2800000011920929,
+   "smoothness": 0.48000001907348633,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_d56137c8399a",
+   "source": "Dynamometer | Scrolling packed tread",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12000000476837158,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_375d3b796ac0.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_a80731dfd55e",
+   "source": "Dolly saddle | Graphite cast-steel body",
+   "baseColor": [
+    0.07199999690055847,
+    0.08900000154972076,
+    0.10700000077486038,
+    1.0
+   ],
+   "metallic": 0.5,
+   "smoothness": 0.6399999856948853,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_11a5026dc2bd",
+   "source": "Dolly saddle | Machined steel perimeter",
+   "baseColor": [
+    0.25,
+    0.2800000011920929,
+    0.30000001192092896,
+    1.0
+   ],
+   "metallic": 0.6800000071525574,
+   "smoothness": 0.699999988079071,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_7bf02723a068",
+   "source": "Dolly saddle | Bonded rectangle contact surface",
+   "baseColor": [
+    0.10700000077486038,
+    0.11900000274181366,
+    0.13099999725818634,
+    1.0
+   ],
+   "metallic": 0.18000000715255737,
+   "smoothness": 0.49000000953674316,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_48d93d717ea9",
+   "source": "Dolly | quiet grey steel with UV markings",
+   "baseColor": [
+    0.17000000178813934,
+    0.1899999976158142,
+    0.20999999344348907,
+    1.0
+   ],
+   "metallic": 0.46000000834465027,
+   "smoothness": 0.4700000286102295,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_2139fff13d70.png",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_5f47b00efbe8",
+   "source": "Dolly | dark lower running rails",
+   "baseColor": [
+    0.054999999701976776,
+    0.0689999982714653,
+    0.07900000363588333,
+    1.0
+   ],
+   "metallic": 0.4699999988079071,
+   "smoothness": 0.42000001668930054,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_22f7bd505600",
+   "source": "LeakBooth_Brushed_Stainless",
+   "baseColor": [
+    0.5,
+    0.5299999713897705,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.8500000238418579,
+   "smoothness": 0.7400000095367432,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_b840d7d5b223",
+   "source": "V46 Inspection | Brushed stainless booth skin",
+   "baseColor": [
+    0.5799999833106995,
+    0.6150000095367432,
+    0.6399999856948853,
+    1.0
+   ],
+   "metallic": 0.7900000214576721,
+   "smoothness": 0.5699999928474426,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_44917cfd54c0.png",
+   "normalMap": "Textures/Source_2c88068880a0.png",
+   "roughnessMap": "Textures/Source_496b9130b241.png",
+   "metallicMap": "Textures/Source_496b9130b241.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_b840d7d5b223_Surface.png",
+   "normalScale": 0.7099999785423279,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_692ce903a6fb",
+   "source": "LeakBooth_Observation_Glass",
+   "baseColor": [
+    0.8799999952316284,
+    0.949999988079071,
+    0.9800000190734863,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.9200000017881393,
+   "alpha": 1.0,
+   "transmission": 1.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_ef8348c9087c",
+   "source": "Mesh_Dark.001",
+   "baseColor": [
+    0.06499999761581421,
+    0.07500000298023224,
+    0.07999999821186066,
+    1.0
+   ],
+   "metallic": 0.75,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_72a3b05f1c20",
+   "source": "Unity fuel | FuelGreen",
+   "baseColor": [
+    0.05999999865889549,
+    0.5799999833106995,
+    0.3499999940395355,
+    1.0
+   ],
+   "metallic": 0.699999988079071,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_04652400eeb4",
+   "source": "Unity fuel | SupplySteel",
+   "baseColor": [
+    0.3199999928474426,
+    0.3799999952316284,
+    0.4099999964237213,
+    1.0
+   ],
+   "metallic": 0.699999988079071,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_6f84e941bea3",
+   "source": "Unity fuel | SupplyDark",
+   "baseColor": [
+    0.10999999940395355,
+    0.15000000596046448,
+    0.1899999976158142,
+    1.0
+   ],
+   "metallic": 0.699999988079071,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_9d3f0056b360",
+   "source": "Unity fuel | InspectionLens",
+   "baseColor": [
+    0.11999999731779099,
+    0.20000000298023224,
+    0.25,
+    1.0
+   ],
+   "metallic": 0.699999988079071,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_225c343cbe42",
+   "source": "Unity fuel | SafetyYellow",
+   "baseColor": [
+    0.9599999785423279,
+    0.6399999856948853,
+    0.10000000149011612,
+    1.0
+   ],
+   "metallic": 0.699999988079071,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "",
+   "normalMap": "",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "id": "SourceMat_feb622199f20",
+   "source": "V46 Finish | Yellow and black obstacle guard",
+   "baseColor": [
+    0.9599999785423279,
+    0.5899999737739563,
+    0.03200000151991844,
+    1.0
+   ],
+   "metallic": 0.25,
+   "smoothness": 0.5999999940395355,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_e94962163833.png",
+   "normalMap": "Textures/Source_74abc0634bfe.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.46000000834465027,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_80d7c38a56e2",
+   "source": "V46 | Dolly pressed carrier and fastener atlas",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_37dae6f6783b.png",
+   "normalMap": "Textures/Source_334ffec9ef1a.png",
+   "roughnessMap": "Textures/Source_960f490a977b.png",
+   "metallicMap": "Textures/Source_584b920bb892.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_80d7c38a56e2_Surface.png",
+   "normalScale": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_de386584ecf0",
+   "source": "SideSupply04 | Safety slats Far",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_ce6a59f7b024.png",
+   "normalMap": "Textures/Source_7673b45fcfcf.png",
+   "roughnessMap": "Textures/Source_4e978cba881f.png",
+   "metallicMap": "Textures/Source_4e978cba881f.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_de386584ecf0_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_ffcb67d4acd4",
+   "source": "SideSupply04 | Safety slats Near",
+   "baseColor": [
+    0.23999999463558197,
+    0.27000001072883606,
+    0.3100000023841858,
+    1.0
+   ],
+   "metallic": 0.8199999928474426,
+   "smoothness": 0.5800000131130219,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_f749e4839811.png",
+   "normalMap": "Textures/Source_6780c0ad1b44.png",
+   "roughnessMap": "Textures/Source_15181ceec5c4.png",
+   "metallicMap": "Textures/Source_15181ceec5c4.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_ffcb67d4acd4_Surface.png",
+   "normalScale": 1.2000000476837158,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color",
+   "uvRepeat": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "SourceMat_2c7f9364edb6",
+   "source": "V46 Inspection | Baked bearing cover fasteners",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.2800000011920929,
+   "smoothness": 0.42000001668930054,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_1a02be994ff5.png",
+   "normalMap": "Textures/Source_f5e2bb32d260.png",
+   "roughnessMap": "",
+   "metallicMap": "",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "",
+   "normalScale": 0.75,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  },
+  {
+   "id": "SourceMat_5bdafe96b8c5",
+   "source": "V46 Hangers | Service yellow and hardware PBR atlas",
+   "baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.2199999988079071,
+   "smoothness": 0.675000011920929,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "colorMap": "Textures/Source_7c60b24557d8.png",
+   "normalMap": "Textures/Source_6d5e4dcd0a2b.png",
+   "roughnessMap": "Textures/Source_060802a45592.png",
+   "metallicMap": "Textures/Source_174c2121efde.png",
+   "alphaMap": "",
+   "emissionMap": "",
+   "unitySurfaceMap": "Textures/SourceMat_5bdafe96b8c5_Surface.png",
+   "normalScale": 0.8500000238418579,
+   "emission": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "colorOutput": "Color"
+  }
+ ]
+}

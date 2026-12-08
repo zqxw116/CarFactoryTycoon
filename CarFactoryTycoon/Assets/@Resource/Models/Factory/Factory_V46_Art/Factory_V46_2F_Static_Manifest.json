@@ -1,0 +1,284 @@
+{
+  "blender_source": "C:\\Users\\sky\\Documents\\ChatGPT\\CarFactoryTycon 2\\Blender\\2026-11-21\\Factory v46 - Flush discharge dock\\Factory_Warehouse_v46_Review.blend",
+  "asset": "Factory_V46_2F_Static.fbx",
+  "groups": {
+    "FixedRails": [
+      {
+        "node": "FixedRails_01",
+        "blender_source": "Loaded east / U-turn / west into lift | actual rolling rail",
+        "bounds_m": [
+          [
+            -47.79999923706055,
+            22.309999465942383,
+            11.56399917602539
+          ],
+          [
+            10.790000915527344,
+            33.48999786376953,
+            11.868000030517578
+          ]
+        ],
+        "triangles": 9048,
+        "material_slots": [
+          "V40 | Satin blue-black mechanical frame",
+          "V40 | Industrial ochre carriage steel"
+        ]
+      },
+      {
+        "node": "FixedRails_02",
+        "blender_source": "Empty return west to vendor | actual rolling rail",
+        "bounds_m": [
+          [
+            -53.38999938964844,
+            22.309999465942383,
+            11.56399917602539
+          ],
+          [
+            0.0,
+            33.48994064331055,
+            11.868000030517578
+          ]
+        ],
+        "triangles": 8024,
+        "material_slots": [
+          "V40 | Satin blue-black mechanical frame",
+          "V40 | Desaturated blue guide housings"
+        ]
+      },
+      {
+        "node": "FixedRails_03",
+        "blender_source": "Roof-clipped rods, rail saddles and splice plates",
+        "bounds_m": [
+          [
+            -34.11826705932617,
+            22.165000915527344,
+            11.839999198913574
+          ],
+          [
+            10.718997955322266,
+            33.6349983215332,
+            22.76749610900879
+          ]
+        ],
+        "triangles": 1200,
+        "material_slots": [
+          "V40 | Zinc fork pads and tubular stock",
+          "V43 | Smooth galvanized structural steel"
+        ]
+      }
+    ],
+    "MaintenanceDecks": [
+      {
+        "node": "MaintenanceDecks_01",
+        "blender_source": "Curved underbody deck, uninterrupted side path and switchback stair",
+        "bounds_m": [
+          [
+            -44.21171188354492,
+            19.98200035095215,
+            0.0
+          ],
+          [
+            15.80095100402832,
+            38.15999984741211,
+            22.066829681396484
+          ]
+        ],
+        "triangles": 14880,
+        "material_slots": [
+          "V40 | Mechanical walk deck and painted checker tread",
+          "V40 | Satin blue-black mechanical frame",
+          "V40 | Industrial ochre carriage steel",
+          "V40 | Zinc fork pads and tubular stock",
+          "V43 | Zinc pressed checker plate catch deck",
+          "V43 | Serrated galvanized grating, cutout",
+          "V43 | Smooth galvanized structural steel"
+        ]
+      },
+      {
+        "node": "MaintenanceDecks_02",
+        "blender_source": "Exterior gallery steel, foundations and loading floor",
+        "bounds_m": [
+          [
+            -57.79999923706055,
+            18.5,
+            -0.2199999988079071
+          ],
+          [
+            -37.20000076293945,
+            37.5,
+            12.220000267028809
+          ]
+        ],
+        "triangles": 396,
+        "material_slots": [
+          "V40 | Mechanical walk deck and painted checker tread",
+          "V43 | Smooth galvanized structural steel",
+          "V40 | Zinc fork pads and tubular stock"
+        ]
+      },
+      {
+        "node": "MaintenanceDecks_03",
+        "blender_source": "Open upper landing, guardrails and grated service spur",
+        "bounds_m": [
+          [
+            -3.479999542236328,
+            25.614999771118164,
+            8.319999694824219
+          ],
+          [
+            3.5575008392333984,
+            31.889999389648438,
+            9.557999610900879
+          ]
+        ],
+        "triangles": 444,
+        "material_slots": [
+          "V41 | Satin lift chassis",
+          "V41 | Hardened guide and roller ends",
+          "V41 | Warm safety enamel on forks and pit"
+        ]
+      }
+    ],
+    "FixedHandoffs": [
+      {
+        "node": "FixedHandoffs_01",
+        "blender_source": "Main Hoist Guide Columns, Beam and Drive Motor",
+        "bounds_m": [
+          [
+            -2.9600000381469727,
+            20.594999313354492,
+            0.0
+          ],
+          [
+            2.960000991821289,
+            24.405000686645508,
+            12.229000091552734
+          ]
+        ],
+        "triangles": 276,
+        "material_slots": [
+          "V43 | Smooth galvanized structural steel",
+          "V40 | Zinc fork pads and tubular stock",
+          "V40 | Industrial ochre carriage steel",
+          "V43 | Smooth galvanized structural steel"
+        ]
+      },
+      {
+        "node": "FixedHandoffs_02",
+        "blender_source": "Side Lift Portal, Upper Transfer Tracks and Controls",
+        "bounds_m": [
+          [
+            -2.890000343322754,
+            23.98000144958496,
+            0.0
+          ],
+          [
+            3.0400009155273438,
+            29.100000381469727,
+            9.28499984741211
+          ]
+        ],
+        "triangles": 312,
+        "material_slots": [
+          "V43 | Smooth galvanized structural steel",
+          "V40 | Zinc fork pads and tubular stock",
+          "V43 | Smooth galvanized structural steel"
+        ]
+      },
+      {
+        "node": "FixedHandoffs_03",
+        "blender_source": "Main drop lift | loaded dolly vertical guides | Outboard bearing sets, motor covers, plates and cables",
+        "bounds_m": [
+          [
+            -3.5399999618530273,
+            20.487499237060547,
+            0.060124874114990234
+          ],
+          [
+            3.539999008178711,
+            24.512500762939453,
+            12.065000534057617
+          ]
+        ],
+        "triangles": 1408,
+        "material_slots": [
+          "V41 | Slate blue cover and bearing housings",
+          "V41 | Hardened guide and roller ends",
+          "V41 | Belt, elastomer and roller coating",
+          "V41 | Satin lift chassis",
+          "V41 | Warm safety enamel on forks and pit"
+        ]
+      },
+      {
+        "node": "FixedHandoffs_04",
+        "blender_source": "Side lift | empty dolly vertical feeder | Outboard bearing sets, motor covers, plates and cables",
+        "bounds_m": [
+          [
+            -3.40000057220459,
+            25.52750015258789,
+            0.04524993896484375
+          ],
+          [
+            3.3999996185302734,
+            29.272499084472656,
+            9.09000015258789
+          ]
+        ],
+        "triangles": 1408,
+        "material_slots": [
+          "V41 | Slate blue cover and bearing housings",
+          "V41 | Hardened guide and roller ends",
+          "V41 | Belt, elastomer and roller coating",
+          "V41 | Satin lift chassis",
+          "V41 | Warm safety enamel on forks and pit"
+        ]
+      },
+      {
+        "node": "FixedHandoffs_05",
+        "blender_source": "V42 Grey Fixed Portal | rolled webs and bolted splice plates",
+        "bounds_m": [
+          [
+            -3.078000068664551,
+            20.547000885009766,
+            -0.690000057220459
+          ],
+          [
+            3.0779991149902344,
+            24.452999114990234,
+            12.419000625610352
+          ]
+        ],
+        "triangles": 1736,
+        "material_slots": [
+          "V43 | Smooth galvanized structural steel",
+          "V42 | shafts and polished rail steel"
+        ]
+      }
+    ]
+  },
+  "markers": {
+    "Origin": [
+      0,
+      0,
+      0
+    ],
+    "MetricX": [
+      1,
+      0,
+      0
+    ],
+    "MetricY": [
+      0,
+      1,
+      0
+    ],
+    "MetricZ": [
+      0,
+      0,
+      1
+    ]
+  },
+  "desired_unity_metre_registration": "Blender (x,y,z) maps to Unity (57+x,-0.41+z,12.5+y). Derive importer rotation from marker positions.",
+  "collision_policy": "Visual renderers only. No automated colliders or child gameplay components.",
+  "excluded": "Static ground, car actors, workers, forklifts, robots, station, conveyors, dynamic lift parts, existing wall, and portals."
+}
