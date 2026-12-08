@@ -1,0 +1,17 @@
+validPrepared=true; spray=True; roller=True; scan=True; fueling=True; doorOpen=True; minZ=-33.8; returned=True; settlements=1; accepted=True; successDelta=1; incomeDelta=1600; autoRunning=False; stage=완성차 출고 완료; timeout=False
+0.1s active|Idle|pass=False|door=False|settled=0|auto=True progress=0.7524 pos=(62.13, 0.00, -0.37) reason=최종 스캔 미완료
+6.6s active|Idle|pass=True|door=False|settled=0|auto=True progress=0.8749 pos=(36.00, 0.00, -1.00) reason=
+12.7s active|PickingUp|pass=True|door=False|settled=0|auto=True progress=0.9743 pos=(38.42, 0.00, -10.00) reason=
+12.8s active|Approaching|pass=True|door=False|settled=0|auto=True progress=0.9743 pos=(38.42, 0.00, -10.00) reason=
+13.0s active|Connecting|pass=True|door=False|settled=0|auto=True progress=0.9743 pos=(38.42, 0.00, -10.00) reason=
+13.2s active|Fueling|pass=True|door=False|settled=0|auto=True progress=0.9743 pos=(38.42, 0.00, -10.00) reason=
+13.7s active|Disconnecting|pass=True|door=False|settled=0|auto=True progress=0.9743 pos=(38.42, 0.00, -10.00) reason=
+13.7s active|Returning|pass=True|door=False|settled=0|auto=True progress=0.9747 pos=(38.50, 0.00, -10.00) reason=
+13.9s active|Parking|pass=True|door=False|settled=0|auto=True progress=0.9781 pos=(39.24, 0.00, -10.00) reason=
+14.0s active|Idle|pass=True|door=False|settled=0|auto=True progress=0.9789 pos=(39.42, 0.00, -10.00) reason=
+15.2s active|Idle|pass=False|door=False|settled=1|auto=True progress=1.0000 pos=(43.93, 0.00, -10.00) reason=최종 스캔 미완료
+15.3s active|Idle|pass=False|door=True|settled=1|auto=True progress=1.0000 pos=(52.18, -0.30, -19.34) reason=최종 스캔 미완료
+15.6s pooled|Idle|pass=False|door=True|settled=1|auto=False progress=1.0000 pos=(57.00, -0.53, -33.80) reason=최종 스캔 미완료
+
+Cleanup: edit=True; normalUnchanged=True; qaRestored=True; qaFlag=False; sceneDirty=True; timeScale=1
+Console errors: 0

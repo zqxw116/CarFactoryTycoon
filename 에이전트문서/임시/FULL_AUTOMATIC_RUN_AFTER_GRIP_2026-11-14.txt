@@ -1,0 +1,13 @@
+running=False; seconds=56.2; funded=False; maxOpen=1; income=0; balance=0
+56.2s 중단 · 집기 슬롯 접근 통로 없음 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.074,task=0,wash=1.000,prefix=1; car-3869984/2:p=0.119,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.042,task=-1,wash=0.042,prefix=1
+0.0s 생산 준비 | open=1 visible=1 ok=0 reject=0 | 
+2.3s 창고 · 보급자 고용 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.013,task=-1,wash=0.000,prefix=1; car-3869984/2:p=0.068,task=-1,wash=0.000,prefix=1
+4.3s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3869984/2:p=0.070,task=-1,wash=0.000,prefix=1
+10.5s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3869984/2:p=0.070,task=-1,wash=0.757,prefix=1
+20.6s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3869984/2:p=0.070,task=-1,wash=0.905,prefix=1
+25.6s 연속 생산 · 체결 / 검사 / 지게차 인수 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.042,task=-1,wash=0.000,prefix=1; car-3869984/2:p=0.076,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.013,task=-1,wash=0.000,prefix=1
+29.8s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.070,task=-1,wash=0.337,prefix=1; car-3869984/2:p=0.119,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.041,task=-1,wash=0.000,prefix=1
+31.8s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.070,task=-1,wash=0.381,prefix=1; car-3869984/2:p=0.119,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.041,task=-1,wash=0.000,prefix=1
+41.9s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.070,task=-1,wash=0.813,prefix=1; car-3869984/2:p=0.119,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.041,task=-1,wash=0.042,prefix=1
+50.1s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.070,task=-1,wash=0.999,prefix=1; car-3869984/2:p=0.119,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.041,task=-1,wash=0.042,prefix=1
+56.2s 중단 · 집기 슬롯 접근 통로 없음 | open=1 visible=1 ok=0 reject=0 | car-3872380/2:p=0.074,task=0,wash=1.000,prefix=1; car-3869984/2:p=0.119,task=0,wash=1.000,prefix=1; car-3874776/2:p=0.042,task=-1,wash=0.042,prefix=1

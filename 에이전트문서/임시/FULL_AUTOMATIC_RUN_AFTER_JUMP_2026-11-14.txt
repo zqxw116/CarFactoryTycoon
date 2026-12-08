@@ -1,0 +1,12 @@
+running=False; seconds=56.9; funded=False; maxOpen=1; income=0; balance=0
+56.9s 중단 · 망치 접촉 실패 · 조작부 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.090,task=0,wash=1.000,prefix=1; car-3819326/2:p=0.060,task=-1,wash=0.000,prefix=1; car-3821722/2:p=0.031,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.119,task=0,wash=1.000,prefix=1
+0.5s 창고 · 보급자 고용 | open=1 visible=1 ok=0 reject=0 | car-3814534/2:p=0.070,task=-1,wash=0.000,prefix=1
+4.8s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.040,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.070,task=-1,wash=0.000,prefix=1
+11.1s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.070,task=-1,wash=0.461,prefix=1
+21.2s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.041,task=-1,wash=0.041,prefix=1; car-3814534/2:p=0.070,task=-1,wash=0.800,prefix=1
+28.6s 연속 생산 · 체결 / 검사 / 지게차 인수 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.042,task=-1,wash=0.041,prefix=1; car-3819326/2:p=0.013,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.074,task=0,wash=1.000,prefix=1
+30.7s 연속 생산 · 체결 / 검사 / 지게차 인수 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.069,task=-1,wash=0.041,prefix=1; car-3819326/2:p=0.036,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.113,task=0,wash=1.000,prefix=1
+32.7s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.070,task=-1,wash=0.398,prefix=1; car-3819326/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.119,task=0,wash=1.000,prefix=1
+40.8s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.070,task=-1,wash=0.798,prefix=1; car-3819326/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.119,task=0,wash=1.000,prefix=1
+50.7s 조작부 · 부품 집기 / 부착 / 망치 체결 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.076,task=0,wash=1.000,prefix=1; car-3819326/2:p=0.043,task=-1,wash=0.000,prefix=1; car-3821722/2:p=0.013,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.119,task=0,wash=1.000,prefix=1
+56.9s 중단 · 망치 접촉 실패 · 조작부 | open=1 visible=1 ok=0 reject=0 | car-3816930/2:p=0.090,task=0,wash=1.000,prefix=1; car-3819326/2:p=0.060,task=-1,wash=0.000,prefix=1; car-3821722/2:p=0.031,task=-1,wash=0.000,prefix=1; car-3814534/2:p=0.119,task=0,wash=1.000,prefix=1

@@ -1,0 +1,10 @@
+running=False; seconds=43.5; funded=False; maxOpen=1; income=0; balance=0
+43.5s 중단 · 외판 접근 및 분사 위치 확인 필요 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.119,task=0,wash=1.000,prefix=1; car-3765658/2:p=0.042,task=-1,wash=0.000,prefix=1; car-3763262/2:p=0.074,task=-1,wash=1.000,prefix=1
+0.1s 창고 · 보급자 고용 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.070,task=-1,wash=0.000,prefix=1
+4.1s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.070,task=-1,wash=0.078,prefix=1; car-3763262/2:p=0.041,task=-1,wash=0.000,prefix=1
+10.1s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.070,task=-1,wash=0.804,prefix=1; car-3763262/2:p=0.041,task=-1,wash=0.021,prefix=1
+21.3s 연속 생산 · 체결 / 검사 / 지게차 인수 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.076,task=0,wash=1.000,prefix=1; car-3765658/2:p=0.013,task=-1,wash=0.000,prefix=1; car-3763262/2:p=0.042,task=-1,wash=0.021,prefix=1
+25.3s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.119,task=0,wash=1.000,prefix=1; car-3765658/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3763262/2:p=0.070,task=-1,wash=0.370,prefix=1
+31.3s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.119,task=0,wash=1.000,prefix=1; car-3765658/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3763262/2:p=0.070,task=-1,wash=0.804,prefix=1
+41.4s 분사건 · 차체 전체 세척 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.119,task=0,wash=1.000,prefix=1; car-3765658/2:p=0.041,task=-1,wash=0.000,prefix=1; car-3763262/2:p=0.070,task=-1,wash=1.000,prefix=1
+43.5s 중단 · 외판 접근 및 분사 위치 확인 필요 | open=1 visible=1 ok=0 reject=0 | car-3760866/2:p=0.119,task=0,wash=1.000,prefix=1; car-3765658/2:p=0.042,task=-1,wash=0.000,prefix=1; car-3763262/2:p=0.074,task=-1,wash=1.000,prefix=1

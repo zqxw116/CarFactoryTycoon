@@ -5,6 +5,8 @@ Status: ready-for-agent
 State: closed  
 Resolution: completed
 
+> 2026-11-15: 아래는 당시 검증 기록이다. 창고 상시 접근·컨베이어 구역만 잠금 및 외부 운반 셔터의 현행 변경은 [15번](15-always-accessible-warehouse.md)에서 진행한다.
+
 2026-11-13. 공장 시스템 계획 1·2의 대표 구간 통합. 구매한 공정 수를 FirstProductionLoop가 전달하면 FactoryExpansion의 바닥·가시 범위와 FactoryProductionFence의 작업 구역 충돌·NavMesh가 변경된다. 고용·납품 세대와 구역 개방은 독립적이다. 창고 동쪽 통로는 창구·적재점 기준으로 남겨 두며 현장 창고에서는 기존 보급자 고용과 운반을 사용한다. 사용하지 않는 관리 시점용 6m 클릭 박스가 실제 캐릭터를 막던 문제를 수정했다.
 
 ## 메인 씬 Play 검증

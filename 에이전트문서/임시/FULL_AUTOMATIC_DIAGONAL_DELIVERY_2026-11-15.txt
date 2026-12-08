@@ -1,0 +1,32 @@
+0.4s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+1.8s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+2.8s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+3.9s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+5.0s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+6.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+7.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+8.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+9.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+10.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+11.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+12.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+13.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+14.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+15.0s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+16.7s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+17.7s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+18.7s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+19.7s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+20.7s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+21.7s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+22.8s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+23.8s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+24.8s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+25.8s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+26.8s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+27.8s 분사건 · 차체 전체 세척 ok=0 rejected=0 income=0
+28.9s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+29.9s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+30.9s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=0 rejected=0 income=0
+32.0s 연속 생산 · 체결 / 검사 / 지게차 인수 ok=1 rejected=0 income=160
+END success=1 income=160 seconds=31.9572503999807

@@ -1,5 +1,12 @@
 # AI 에셋 생성 요청문 (Tripo / Meshy)
 
+## 2026-11-12 신규 생성 기준
+
+신규 생성에는 실측 사진·현재 차량 분할 기준·공장 배치를 앵커로 쓴다. 아래 개정 4의 animated feature film, stylized, 그림책 팔레트와 과장 비율 프롬프트는 이전 시안 재현용이다. 리깅 자세, 분할, 스케일, 내보내기 규격은 계속 참고한다.
+
+공통 시작 문구 — Realistic automotive factory game asset, real-world proportions, physically plausible materials, neutral workshop lighting, clear mechanical interfaces, full object visible.
+차량에는 consistent panel gaps, separate assembly parts, transparent windows with a visible interior를 추가한다. 로봇팔에는 articulated joints and a gripper sized for the target part를 추가한다. 생성 결과는 실제 작업 카메라에서 크기·파지·체결면을 검수한 후 채택한다.
+
 > 작성: 2026-10-28 (Claude Opus 5.5) · 개정 1: 2026-10-28 프롬프트 재검토 반영 · 스타일 기준: `ART_DIRECTION.md`
 
 ---

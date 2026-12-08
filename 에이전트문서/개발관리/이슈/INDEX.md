@@ -4,6 +4,25 @@
 
 | ID | 분류 | 작업 |
 | --- | --- | --- |
+| factory-systems/24 | enhancement | [창고 지게차 4+1·안전 경로 명세·단계 계획](factory-systems/24-warehouse-fleet-and-navigation.md) |
+| factory-systems/23 | enhancement | [지게차 충돌 방지 경로·적재 크기와 장애물 우회](factory-systems/issues/23-axis-route-and-clearance-navigation.md) |
+| vehicle-blender/04 | enhancement | [차량 V7 A 메인 전환·B/C 원본 정리](vehicle-blender/issues/04-v7-main-vehicle-integration.md) |
+| robot-arm/02 | enhancement | [신형 로봇·지게차 메시 경량화 비교](robot-arm/issues/02-mesh-optimization-comparison.md) |
+| robot-arm/01 | enhancement | [새 로봇 외형 부분 교체·기존 제어 보존](robot-arm/issues/01-new-visual-preserved-control.md) |
+| factory-systems/22 | enhancement | [평지 WASD 지게차 운전 시험 씬](factory-systems/issues/22-forklift-driving-test.md) |
+| factory-systems/12 | bug | [관리자 전체 라인 개방과 실제 출고 구간 동기화](factory-systems/issues/12-admin-full-line-opening.md) |
+| factory-systems/13 | enhancement | [Blender 차량4종 경로 확인](factory-systems/issues/13-blender-car-path-confirmation.md) |
+| factory-systems/14 | bug | [지게차 이동·조향과 연속 회전](factory-systems/issues/14-forklift-continuous-turning.md) |
+| factory-systems/15 | enhancement | [창고 상시 접근과 부품 운반 셔터](factory-systems/issues/15-always-accessible-warehouse.md) |
+| factory-systems/16 | enhancement | [기존 Blender 외부 환경 연결·문밖 가시성](factory-systems/issues/16-existing-exterior-visibility.md) |
+| factory-systems/17 | enhancement | [창고 입고문3개 왕복과 외부 중간 납품](factory-systems/issues/17-three-doors-external-delivery.md) |
+| factory-systems/18 | enhancement | [외부 인계점과 지속 운행 지게차](factory-systems/issues/18-external-transfer-persistent-forklifts.md) |
+| factory-systems/19 | bug | [자동 시작 대시보드 정체와 일과 연속 진행](factory-systems/issues/19-auto-dashboard-and-continuity.md) |
+| factory-systems/20 | enhancement | [시점 방향 유지 옆걸음·뒷걸음](factory-systems/issues/20-view-facing-strafe-backpedal.md) |
+| factory-systems/21 | enhancement | [초기 차량 세척 범위·속도와 물 효과 확대](factory-systems/issues/21-wider-faster-initial-wash.md) |
+| factory-systems/10 | bug | [초기 성장·실제26공정 출고 확인 완료](factory-systems/issues/10-full-automatic-run.md) |
+| factory-systems/11 | enhancement | [일반 플레이 업그레이드 구매·저장·운영 UI 연결](factory-systems/issues/11-main-upgrades-and-purchase-ui.md) |
+| factory-systems/09 | bug | [연속 생산 차단 수정·후반 정상 출고 확인 완료](factory-systems/issues/09-continuous-flow-blockers.md) |
 | factory-systems/08 | enhancement | [완성차 검사 후 주유와 출고](factory-systems/issues/08-final-fueling.md) |
 | factory-systems/07 | enhancement | [현장 태블릿과 공장 성장 저장](factory-systems/issues/07-tablet-and-save.md) |
 | factory-systems/06 | enhancement | [완성차 수밀·주행·체결 검사 및 출고](factory-systems/issues/06-final-inspection.md) |
@@ -25,7 +44,18 @@
 | process-authoring/06 | enhancement | [부품·작업자 독립 회전·월드 재고 배치](process-authoring/issues/06-independent-parts-stock-layout.md) |
 | process-authoring/08 | enhancement | [바퀴 네 곳의 독립 공정](process-authoring/issues/08-independent-wheels.md) |
 | process-authoring/07 | bug | [재고 편집 무입력 좌표 드리프트](process-authoring/issues/07-idle-coordinate-drift.md) |
+| factory-environment/05 | art | [첨부 이미지 대비 v04 상세 보완·대조표](factory-environment/05-reference-detail-pass.md) |
+| factory-environment/04 | art | [사실적 공장v03·양측 작업/보급 통로 제작 중](factory-environment/04-realistic-two-sided-layout.md) |
+| factory-environment/03 | art | [현실적 공장 위쪽·1인칭 컨셉 검토 대기](factory-environment/03-realistic-concept-review.md) |
+| factory-environment/02 | art | [메인 공장 실측·실제 부품·RobotKyle 보완 v02](factory-environment/02-main-layout-real-assets.md) |
+| factory-environment/01 | art | [공장 외형 Blender 초안 v01·검증·사용법](factory-environment/01-blender-environment.md) |
+| vehicle-blender/02 | enhancement | [차량 분리·투명 유리·실차 참고 실내 v04 (게임 통합 미완료)](vehicle-blender/issues/02-unity-reference-full-split.md) |
+| vehicle-blender/01 | prototype | [차량원본 Blender 부품 분리 시험](vehicle-blender/issues/01-original-parts-study.md) |
+| worker-avatar/01 | bug | [Worker_Helmet Avatar 스케일 정합 재검증](worker-avatar/issues/01-helmet-scale.md) |
 | worker-interaction/02 | enhancement | [RobotKyle 작업 자세·점프·망치](worker-interaction/issues/02-work-motions.md) |
+| worker-interaction/01 | enhancement | [작업자 집기·운반 전환 채택 판단](worker-interaction/issues/01-adoption-review.md) |
+| part-layout/01 | bug | [대시보드·트렁크 등 재고 배치 점검](part-layout/issues/01-dashboard-trunk.md) |
+| sedan-integration/01 | enhancement | [새 세단 Unity 검증·통합 준비](sedan-integration/issues/01-validation-plan.md) |
 
 기술 점검은 원본 Avatar를 우선 확인한다. 작업자 모션은 사용자 채택 판단이 남고, 재고 미술 배치는 사용자 지정 저우선순위를 유지한다. 세단 아트 검증은 별도 작업 트랙이다.
 
