@@ -48,8 +48,8 @@ public sealed class ProcessAuthoringRigPreview : IDisposable
     {
         if(root!=null&&source!=null&&source==worker&&stock==stack){source=worker;stock=stack;return;}
         Dispose();source=worker;stock=stack;if(worker?.handIK==null||stack?.ReadyDisplay==null)return;
-        root=new GameObject("리깅 작업자 · 편집 전용");root.hideFlags=HideFlags.DontSave;root.tag="EditorOnly";root.SetActive(false);
-        var actor=Object.Instantiate(worker.handIK.gameObject,root.transform,false);actor.name="리깅 아바타";
+        root=new GameObject("RigPreviewWorker");root.hideFlags=HideFlags.DontSave;root.tag="EditorOnly";root.SetActive(false);
+        var actor=Object.Instantiate(worker.handIK.gameObject,root.transform,false);actor.name="RigPreviewAvatar";
         avatar=actor.GetComponent<Animator>();hands=actor.GetComponent<WorkerHandIK>();
         Sanitize(actor);
         avatar.enabled=false;
@@ -59,7 +59,7 @@ public sealed class ProcessAuthoringRigPreview : IDisposable
         bendClip = clips?.FirstOrDefault(c => c.name == "Worker_Bend_Reach");
         kneelClip = clips?.FirstOrDefault(c => c.name == "Worker_Kneel_Work");
         avatar.runtimeAnimatorController=null;
-        part=Object.Instantiate(stack.ReadyDisplay,root.transform,false).transform;part.name="리깅용 부품";Sanitize(part.gameObject);displayScale=stack.ReadyDisplay.transform.lossyScale;
+        part=Object.Instantiate(stack.ReadyDisplay,root.transform,false).transform;part.name="RigPreviewPart";Sanitize(part.gameObject);displayScale=stack.ReadyDisplay.transform.lossyScale;
         root.SetActive(true);
         bones=avatar.GetComponentsInChildren<Transform>(true);positions=bones.Select(x=>x.localPosition).ToArray();rotations=bones.Select(x=>x.localRotation).ToArray();
         bendPositions = new Vector3[bones.Length]; bendRotations = new Quaternion[bones.Length];

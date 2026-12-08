@@ -11,15 +11,22 @@ using Object=UnityEngine.Object;
 
 public static class ProcessAuthoringSceneSetup
 {
-    public const string ScenePath="Assets/@Scene/ProcessAuthoringScene.unity";
+    public const string ScenePath="Assets/@Scene/ProcessAuthoringV46.unity";
+    public const string LegacyScenePath="Assets/@Scene/ProcessAuthoringScene.unity";
     [MenuItem("Tools/CarFactory/Process Authoring/Create Scene From Main")]
     public static void Create()
+    {
+        ProcessAuthoringV46SceneSetup.Build();
+        ProcessAuthoringWindow.Open();
+    }
+    [MenuItem("Tools/CarFactory/Process Authoring/Create Legacy Scene From Main")]
+    public static void CreateLegacy()
     {
         if(Application.isPlaying)throw new InvalidOperationException("Edit mode required.");
         var source=Object.FindFirstObjectByType<ProductionProgression>(FindObjectsInactive.Include);
         if(source==null||!source.gameObject.scene.path.EndsWith("Car_Factory 3.unity"))throw new InvalidOperationException("Open main factory first.");
         if(source.authoringProfile==null)throw new InvalidOperationException("Import main layout first.");
-        if(System.IO.File.Exists(ScenePath))throw new InvalidOperationException("Authoring scene already exists; open it instead of overwriting edits.");
+        if(System.IO.File.Exists(LegacyScenePath))throw new InvalidOperationException("Legacy authoring scene already exists; open it instead of overwriting edits.");
         if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
         var sourceScene=source.gameObject.scene;
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
@@ -43,7 +50,7 @@ public static class ProcessAuthoringSceneSetup
             for(int i=0;i<source.processes.Length;i++)
             {
                 var original=source.processes[i];
-                var group=new GameObject("Process_"+i.ToString("D2")+"_"+original.displayName);group.transform.SetParent(root.transform,false);
+                var group=new GameObject("Process_"+i.ToString("D2"));group.transform.SetParent(root.transform,false);
                 var humans=new GameObject("Workers");humans.transform.SetParent(group.transform,false);
                 var robots=new GameObject("RobotArms");robots.transform.SetParent(group.transform,false);
                 var inventory=new GameObject("Inventory");inventory.transform.SetParent(group.transform,false);
@@ -115,7 +122,7 @@ public static class ProcessAuthoringSceneSetup
                 if(entry.robots!=null)foreach(var arm in entry.robots)if(arm!=null)arm.enabled=false;
             }
             ProcessAuthoringRigSetup.Prepare(p);
-            EditorSceneManager.SaveScene(scene,ScenePath);
+            EditorSceneManager.SaveScene(scene,LegacyScenePath);
             EditorSceneManager.CloseScene(sourceScene,true);
             SceneManager.SetActiveScene(scene);
             Selection.activeGameObject=root;

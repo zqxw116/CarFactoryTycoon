@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Splines;
 using Unity.Mathematics;
 
@@ -68,9 +68,39 @@ public static class ProcessAuthoringLayout
         return true;
     }
 
+    static ProcessVehicleProfile StockVehicle(ProductionProgression progression, ProcessAuthoringProfile profile)
+    {
+        var preview = progression.GetComponent<ProcessAuthoringPreview>();
+        return preview != null && preview.selectedVehicle >= 0 && preview.selectedVehicle < profile.vehicles.Count
+            ? profile.vehicles[preview.selectedVehicle] : profile.FindVehicle(profile.defaultVehicleId);
+    }
+
+    static void ApplyStockModels(ProductionProgression progression, ProcessVehicleProfile vehicle)
+    {
+        var parts = vehicle != null && vehicle.useAssemblyStock && vehicle.prefab != null
+            ? vehicle.prefab.GetComponentsInChildren<AssemblyPart>(true) : System.Array.Empty<AssemblyPart>();
+        foreach (var entry in progression.processes)
+        {
+            var stacks = entry.humanStation != null ? entry.humanStation.partStacks : entry.wheel != null ? entry.wheel.humanPartStacks : null;
+            if (stacks == null) continue;
+            foreach (var stack in stacks)
+            {
+                if (stack == null) continue;
+                GameObject template = null;
+                foreach (var part in parts)
+                    if (part.myType == stack.partType) { template = part.gameObject; break; }
+                stack.SetVehiclePartTemplate(template);
+            }
+        }
+    }
+
     public static void Apply(ProductionProgression p, ProcessAuthoringProfile profile, bool repositionWorkers = true)
     {
         if (profile == null || p.processes == null) return;
+        var stockVehicle = StockVehicle(p, profile);
+        var preview = p.GetComponent<ProcessAuthoringPreview>();
+        bool calibrateRobots = preview && preview.UsesV46Models && preview.robotMode;
+        ApplyStockModels(p, stockVehicle);
         if(p.conveyor!=null)p.conveyor.SetUniformWidth(profile.railWidth);
         if(profile.fuel!=null && profile.fuel.configured && p.authoringFuelStation!=null)
         {
@@ -86,7 +116,8 @@ public static class ProcessAuthoringLayout
             var record = profile.Find(entry.authoringId); if (record == null) continue;
             var frame = Frame(p, entry);
             if(record.hasHardware)record.hardware.Apply(entry.Platform,frame);
-            if(record.hasHiringPost && entry.hiringPost!=null)
+            if (FactoryStationCells.HasControl(entry)) FactoryStationCells.PlaceControl(entry, record, frame);
+            else if(record.hasHiringPost && entry.hiringPost!=null)
                 WithDistance(record.hiringPost,record.hiringPostSide,profile.hiringPostDistance).Apply(entry.hiringPost,frame);
             if (entry.workers != null) foreach (var worker in entry.workers)
             {
@@ -100,8 +131,17 @@ public static class ProcessAuthoringLayout
                 if (robot == null) continue;
                 var actor = record.FindActor(Key(robot)); if (actor == null) continue;
                 WithDistance(actor.root, actor.side, profile.actorDistance).Apply(robot.transform, frame);
-                WithDistance(actor.robotRest, actor.side, profile.actorDistance).Apply(robot.endPos, frame);
+                var actorTuning = stockVehicle?.overrides.Find(data => data.processId == entry.authoringId &&
+                    data.actorId == actor.id && data.part == robot.targetPartType);
+                var rest = actorTuning != null && actorTuning.overrideRobotRest ? actorTuning.robotRest : actor.robotRest;
+                var calibration = calibrateRobots ? ProcessAuthoringRobotCalibration.Match(robot, stockVehicle?.id) : null;
+                if (calibration) rest.position += calibration.restOffset;
+                WithDistance(rest, actor.side, profile.actorDistance).Apply(robot.endPos, frame);
                 WithDistance(actor.robotPickup, actor.side, profile.actorDistance).Apply(robot.stationPilePos, frame);
+                var mount = stockVehicle?.parts.Find(part => part.type == robot.targetPartType)?.robotMountOffset ?? Vector3.zero;
+                if (!robot.robotArm || !robot.robotArm.TryGetComponent<ProcessRecessedSuction>(out var fixedWrist) ||
+                    !fixedWrist.ConfigureForVehicle(stockVehicle?.id))
+                    robot.ApplyAuthoringRigOffset(frame.rotation * mount, actorTuning?.robotTrackingRateScale ?? 1f);
                 if (robot.TryGetComponent<BoxCollider>(out var box))
                 { box.center = actor.detectionCenter; box.size = actor.detectionSize; }
             }
@@ -112,9 +152,21 @@ public static class ProcessAuthoringLayout
                 var data = record.FindStock(Key(stock)); if (data == null) continue;
                 WithDistance(data.inventory, data.side, profile.actorDistance).Apply(stock.transform, frame);
                 stock.SetInventoryRotation(data.itemEuler);
-                stock.SetWorldPacking(data.packing,frame,data.side,profile.actorDistance,data.itemEuler);
                 if(data.packing!=null&&data.packing.enabled&&data.followInventoryRotation)data.pickup.euler=data.itemEuler;
                 var pickup = WithDistance(data.pickup, data.side, profile.actorDistance);
+                var tuning = stockVehicle?.parts.Find(part => part.type == stock.partType);
+                if (tuning != null) pickup.position += tuning.readyOffset;
+                if (calibrateRobots && entry.robots != null)
+                {
+                    var station = System.Array.Find(entry.robots, robot => robot && robot.targetPartType == stock.partType);
+                    var calibration = ProcessAuthoringRobotCalibration.Match(station, stockVehicle?.id);
+                    if (calibration) pickup.position += calibration.readyOffset;
+                }
+#if UNITY_EDITOR
+                if (!ProcessAuthoringDoorCassette.TryApply(preview, entry, stock, data, frame, pickup, profile.actorDistance))
+#endif
+                    stock.SetWorldPacking(data.packing,frame,data.side,profile.actorDistance,data.itemEuler);
+                if (stock.RackFeedEnabled) continue;
                 stock.ConfigureReadySlot(pickup.WorldPosition(frame), pickup.WorldRotation(frame));
                 var stand = stock.transform.Find("ReadySlotStand");
                 if (stand == null)

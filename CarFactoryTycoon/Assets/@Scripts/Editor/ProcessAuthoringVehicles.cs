@@ -28,6 +28,8 @@ public static class ProcessAuthoringVehicles
             var instance=instances[i];retained.Add(instance);instance.authoringVehicleId=model.id;instance.isMoving=false;
             instance.transform.position=new Vector3(-profile.previewLength*.5f,0,0);instance.transform.rotation=Quaternion.LookRotation(Vector3.right);
             ProcessAuthoringLayout.ApplyVehicle(instance,profile,model.id);
+            if (preview.UsesV46Models && model.id == "SM_A_10K")
+                ProcessAuthoringV46SceneSetup.BindDolly(instance, preview.factoryDollyVisual);
             instance.gameObject.SetActive(i==preview.selectedVehicle);EditorUtility.SetDirty(instance);
         }
         if(previous!=null)foreach(var old in previous)if(old!=null&&!retained.Contains(old))Undo.DestroyObjectImmediate(old.gameObject);

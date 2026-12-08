@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>Inspection camera. Never captures the cursor or uses simulation time.</summary>
@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public sealed class ProcessAuthoringCamera : MonoBehaviour
 {
     public Camera view;
+    public System.Func<bool> AllowsLookInput { get; set; }
     public float moveSpeed=5f,lookSensitivity=.15f;
     public static bool AcceptsInput(bool focused,bool inside,bool dragging)=>focused&&inside&&dragging;
     void Awake(){if(view==null)view=Camera.main;ReleaseCursor();}
@@ -25,9 +26,10 @@ public sealed class ProcessAuthoringCamera : MonoBehaviour
         inside=UnityEditor.EditorWindow.mouseOverWindow!=null&&UnityEditor.EditorWindow.mouseOverWindow.GetType().Name=="GameView";
 #endif
         var mouse=Mouse.current;var keys=Keyboard.current;
-        if(!AcceptsInput(focused,inside,mouse.rightButton.isPressed))return;
+        if(!AcceptsInput(focused,inside,mouse.rightButton.isPressed)||AllowsLookInput?.Invoke()==false)return;
         var motion=new Vector3((keys.dKey.isPressed?1:0)-(keys.aKey.isPressed?1:0),(keys.eKey.isPressed?1:0)-(keys.qKey.isPressed?1:0),(keys.wKey.isPressed?1:0)-(keys.sKey.isPressed?1:0));
         Step(mouse.delta.ReadValue(),Vector3.ClampMagnitude(motion,1),Time.unscaledDeltaTime,keys.leftShiftKey.isPressed||keys.rightShiftKey.isPressed);
+        if(AllowsLookInput!=null)return;
         float wheel=mouse.scroll.ReadValue().y;if(Mathf.Abs(wheel)>.01f)Step(Vector2.zero,new Vector3(0,0,wheel*.002f),1);
     }
     public void ReleaseCursor(){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}

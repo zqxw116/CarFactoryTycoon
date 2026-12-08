@@ -9,6 +9,43 @@ public sealed partial class ProcessAuthoringWindow
     Pose PackingFrame(ProcessAuthoringPreview p)=>ProcessAuthoringLayout.Frame(p.progression,p.progression.processes[processIndex]);
     Vector3 PackingWorld(Vector3 local,ProcessStockLayout data,Pose frame)=>frame.position+frame.rotation*(local+Vector3.right*(data.side*draft.actorDistance));
     Vector3 PackingLocal(Vector3 world,ProcessStockLayout data,Pose frame)=>Quaternion.Inverse(frame.rotation)*(world-frame.position)-Vector3.right*(data.side*draft.actorDistance);
+    static Vector3 PackingWorldEuler(Vector3 stored, Pose frame)
+        => (frame.rotation * Quaternion.Euler(stored)).eulerAngles;
+
+    static Vector3 PackingLocalEuler(Vector3 world, Pose frame)
+        => (Quaternion.Inverse(frame.rotation) * Quaternion.Euler(world)).eulerAngles;
+
+    static int PackingRows(int capacity, ProcessStockPacking cfg)
+        => Mathf.CeilToInt(capacity / ((float)Mathf.Max(1, cfg.columns) * Mathf.Max(1, cfg.layers)));
+
+    static int PackingColumnsForRows(int capacity, int rows, int layers)
+        => Mathf.Max(1, Mathf.CeilToInt(capacity / ((float)Mathf.Max(1, rows) * Mathf.Max(1, layers))));
+
+    static void ResetPackingControls(ProcessStockLayout data)
+    {
+        var cfg = data.packing;
+        cfg.control1 = Vector3.Lerp(data.inventory.position, cfg.end, 1f / 3f);
+        cfg.control2 = Vector3.Lerp(data.inventory.position, cfg.end, 2f / 3f);
+    }
+
+    static void SetPackingCurve(ProcessStockLayout data, bool enabled)
+    {
+        if (enabled && !data.packing.curve) ResetPackingControls(data);
+        data.packing.curve = enabled;
+    }
+
+    void BeginWorldPacking(PartStack stock, ProcessStockLayout data, Pose frame)
+    {
+        var cfg = data.packing ??= new ProcessStockPacking();
+        data.itemEuler = (Quaternion.Inverse(frame.rotation) * stock.GetTopSlotWorldRot()).eulerAngles;
+        cfg.enabled = true;
+        cfg.columns = Mathf.Max(1, Mathf.CeilToInt(stock.Capacity / 2f));
+        cfg.layers = 2;
+        cfg.end = data.inventory.position + Quaternion.Inverse(frame.rotation) * Vector3.right * 3f;
+        ResetPackingControls(data);
+        data.followInventoryRotation = true;
+    }
+
     static Vector3 PackingField(string label,Vector3 stored,Vector3 displayed,System.Func<Vector3,Vector3> convert)
     {
         EditorGUI.BeginChangeCheck();
@@ -20,7 +57,7 @@ public sealed partial class ProcessAuthoringWindow
     Vector3 PackingOffsetField(string label,Vector3 stored,Pose frame)
         =>PackingField(label,stored,frame.rotation*stored,world=>Quaternion.Inverse(frame.rotation)*world);
     Vector3 PackingRotationField(string label,Vector3 stored,Pose frame)
-        =>PackingField(label,stored,(frame.rotation*Quaternion.Euler(stored)).eulerAngles,world=>(Quaternion.Inverse(frame.rotation)*Quaternion.Euler(world)).eulerAngles);
+        =>PackingField(label,stored,PackingWorldEuler(stored,frame),world=>PackingLocalEuler(world,frame));
     void DrawStockPacking(ProcessAuthoringPreview p)
     {
         if(p.FuelMode){EditorGUILayout.HelpBox("부품 공정을 선택하세요.",MessageType.Info);return;}
@@ -34,11 +71,7 @@ public sealed partial class ProcessAuthoringWindow
             if(GUILayout.Button("월드 기준 재고 배치 시작",GUILayout.Height(28)))
             {
                 Undo.RecordObject(draft,"Enable World Stock Packing");
-                data.itemEuler=(Quaternion.Inverse(frame.rotation)*stock.GetTopSlotWorldRot()).eulerAngles;
-                cfg.enabled=true;cfg.columns=Mathf.Max(1,Mathf.CeilToInt(stock.Capacity/2f));cfg.layers=2;
-                cfg.end=data.inventory.position+Quaternion.Inverse(frame.rotation)*Vector3.right*3;
-                cfg.control1=Vector3.Lerp(data.inventory.position,cfg.end,1f/3);cfg.control2=Vector3.Lerp(data.inventory.position,cfg.end,2f/3);
-                data.followInventoryRotation=true;Changed();
+                BeginWorldPacking(stock,data,frame);Changed();
             }
             return;
         }
@@ -53,11 +86,11 @@ public sealed partial class ProcessAuthoringWindow
         }
         GUILayout.Space(10);EditorGUILayout.LabelField("행 · 열 · 높이",EditorStyles.boldLabel);
         cfg.layers=Mathf.Clamp(EditorGUILayout.IntField("높이 개수",cfg.layers),1,Mathf.Max(1,stock.Capacity));
-        int rows=Mathf.CeilToInt(stock.Capacity/(float)(Mathf.Max(1,cfg.columns)*cfg.layers));
+        int rows=PackingRows(stock.Capacity,cfg);
         int nextRows=Mathf.Max(1,EditorGUILayout.IntField("행 개수",rows));
-        if(nextRows!=rows)cfg.columns=Mathf.Max(1,Mathf.CeilToInt(stock.Capacity/(float)(nextRows*cfg.layers)));
+        if(nextRows!=rows)cfg.columns=PackingColumnsForRows(stock.Capacity,nextRows,cfg.layers);
         cfg.columns=Mathf.Clamp(EditorGUILayout.IntField("한 행의 열 개수",cfg.columns),1,Mathf.Max(1,stock.Capacity));
-        EditorGUILayout.LabelField("실제 배치",stock.Capacity+"개 = 높이 "+cfg.layers+" / 행 "+Mathf.CeilToInt(stock.Capacity/(float)(cfg.columns*cfg.layers))+" / 최대 열 "+cfg.columns);
+        EditorGUILayout.LabelField("실제 배치",stock.Capacity+"개 = 높이 "+cfg.layers+" / 행 "+PackingRows(stock.Capacity,cfg)+" / 최대 열 "+cfg.columns);
         EditorGUILayout.HelpBox("총 수량 중 한 개는 집기 슬롯에 표시됩니다. 남은 재고는 위층부터 소비합니다. 행·열·높이는 기존 풀 수량을 재배치하며 수량을 생성하지 않습니다.",MessageType.None);
         cfg.centerSpacing=EditorGUILayout.Popup("간격 측정",cfg.centerSpacing?1:0,new[]{"부품 실제 크기 + 빈 간격","중심 간격 직접 지정"})==1;
         EditorGUILayout.LabelField("간격 X=열, Y=행, Z=높이",EditorStyles.miniLabel);
@@ -70,7 +103,7 @@ public sealed partial class ProcessAuthoringWindow
         data.inventory.position=PackingPointField("시작점 월드 위치",data.inventory.position,data,frame);
         cfg.end=PackingPointField("끝점 월드 위치",cfg.end,data,frame);
         bool curve=EditorGUILayout.Toggle("베지에 경로 사용",cfg.curve);
-        if(curve&&!cfg.curve){cfg.control1=Vector3.Lerp(data.inventory.position,cfg.end,1f/3);cfg.control2=Vector3.Lerp(data.inventory.position,cfg.end,2f/3);}cfg.curve=curve;
+        SetPackingCurve(data,curve);
         if(cfg.curve)
         {
             cfg.control1=PackingPointField("시작 제어점 월드 위치",cfg.control1,data,frame);

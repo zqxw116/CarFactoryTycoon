@@ -45,6 +45,25 @@ public class ProcessActorLayout
     public AuthoringCurve walkPath = new AuthoringCurve(), carryPath = new AuthoringCurve();
 }
 
+public enum ProcessStockConveyorMode { Unspecified, Disabled, UTurn, ParallelShuttle }
+
+[Serializable]
+public struct ProcessStockConveyor
+{
+    public ProcessStockConveyorMode mode;
+    [Min(.1f)] public float beltWidth;
+    public float intakeX, frontZ;
+    [Tooltip("Station-local inner edge before extending the rear guard.")] public float rearGuardZ;
+    [Min(0f)] public float rearClearance;
+    [Min(0f)] public float frontGuardExtension, rearGuardExtension;
+    [Min(1)] public int seats, maxLoading;
+    [Tooltip("Keep the pickup heading through the conveyor turns.")] public bool keepHeading;
+    public Vector3 pickupEulerOffset, pickupPositionOffset;
+    [Min(0f)] public float carrierThickness;
+    [Min(0f)] public float stockGap;
+    [Min(0f)] public float dockWidth, outerLimit;
+}
+
 [Serializable]
 public class ProcessStockLayout
 {
@@ -55,6 +74,7 @@ public class ProcessStockLayout
     public Vector3 itemEuler;
     public bool followInventoryRotation=true;
     public ProcessStockPacking packing=new ProcessStockPacking();
+    public ProcessStockConveyor conveyor;
     public ProcessGripSettings grip = new ProcessGripSettings();
 }
 
@@ -68,6 +88,7 @@ public class ProcessLayoutRecord
     public bool hasHiringPost;
     public int hiringPostSide = 1;
     public AuthoringPose hiringPost;
+    public AuthoringPose controlOffset;
     public List<ProcessActorLayout> actors = new List<ProcessActorLayout>();
     public List<ProcessStockLayout> stocks = new List<ProcessStockLayout>();
     public ProcessActorLayout FindActor(string key) => actors.Find(a => a.id == key);
@@ -80,6 +101,7 @@ public class ProcessVehicleProfile
     public string id = "Origin", displayName = "Origin";
     public GameObject prefab;
     public AssemblyPartDataSO assemblyData;
+    public bool useAssemblyStock;
     public bool overrideFuelPort;
     public Vector3 fuelPort;
     public List<ProcessPartOverride> parts = new List<ProcessPartOverride>();
@@ -92,6 +114,9 @@ public class ProcessVehicleOverride
     public string processId, actorId;
     public PartType part;
     public bool overrideWait, overrideStop, overrideWork, overridePaths;
+    public bool overrideRobotRest;
+    public AuthoringPose robotRest;
+    [Min(0)] public float robotTrackingRateScale = 1f;
     public AuthoringPose workPose;
     public AuthoringCurve fetchPath = new AuthoringCurve(), approachPath = new AuthoringCurve();
     public AuthoringPose assemblyWait;

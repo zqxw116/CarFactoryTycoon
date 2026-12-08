@@ -32,7 +32,7 @@ MonoBehaviour:
     carPort: {x: 1.13, y: 0.95, z: -1.1}
     stopOffsetMeters: 0
     useWorkStand: 0
-  defaultVehicleId: Origin
+  defaultVehicleId: SM_A_10K
   version: 1
   actorDistance: 2.7
   hiringPostDistance: 3.6
@@ -157,6 +157,36 @@ MonoBehaviour:
         position: {x: -0.5356612, y: 0.56796473, z: -1.9659346}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
+      conveyor:
+        mode: 3
+        beltWidth: 1.2
+        intakeX: -4.1
+        frontZ: 3.37
+        rearGuardZ: -4.867
+        rearClearance: 0.16
+        frontGuardExtension: 0.75
+        rearGuardExtension: 2.35
+        seats: 10
+        maxLoading: 1
+        keepHeading: 1
+        pickupEulerOffset: {x: 0, y: -90, z: 0}
+        pickupPositionOffset: {x: 0, y: 0, z: 0}
+        carrierThickness: 0
+        stockGap: 0.03
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -288,6 +318,33 @@ MonoBehaviour:
         position: {x: -0.13140416, y: 0.66456044, z: -2.2419934}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
+      conveyor:
+        mode: 3
+        beltWidth: 1.08
+        intakeX: 4.1
+        frontZ: 2.62
+        rearGuardZ: -4.19
+        rearClearance: 0.14
+        frontGuardExtension: 0
+        rearGuardExtension: 1.35
+        seats: 9
+        maxLoading: 1
+        keepHeading: 1
+        stockGap: 0.03
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -419,6 +476,38 @@ MonoBehaviour:
         position: {x: 0.061148405, y: 0.9849941, z: -2.1939583}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
+      conveyor:
+        mode: 3
+        beltWidth: 1.8
+        intakeX: -4.77
+        frontZ: -0.15
+        rearGuardZ: -5.05
+        rearClearance: 0.14
+        frontGuardExtension: 0
+        rearGuardExtension: 0
+        seats: 12
+        maxLoading: 1
+        keepHeading: 1
+        pickupEulerOffset: {x: -90, y: 90, z: 0}
+        pickupPositionOffset: {x: -0.071, y: 0, z: 0}
+        carrierThickness: 0
+        stockGap: 0.1
+        dockWidth: 1.8
+        outerLimit: 5.8
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -550,6 +639,20 @@ MonoBehaviour:
         position: {x: -0.32236385, y: 0.49212736, z: -2.1245494}
         euler: {x: 0, y: 89.99999, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -681,6 +784,20 @@ MonoBehaviour:
         position: {x: 0.5483277, y: 0.50667995, z: -1.785354}
         euler: {x: 0, y: 95.187004, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -812,6 +929,20 @@ MonoBehaviour:
         position: {x: 0.7367852, y: 1.017479, z: -2.0507855}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -943,6 +1074,20 @@ MonoBehaviour:
         position: {x: -0.56692576, y: 1.1642418, z: -1.827385}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -1074,6 +1219,20 @@ MonoBehaviour:
         position: {x: 0.9386152, y: 1.7665799, z: -2.2826467}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -1205,6 +1364,32 @@ MonoBehaviour:
         position: {x: 1.0000007, y: 0.3157491, z: -1.835655}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
+      conveyor:
+        mode: 3
+        beltWidth: 1.08
+        intakeX: 4.12
+        frontZ: 2.62
+        rearGuardZ: -3.471
+        rearClearance: 0.09
+        rearGuardExtension: 0.289
+        seats: 12
+        maxLoading: 1
+        keepHeading: 1
+        stockGap: 0.03
       grip:
         configured: 1
         anatomicalWrist: 1
@@ -1336,6 +1521,31 @@ MonoBehaviour:
         position: {x: 0.5454533, y: 0.511636, z: -2.094132}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
+      conveyor:
+        mode: 3
+        beltWidth: 1.08
+        intakeX: -4.053
+        frontZ: 2.62
+        rearGuardZ: -4.692
+        rearClearance: 0.09
+        seats: 12
+        maxLoading: 1
+        keepHeading: 1
+        stockGap: 0.03
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -1467,6 +1677,20 @@ MonoBehaviour:
         position: {x: -0.89488494, y: 0.5348516, z: -1.5513039}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -1598,6 +1822,20 @@ MonoBehaviour:
         position: {x: 0.46344686, y: 1.7438835, z: -1.9334416}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -1729,6 +1967,20 @@ MonoBehaviour:
         position: {x: -0.35378027, y: 1.4622585, z: -2.1144981}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2048,6 +2300,20 @@ MonoBehaviour:
         position: {x: -0.81456435, y: 0.95, z: 3.048157}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2071,6 +2337,20 @@ MonoBehaviour:
         position: {x: -0.8258585, y: 0.95, z: -2.9088254}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2094,6 +2374,20 @@ MonoBehaviour:
         position: {x: 0.68489194, y: 0.95, z: 3.0019271}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2117,6 +2411,20 @@ MonoBehaviour:
         position: {x: 0.4651456, y: 0.95, z: -3.198597}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2248,6 +2556,20 @@ MonoBehaviour:
         position: {x: -0.14403033, y: 0.8594917, z: 1.7103308}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2379,6 +2701,20 @@ MonoBehaviour:
         position: {x: 0.2959659, y: 0.8740443, z: -1.9896431}
         euler: {x: 0, y: 90, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2510,6 +2846,20 @@ MonoBehaviour:
         position: {x: 0.8158572, y: 1.312927, z: -2.2231297}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2641,6 +2991,20 @@ MonoBehaviour:
         position: {x: -0.8325832, y: 1.3580012, z: -2.0187263}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2772,6 +3136,20 @@ MonoBehaviour:
         position: {x: 0.13802457, y: 0.8879398, z: -1.8498006}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -2903,6 +3281,20 @@ MonoBehaviour:
         position: {x: -0.74029803, y: 1.4824227, z: -2.0242922}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -3034,6 +3426,20 @@ MonoBehaviour:
         position: {x: 0.1959312, y: 0.8879398, z: 1.8937453}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -3165,6 +3571,20 @@ MonoBehaviour:
         position: {x: -0.3019755, y: 0.8879398, z: 1.8502355}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -3296,6 +3716,20 @@ MonoBehaviour:
         position: {x: -0.23239303, y: 0.8844549, z: 2.0095758}
         euler: {x: 0, y: 270, z: 0}
       itemEuler: {x: 0, y: 0, z: 0}
+      followInventoryRotation: 1
+      packing:
+        enabled: 0
+        curve: 0
+        centerSpacing: 0
+        columns: 6
+        layers: 2
+        gap: {x: 0.08, y: 0.08, z: 0.015}
+        end: {x: 0, y: 0, z: 0}
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+        offset: {x: 0, y: 0, z: 0}
+        rowOffset: {x: 0, y: 0, z: 0}
+        layerOffset: {x: 0, y: 0, z: 0}
       grip:
         configured: 0
         anatomicalWrist: 0
@@ -3314,7 +3748,1199 @@ MonoBehaviour:
     displayName: "\uAE30\uC874 \uCC28\uB7C9"
     prefab: {fileID: 8573685660847839776, guid: 78d9ac6ca7af82d468e0eda60d9cff4b, type: 3}
     assemblyData: {fileID: 0}
+    useAssemblyStock: 0
     overrideFuelPort: 0
     fuelPort: {x: 0, y: 0, z: 0}
     parts: []
     overrides: []
+  - id: SedanRealistic
+    displayName: "\uD604\uC2E4\uD615 \uC138\uB2E8"
+    prefab: {fileID: 2001378417453318455, guid: bfec33060e90d6f45bb4a20486d04b00, type: 3}
+    assemblyData: {fileID: 0}
+    useAssemblyStock: 1
+    overrideFuelPort: 1
+    fuelPort: {x: 0.88699996, y: 0.90016925, z: -1.24}
+    parts: []
+    overrides: []
+  - id: SM_A_10K
+    displayName: Model A V7
+    prefab: {fileID: 9006386772112839942, guid: 58319db0428efac4499cd26f1b6167ba, type: 3}
+    assemblyData: {fileID: 0}
+    useAssemblyStock: 1
+    overrideFuelPort: 1
+    fuelPort: {x: 1.010109, y: 0.95, z: -1.1}
+    parts:
+    - type: 2
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.013540268, y: 0.5145526, z: 0.5731125}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.22291946, y: 0.6806029, z: 0.5115664}
+      rightGrip: {x: 0.27708054, y: 0.67443264, z: 0.5115664}
+      finger: {x: 0, y: -1, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.23675904, y: 0.6799443, z: 0.5115664}
+    - type: 3
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 0.348, z: 1.8600006}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.25000003, y: 0.57772666, z: 0.021420598}
+      rightGrip: {x: 0.24999997, y: 0.5646489, z: 0.021420598}
+      finger: {x: 0, y: -1, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0.13927296, y: 0.5646433, z: 0.021420598}
+    - type: 4
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 0.9234956, z: 1.3514252}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.25, y: 0.052197397, z: 0.4545288}
+      rightGrip: {x: 0.25, y: 0.053569973, z: 0.4545288}
+      finger: {x: 0, y: -1, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.34082997, y: 0.00000017881393, z: 0.4545288}
+    - type: 5
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.4700909, y: 0.46858943, z: 0.54359055}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.19952053, y: 0.18963504, z: -0.26133594}
+      rightGrip: {x: 0.1994122, y: 0.18958604, z: -0.26133594}
+      finger: {x: 0, y: -1, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.00005415082, y: 0.16730833, z: -0.26133594}
+    - type: 6
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.47009087, y: 0.46858943, z: 0.54359055}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.19952059, y: 0.18955755, z: -0.26133594}
+      rightGrip: {x: 0.1994122, y: 0.18958592, z: -0.26133594}
+      finger: {x: 0, y: -1, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.000054180622, y: 0.16730833, z: -0.26133594}
+    - type: 7
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.8150043, y: 1.2556942, z: -0.7802658}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: 0.033101857, y: 0.14245021, z: 0.13071567}
+      rightGrip: {x: 0.052760303, y: 0.14245021, z: -0.3692844}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0.041790903, y: 0.14245021, z: -0.11928433}
+    - type: 8
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.81500435, y: 1.2556942, z: -0.7802658}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: 0.0527606, y: 0.14245033, z: -0.36928427}
+      rightGrip: {x: 0.033101916, y: 0.14245033, z: 0.13071573}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0.04179108, y: 0.14245033, z: -0.11928427}
+    - type: 9
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 1.104219, z: 1.4715347}
+        euler: {x: 308.59998, y: 0, z: 0}
+      leftGrip: {x: -0.24999994, y: 0.5656682, z: -0.08318448}
+      rightGrip: {x: 0.25000006, y: 0.5656682, z: -0.08318448}
+      finger: {x: 0, y: -0.62387913, z: -0.78152084}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0.000000059604645, y: 0.15840697, z: -0.016250983}
+      overrideWorkerStrikeContact: 1
+      workerStrikeContact: {x: -0.8144348, y: 0.1671032, z: -0.1222646}
+      readyOffset: {x: 0, y: -1.257248, z: 0}
+      reverseReadyHands: 1
+    - type: 11
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.9284992, y: 0.290456, z: 0.4680977}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.07608986, y: 0.6342508, z: -0.3503546}
+      rightGrip: {x: -0.07361293, y: 0.6342508, z: 0.14964539}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.051197, y: 0.7757373, z: -0.2978655}
+      readyOffset: {x: -0.12, y: 0, z: 0.7}
+      reverseReadyHands: 0
+      robotMountOffset: {x: 0, y: 0, z: 0}
+      robotContactRadius: 0.045
+    - type: 10
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.9284954, y: 0.290456, z: 0.4680977}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.07362068, y: 0.6342509, z: 0.1496455}
+      rightGrip: {x: -0.07609737, y: 0.6342509, z: -0.3503545}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.07719004, y: 0.6342509, z: -0.10035449}
+    - type: 16
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 0.1924607, z: 2.1506844}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: 0.25000072, y: 0.41514868, z: 0.48781538}
+      rightGrip: {x: -0.24999928, y: 0.41514868, z: 0.48781514}
+      finger: {x: 0, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0.27957746, y: 0.41514868, z: 0.48781538}
+    - type: 17
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 1.5977572, z: -1.4576073}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.25, y: -0.47219682, z: -0.6808927}
+      rightGrip: {x: 0.25, y: -0.47219682, z: -0.6808927}
+      finger: {x: 0, y: 0, z: 1}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0, y: -0.47219682, z: -0.6808927}
+    - type: 18
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 1.1002625, z: 1.184803}
+        euler: {x: 0, y: -5.0888875e-14, z: 0}
+      leftGrip: {x: -0.25, y: 0.0509969, z: 0.6053529}
+      rightGrip: {x: 0.25, y: 0.0509969, z: 0.6053529}
+      finger: {x: 0, y: -1, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: 5.3766136e-16, y: 0.0509969, z: 0.6053529}
+      readyOffset: {x: 0, y: -0.298255, z: 0}
+      reverseReadyHands: 0
+    - type: 12
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.8977833, y: 0.38079593, z: 1.6514626}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.11844957, y: 0.0000002682209, z: -0.25}
+      rightGrip: {x: -0.11844957, y: 0.0000002682209, z: 0.25}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.0975518, y: 0.0835325, z: -0.3659796}
+      overrideWorkerStrikeContact: 1
+      workerStrikeContact: {x: -0.1084534, y: 0.055, z: -0.015}
+      robotContactRadius: 0.045
+    - type: 13
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.8977871, y: 0.38079593, z: -1.2596283}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.11845338, y: -0.00000014901161, z: -0.24999976}
+      rightGrip: {x: -0.11845338, y: -0.00000014901161, z: 0.25000024}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.0976624, y: 0.2340517, z: -0.2934881}
+      overrideWorkerStrikeContact: 1
+      workerStrikeContact: {x: -0.1084534, y: 0.055, z: -0.015}
+      robotMountOffset: {x: 0, y: 0, z: 0.55}
+      robotContactRadius: 0.045
+    - type: 14
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.89777946, y: 0.38079593, z: 1.6514626}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.1184572, y: 0.0000002682209, z: 0.24999988}
+      rightGrip: {x: -0.1184572, y: 0.0000002682209, z: -0.25000012}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.11660802, y: 0.0000002682209, z: -0.27090013}
+      overrideWorkerStrikeContact: 1
+      workerStrikeContact: {x: -0.1084534, y: 0.055, z: -0.015}
+    - type: 15
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.8977871, y: 0.38079593, z: -1.2596283}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.11845338, y: -0.00000014901161, z: 0.25000012}
+      rightGrip: {x: -0.11845338, y: -0.00000014901161, z: -0.24999988}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.0976616, y: 0.2340516, z: -0.2934915}
+      overrideWorkerStrikeContact: 1
+      workerStrikeContact: {x: -0.1084534, y: 0.055, z: -0.015}
+      robotMountOffset: {x: 0, y: 0, z: -0.1}
+      robotContactRadius: 0.045
+    - type: 20
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.82852364, y: 1.1983644, z: 0.84272766}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.2770579, y: 0.0905081, z: -0.16035533}
+      rightGrip: {x: -0.107904315, y: 0.0905081, z: 0.01833427}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.23625052, y: 0.0905081, z: -0.07101053}
+    - type: 19
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.8285122, y: 1.1983644, z: 0.84272766}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.1079272, y: 0.0905081, z: 0.01833421}
+      rightGrip: {x: -0.27708077, y: 0.0905081, z: -0.16035539}
+      finger: {x: 1, y: 0, z: 0}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.2619401, y: 0.1397218, z: -0.1067924}
+      readyOffset: {x: 0.040098, y: 0.18, z: 0.175477}
+    - type: 21
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.6687724, y: 0.7876923, z: 2.030895}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: 0.14703894, y: 0.10962486, z: 0.3137157}
+      rightGrip: {x: -0.1470455, y: 0.10962486, z: 0.13473868}
+      finger: {x: 0, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.0000032782555, y: 0.10962486, z: 0.22042632}
+    - type: 22
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.6687757, y: 0.78769225, z: 2.0308988}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: -0.14703894, y: 0.10962516, z: 0.13473082}
+      rightGrip: {x: 0.1470455, y: 0.10962516, z: 0.31370807}
+      finger: {x: -0, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0.0000032782555, y: 0.10962516, z: 0.22041869}
+    - type: 24
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.74404335, y: 0.98193014, z: -1.9137878}
+        euler: {x: 0, y: 180, z: 0}
+      leftGrip: {x: -0.09628261, y: 0.06205976, z: -0.061307304}
+      rightGrip: {x: 0.09571851, y: 0.06205976, z: 0.090873234}
+      finger: {x: -0.00000008742278, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.0002820481, y: 0.06205976, z: 0.012465}
+    - type: 23
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.74404716, y: 0.98193014, z: -1.9137878}
+        euler: {x: 0, y: 180, z: 0}
+      leftGrip: {x: 0.095726244, y: 0.06205976, z: 0.09087301}
+      rightGrip: {x: -0.096274845, y: 0.06205976, z: -0.0613072}
+      finger: {x: 0.00000008742278, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.00027430165, y: 0.06205976, z: 0.012465119}
+      readyOffset: {x: 0, y: -0.329483, z: 0}
+      reverseReadyHands: 0
+    - type: 25
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: -0.7651005, y: 0.5254, z: -1.9640007}
+        euler: {x: 0, y: 180, z: 0}
+      leftGrip: {x: -0.096278794, y: 0.06205994, z: -0.061307304}
+      rightGrip: {x: 0.095722325, y: 0.06205994, z: 0.0908718}
+      finger: {x: -0.00000008742278, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.00027823457, y: 0.10966319, z: -0.00084006786}
+    - type: 26
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0.7651005, y: 0.5254, z: -1.9640007}
+        euler: {x: 0, y: 180, z: 0}
+      leftGrip: {x: 0.09572243, y: 0.06205994, z: 0.09087182}
+      rightGrip: {x: -0.09627866, y: 0.06205994, z: -0.06130732}
+      finger: {x: 0.00000008742278, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: -0.00027811635, y: 0.06205994, z: 0.012464881}
+    - type: 27
+      overridePose: 1
+      overrideGrip: 1
+      attachment:
+        position: {x: 0, y: 0.78725576, z: 2.523632}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: 0.25, y: 0.060744464, z: -0.038634777}
+      rightGrip: {x: -0.25, y: 0.060744464, z: -0.038634777}
+      finger: {x: 0, y: 0, z: -1}
+      overrideRobotGrip: 1
+      robotGrip: {x: 0, y: 0.060744464, z: 0.006367445}
+    - type: 1
+      overridePose: 1
+      overrideGrip: 0
+      attachment:
+        position: {x: 0, y: 0, z: 0}
+        euler: {x: 0, y: 0, z: 0}
+      leftGrip: {x: 0, y: 0, z: 0}
+      rightGrip: {x: 0, y: 0, z: 0}
+      finger: {x: 0, y: 0, z: 1}
+      overrideRobotGrip: 0
+      robotGrip: {x: 0, y: 0, z: 0}
+    overrides:
+    - processId: 65352d4c2d7140e183839a379f0257bc
+      actorId: 065a52e27b59484aa488b0d25ea43da1
+      part: 2
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.3997226, y: -0.405, z: 3.0832562}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.9000008, y: -0.405, z: 2.0000005}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: af6a84b5879a4ea7bb725ed0596659ee
+      actorId: f800b43492da42ad9392b989cb521599
+      part: 3
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: -1.98864985, y: -0.405000001, z: 4.95308733}
+        euler: {x: 0, y: 208.720413, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 2.79999995, y: 0, z: 1.25}
+        control2: {x: 2.79999995, y: 0, z: 1.25}
+      assemblyWait:
+        position: {x: -1.13865125, y: -0.405000001, z: 5.65308809}
+        euler: {x: 0, y: 208.720413, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: -0.300000012, y: 0, z: 0.349999994}
+        control2: {x: -0.300000012, y: 0, z: 0.349999994}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 148b1283c4f64eb09ddb9f02604fcd12
+      actorId: 411491223fa741648af5e9909bdb4f5a
+      part: 4
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 1.63634467, y: -0.405000001, z: 4.65308809}
+        euler: {x: 0, y: 163.205109, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 1.39999998, y: 0, z: 0}
+        control2: {x: 0.420000017, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.986343026, y: -0.405000001, z: 4.90308857}
+        euler: {x: 0, y: 163.205109, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 55c125bce47f42718c70b8e157f69e4c
+      actorId: 82ba3c8d04104613890cbc5b283640d0
+      part: 5
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: -1.3997304, y: -0.405, z: 2.2826004}
+        euler: {x: -0, y: 270, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.79973197, y: -0.405, z: 2.2826006}
+        euler: {x: -0, y: 89.99999, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 74c067869d3d42ab9fc365a869bb486c
+      actorId: 51d9b59f3f0a4bd882cb36d8de0701b6
+      part: 6
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 0.889722109, y: -0.405000001, z: 1.36381507}
+        euler: {x: 0, y: 71.9819336, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.83972168, y: -0.405000001, z: 1.90381706}
+        euler: {x: 0, y: 65.5650024, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: ed75e9277e1b455993b38fb3328d3f26
+      actorId: f4230af360f34a459630f94577ce243c
+      part: 7
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.4197245, y: -0.405, z: 1.1032562}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.81972396, y: -0.405, z: 1.1032561}
+        euler: {x: -0, y: 270, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 01b1d27a75b8487a8cb333060bb65188
+      actorId: f6c33d8df8674237a9e074d16dc4bb9e
+      part: 8
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: -1.4197285, y: -0.405, z: 1.1044848}
+        euler: {x: 0, y: 270, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.819728, y: -0.405, z: 1.1044849}
+        euler: {x: -0, y: 270, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: c1dfef3456e547e3b6a7ea2a9cece235
+      actorId: 5b4dbbdb40564f74b024c8f1a3e035bc
+      part: 9
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 1.44972098, y: -0.405000001, z: 3.79381967}
+        euler: {x: 0, y: 125.93705, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: -0.540000021, y: 0, z: 0.375}
+        control2: {x: -1.79999995, y: 0, z: 1.25}
+      assemblyWait:
+        position: {x: 0.799721241, y: -0.405000001, z: 3.79381967}
+        euler: {x: 0, y: 125.93705, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 14d5ad2252434197bf49d8b14b1b2513
+      actorId: 51604646d40647a4b53d6483bc623d6f
+      part: 11
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: -1.38972867, y: -0.405000001, z: 0.450858802}
+        euler: {x: 0, y: 273.210114, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.839728594, y: -0.405000001, z: 0.450858861}
+        euler: {x: 0, y: 273.210114, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 9ceb8379c2a14339bc44781360b0b041
+      actorId: a8a2c5dd285441659ac6288541bb10c4
+      part: 10
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.230645, y: -0.405, z: 2.3703651}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.90000033, y: -0.405, z: 2}
+        euler: {x: -0, y: 270, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 190335ea738c45208e219746cd7ac184
+      actorId: 3b7373c9511e4c2cbf9c084ee0d822e1
+      part: 16
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: -1.61365187, y: -0.405000001, z: 4.59308624}
+        euler: {x: 0, y: 272.56662, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -1.61365187, y: -0.405000001, z: 5.14308691}
+        euler: {x: 0, y: 272.56662, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 19cabaeb645f44359d425688131bc645
+      actorId: 03f5e567ae32458982c0881a987bfed8
+      part: 17
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 1.24972057, y: -0.405000001, z: 0.688815951}
+        euler: {x: 0, y: 96.9706573, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.724721313, y: -0.405000001, z: 0.628815949}
+        euler: {x: 0, y: 121.428741, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 8b9735293c314f6099fb2210701750b9
+      actorId: aa62396e6325483e8a74ff436a3cc3e2
+      part: 18
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 2.36134815, y: -0.405000001, z: 4.65308619}
+        euler: {x: 0, y: 158.498428, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 1.08472121, y: -0.405000001, z: 4.65308619}
+        euler: {x: 0, y: 158.498428, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 99f2b4270fb44d1b9f9528665b0a61b3/Wheel_FrontRight_41
+      actorId: 33f2b56c377947b2832cca255f79dc3e
+      part: 12
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: -1.4197311, y: -0.405, z: 3.6514473}
+        euler: {x: -0, y: 270, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.9000013, y: -0.405, z: 2.0000002}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 99f2b4270fb44d1b9f9528665b0a61b3/Wheel_BehindRight_42
+      actorId: 33f2b56c377947b2832cca255f79dc3e/Wheel_BehindRight_42
+      part: 13
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: -1.4197302, y: -0.405, z: 0.7391128}
+        euler: {x: -0, y: 270, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.90000033, y: -0.405, z: 2}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 99f2b4270fb44d1b9f9528665b0a61b3/Wheel_FrontLeft_43
+      actorId: 80169ef47bd449c09345b1b9676539a2
+      part: 14
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.419723, y: -0.405, z: 3.652779}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.89999986, y: -0.405, z: 2.0000005}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 99f2b4270fb44d1b9f9528665b0a61b3/Wheel_BehindLeft_44
+      actorId: 80169ef47bd449c09345b1b9676539a2/Wheel_BehindLeft_44
+      part: 15
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.4197227, y: -0.405, z: 0.7393267}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.89999986, y: -0.405, z: 2.0000005}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 396ff5d34af6441a8743ba23629c0ecb
+      actorId: 70c568d394cc4f7a9c6ed02a1743e12a
+      part: 20
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: -1.41973, y: -0.405, z: 2.7691119}
+        euler: {x: -0, y: 270, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.81972945, y: -0.405, z: 2.7691116}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: a633e2ccdddc48f4ac0cfabac097bda1
+      actorId: 7b05eebf185b42d8a07de73afd6c3715
+      part: 19
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.419723, y: -0.405, z: 2.780808}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.81972253, y: -0.405, z: 2.780808}
+        euler: {x: -0, y: 90, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 1ab47606a8ed42aabbdc15fbc581159e
+      actorId: 8f65a946acd44cae9bcff48f48cb14af
+      part: 21
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 1.83634818, y: -0.405000001, z: 4.65308619}
+        euler: {x: 0, y: 153.721939, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 1.08472133, y: -0.405000001, z: 4.65308619}
+        euler: {x: 0, y: 153.721939, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: ce0d6ede19fe4f6f8a005e98343b1db8
+      actorId: 1e7b128d090d4fc989de2c8c23661220
+      part: 22
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: -1.71365142, y: -0.405000001, z: 4.65308809}
+        euler: {x: 0, y: 211.308609, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0.420000017, y: 0, z: 0.375}
+        control2: {x: 1.39999998, y: 0, z: 1.25}
+      assemblyWait:
+        position: {x: -1.2336514, y: -0.405000001, z: 5.10308933}
+        euler: {x: 0, y: 211.308609, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 8ac26b23e91149d09fb4bca5af12620a
+      actorId: 452544ae1a344c559bf92a1782235442
+      part: 24
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.4197227, y: -0.405, z: 0.0015142824}
+        euler: {x: -0, y: 82.55884, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.8999994, y: -0.405, z: 2}
+        euler: {x: -0, y: 270, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: a1f09195633e4a60a3324ab9175e42cb
+      actorId: 7b126c178b794799962368e7b9d6a46b
+      part: 23
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: -1.50972867, y: -0.405000001, z: 0.0288158916}
+        euler: {x: 0, y: 275.875977, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.959728479, y: -0.405000001, z: 0.0288159568}
+        euler: {x: 0, y: 275.875977, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 2ae72aab0c494778a779531310a7607e
+      actorId: 57a734c83f7f4a9ba295ad89c11c1c42
+      part: 25
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: 1.3846217, y: -0.405, z: 0.021819914}
+        euler: {x: -0, y: 90, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0.8999994, y: -0.405, z: 2}
+        euler: {x: -0, y: 270, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 340119bc354c4423ae25eeccee3abd15
+      actorId: b4e6613adb4542698e2f8e4b45796ab3
+      part: 26
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 0
+      workPose:
+        position: {x: -1.3846213, y: -0.405, z: 0.015899817}
+        euler: {x: 0, y: 270, z: 0}
+      fetchPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: -0.89999986, y: -0.405, z: 2.0000005}
+        euler: {x: -0, y: 270, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 58a0080c9aa547fca601f5ad194d9261
+      actorId: 69ce6570641f46ca8edf743a6ef84166
+      part: 27
+      overrideWait: 1
+      overrideStop: 0
+      overrideWork: 1
+      overridePaths: 1
+      workPose:
+        position: {x: 2.0613482, y: -0.405000001, z: 4.65308619}
+        euler: {x: 0, y: 104.469681, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 2.06134796, y: -0.405000001, z: 5.20308638}
+        euler: {x: 0, y: 104.469681, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 1
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+    - processId: 99f2b4270fb44d1b9f9528665b0a61b3/Wheel_BehindLeft_44
+      actorId: a2ba1056cf904a7583799e8484eb001b
+      part: 15
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 0
+      overridePaths: 1
+      workPose:
+        position: {x: 0, y: 0, z: 0}
+        euler: {x: 0, y: 0, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0, y: 0, z: 0}
+        euler: {x: 0, y: 0, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0.119999997, z: 0.75}
+        control2: {x: 0, y: 0.219999999, z: 0.600000024}
+      overrideRobotRest: 1
+      robotRest:
+        position: {x: 0.171653271, y: 1.32405162, z: -3.10093689}
+        euler: {x: 0, y: 0, z: 0}
+      robotTrackingRateScale: 1.3
+    - processId: 99f2b4270fb44d1b9f9528665b0a61b3/Wheel_BehindRight_42
+      actorId: 92e71874326749ea8d66b86953d11f75
+      part: 13
+      overrideWait: 0
+      overrideStop: 0
+      overrideWork: 0
+      overridePaths: 1
+      workPose:
+        position: {x: 0, y: 0, z: 0}
+        euler: {x: 0, y: 0, z: 0}
+      fetchPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      approachPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      assemblyWait:
+        position: {x: 0, y: 0, z: 0}
+        euler: {x: 0, y: 0, z: 0}
+      stopOffsetMeters: 0
+      walkPath:
+        enabled: 0
+        control1: {x: 0, y: 0, z: 0}
+        control2: {x: 0, y: 0, z: 0}
+      carryPath:
+        enabled: 1
+        control1: {x: 0, y: 0.119999997, z: 0.75}
+        control2: {x: 0, y: 0.219999999, z: 0.600000024}
+      overrideRobotRest: 1
+      robotRest:
+        position: {x: -1.11934602, y: 1.32405174, z: -3.00648928}
+        euler: {x: 0, y: 180, z: 0}
+      robotTrackingRateScale: 1

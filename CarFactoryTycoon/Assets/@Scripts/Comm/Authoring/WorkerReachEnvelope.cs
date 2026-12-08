@@ -20,8 +20,8 @@ public sealed class WorkerReachEnvelope : MonoBehaviour
         if(animator==null||!animator.isHuman)return;
         MeasureArm(animator,true,out leftShoulder,out leftLength);
         MeasureArm(animator,false,out rightShoulder,out rightLength);
-        leftVolume=Volume("왼팔 도달 범위",leftVolume,leftShoulder,leftLength);
-        rightVolume=Volume("오른팔 도달 범위",rightVolume,rightShoulder,rightLength);
+        leftVolume=Volume("LeftArmReach",leftVolume,leftShoulder,leftLength);
+        rightVolume=Volume("RightArmReach",rightVolume,rightShoulder,rightLength);
     }
     void MeasureArm(Animator a,bool left,out Vector3 shoulder,out float length)
     {
@@ -34,7 +34,7 @@ public sealed class WorkerReachEnvelope : MonoBehaviour
     SphereCollider Volume(string name,SphereCollider existing,Vector3 center,float radius)
     {
         if(existing==null){var child=new GameObject(name);child.layer=2;child.hideFlags=gameObject.hideFlags&HideFlags.DontSave;child.transform.SetParent(transform,false);existing=child.AddComponent<SphereCollider>();}
-        existing.center=center;existing.radius=radius*.98f;existing.isTrigger=true;return existing;
+        existing.gameObject.name=name;existing.center=center;existing.radius=radius*.98f;existing.isTrigger=true;return existing;
     }
     public bool Contains(Vector3 left,Vector3 right,float fraction=.98f)
         =>ContainsAt(transform.position,transform.rotation,left,right,fraction);

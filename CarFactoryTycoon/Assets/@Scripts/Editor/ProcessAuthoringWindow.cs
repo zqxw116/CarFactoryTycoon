@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Linq;
 using UnityEditor;
@@ -11,6 +11,7 @@ using Object=UnityEngine.Object;
 
 public sealed partial class ProcessAuthoringWindow : EditorWindow
 {
+    static readonly string[] EditingTabs = { "배치", "잡기", "동선 · IK", "차종 설정", "공통", "재고 배치" };
     ProcessAuthoringProfile source,draft;
     int processIndex,actorIndex,stockIndex,vehicleIndex,partIndex;
     bool vehicleSettings;
@@ -23,8 +24,57 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
     float previewSpeed=1f;
     readonly BoxBoundsHandle boxHandle = new BoxBoundsHandle();
     [MenuItem("Tools/CarFactory/Process Authoring/Open Workbench")]
-    public static void Open()=>GetWindow<ProcessAuthoringWindow>("공정 편집");
+    public static void Open()
+    {
+        var workbench = GetWindow<ProcessAuthoringWindow>("공정 편집");
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ProcessAuthoringSceneSetup.ScenePath))
+            workbench.OpenV46Scene();
+    }
+    [MenuItem("Tools/CarFactory/Process Authoring/Restore Archived Draft")]
+    public static void RestoreArchivedDraft()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        string file = EditorUtility.OpenFilePanel("보관된 공정 편집 초안",Application.dataPath + "/_Recovery","asset");
+        if (string.IsNullOrEmpty(file)) return;
+        var archived = AssetDatabase.LoadAssetAtPath<ProcessAuthoringProfile>(FileUtil.GetProjectRelativePath(file));
+        if (!archived)
+        {
+            EditorUtility.DisplayDialog("공정 편집 초안","프로젝트 Assets 안의 보관된 공정 프로필을 선택하세요.","확인");
+            return;
+        }
+        var window = GetWindow<ProcessAuthoringWindow>("공정 편집");
+        if (window.draft == null || !window.ResolveDirty()) return;
+        EditorUtility.CopySerialized(archived,window.draft);
+        window.draft.hideFlags = HideFlags.HideAndDontSave;
+        WheelProcessMigration.ExpandProfile(window.draft);
+        window.RestoreMissingConveyors();
+        window.Changed();
+        window.BackupDraft();
+    }
     ProcessAuthoringPreview Preview=>Object.FindFirstObjectByType<ProcessAuthoringPreview>();
+    void OpenV46Scene()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode ||
+            SceneManager.GetActiveScene().path == ProcessAuthoringSceneSetup.ScenePath ||
+            !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EditorSceneManager.OpenScene(ProcessAuthoringSceneSetup.ScenePath, OpenSceneMode.Single);
+        var current = Preview;
+        if (!current || draft == null) return;
+        AdoptSelection(current);
+        Select();
+    }
+    void AdoptSelection(ProcessAuthoringPreview current)
+    {
+        processIndex = Mathf.Clamp(current.selectedProcess,0,current.fuelStation!=null?draft.processes.Count:draft.processes.Count-1);
+        if (current.UsesV46Models && !Application.isPlaying)
+        {
+            int preferred = draft.vehicles.FindIndex(vehicle => vehicle.id == draft.defaultVehicleId);
+            vehicleIndex = preferred >= 0 ? preferred : Mathf.Clamp(current.selectedVehicle,0,draft.vehicles.Count-1);
+        }
+        else vehicleIndex = Mathf.Clamp(current.selectedVehicle,0,draft.vehicles.Count-1);
+        robot = current.robotMode;
+        actorIndex = stockIndex = targetIndex = 0;
+    }
     void OnEnable()
     {
         minSize=new Vector2(430,560);
@@ -33,8 +83,9 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
         if(SessionState.GetBool("ProcessAuthoring.RecoveryDirty",false)&&draft!=null)
         {EditorJsonUtility.FromJsonOverwrite(SessionState.GetString("ProcessAuthoring.RecoveryDraft","{}"),draft);dirty=true;hasUnsavedChanges=true;needsDraftApply=true;SessionState.SetBool("ProcessAuthoring.RecoveryDirty",false);}
         WheelProcessMigration.ExpandProfile(draft);
+        RestoreMissingConveyors();
         var current=Preview;if(current!=null)WheelProcessMigration.ExpandScene(current.progression,current);
-        if(current!=null&&draft!=null){processIndex=Mathf.Clamp(current.selectedProcess,0,current.fuelStation!=null?draft.processes.Count:draft.processes.Count-1);vehicleIndex=Mathf.Clamp(current.selectedVehicle,0,draft.vehicles.Count-1);robot=current.robotMode;}
+        if(current!=null&&draft!=null)AdoptSelection(current);
         if(needsDraftApply&&Editable&&Preview!=null){ApplyLayout();}else RebuildBindings();
     }
     void ConnectDraftBeforeStart(ProcessAuthoringPreview preview)
@@ -51,7 +102,12 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
     void OnDisable()
     {
         DisposeRigPreview();
-        if(Preview!=null){if(Application.isPlaying)Preview.CloseTool();if(Preview.progression.authoringProfile==draft)Preview.progression.authoringProfile=source;}SceneView.duringSceneGui-=DrawScene;Undo.undoRedoPerformed-=OnUndo;EditorApplication.update-=EditorTick;Selection.selectionChanged-=OnSceneSelection;AssemblyReloadEvents.beforeAssemblyReload-=BackupDraft;EditorApplication.playModeStateChanged-=OnPlayMode;ProcessAuthoringPreview.BeforeSessionStart-=ConnectDraftBeforeStart;
+        var preview = Preview;
+        if (preview != null && !preview.UsesV46Models && Application.isPlaying)
+            preview.CloseTool();
+        if (preview != null && preview.progression.authoringProfile == draft)
+            preview.progression.authoringProfile = source;
+        SceneView.duringSceneGui-=DrawScene;Undo.undoRedoPerformed-=OnUndo;EditorApplication.update-=EditorTick;Selection.selectionChanged-=OnSceneSelection;AssemblyReloadEvents.beforeAssemblyReload-=BackupDraft;EditorApplication.playModeStateChanged-=OnPlayMode;ProcessAuthoringPreview.BeforeSessionStart-=ConnectDraftBeforeStart;
         if(draft!=null)DestroyImmediate(draft);
     }
     void RebuildBindings()
@@ -59,18 +115,39 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
         var p=Preview;if(p!=null)WheelProcessMigration.ExpandScene(p.progression,p);
         if(p==null||draft==null){sceneEditing=null;return;}
         Transform selected=sceneEditing!=null&&targetIndex<sceneEditing.bindings.Count?sceneEditing.bindings[targetIndex].target:null;
+        FactoryProcessGuards.ShowPreview(p);
         sceneEditing=new ProcessAuthoringSceneEditing(p,draft,processIndex,robot);
         int found=sceneEditing.Find(selected);targetIndex=found>=0?found:Mathf.Clamp(targetIndex,0,Mathf.Max(0,sceneEditing.bindings.Count-1));
     }
     void EditorTick()
     {
-        CapturePackingExample();
         var current=Preview;
+        if(current==null){sceneEditing=null;wasEditable=false;return;}
+        if (gameEditing?.IsDragging(this) == true) return;
+        if (Application.isPlaying && current.UsesV46Models && draft != null)
+        {
+            if (current.progression.authoringProfile != draft)
+                current.progression.authoringProfile = draft;
+            if (processIndex != current.selectedProcess || robot != current.robotMode || vehicleIndex != current.selectedVehicle)
+            {
+                AdoptSelection(current);
+                DisposeRigPreview();
+                sceneEditing = null;
+                RebuildBindings();
+                wasIdle = current.Idle;
+                needsDraftApply = false;
+                Repaint();
+                return;
+            }
+        }
+        CapturePackingExample();
         UpdateRigPreview();
-        if(current==null){sceneEditing=null;wasEditable=false;Repaint();return;}
         if(wasIdle!=current.Idle){wasIdle=current.Idle;RebuildBindings();wasEditable=Editable;Repaint();return;}
         if(sceneEditing==null||sceneEditing.Owner!=current)
-        {if(Editable)ApplyLayout();else RebuildBindings();wasEditable=Editable;Repaint();return;}
+        {
+            if(sceneEditing!=null&&sceneEditing.Owner!=current&&draft!=null)AdoptSelection(current);
+            if(Editable)ApplyLayout();else RebuildBindings();wasEditable=Editable;Repaint();return;
+        }
         if(!Editable){wasEditable=false;Repaint();return;}
         if(needsDraftApply){ApplyLayout();wasEditable=true;}
         else if(!wasEditable||sceneEditing==null){RebuildBindings();wasEditable=true;}
@@ -125,11 +202,29 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
     {
         if(draft==null||source==null)return;
         if(sceneEditing!=null&&sceneEditing.Pull(draft))dirty=true;
+        RestoreMissingConveyors();
         Undo.RecordObject(source,"Save Process Authoring");string assetName=System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(source));EditorUtility.CopySerialized(draft,source);source.name=assetName;source.hideFlags=HideFlags.None;
         EditorUtility.SetDirty(source);AssetDatabase.SaveAssets();dirty=false;hasUnsavedChanges=false;SessionState.SetBool("ProcessAuthoring.RecoveryDirty",false);
         var preview=Preview;if(preview!=null){preview.progression.authoringProfile=source;ApplyLayout();}
     }
     void Changed(){dirty=true;hasUnsavedChanges=true;ApplyLayout();SceneView.RepaintAll();}
+    void RestoreMissingConveyors()
+    {
+        if (!draft || !source) return;
+        foreach (var process in draft.processes)
+        {
+            var saved = source.Find(process.id);
+            if (saved == null) continue;
+            foreach (var stock in process.stocks)
+            {
+                if (stock.conveyor.mode != ProcessStockConveyorMode.Unspecified) continue;
+                var persisted = saved.FindStock(stock.id);
+                if (persisted != null && persisted.conveyor.mode != ProcessStockConveyorMode.Unspecified)
+                    stock.conveyor = persisted.conveyor;
+            }
+        }
+    }
+
     void ApplyLayout()
     {
         var preview=Preview;if(preview==null||draft==null||!Editable)return;
@@ -172,23 +267,39 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
     }
     void OnGUI()
     {
+        gameOnlyWindow = false;
         EditorGUIUtility.labelWidth=135;
         if(draft==null){EditorGUILayout.HelpBox("메인 씬에서 공정 배치를 가져오세요.",MessageType.Info);if(GUILayout.Button("메인 배치 가져오기")){ProcessAuthoringCapture.ImportMain();Load();}return;}
         var preview=Preview;
         if(preview==null)
         {
             EditorGUILayout.HelpBox("Scene에서 배치하고 Game에서 동작을 관찰합니다. 공정 편집 창은 두 화면과 같은 설정을 편집합니다.",MessageType.Info);
-            if(GUILayout.Button("공정 편집 씬 열기",GUILayout.Height(30))&&ResolveDirty()&&EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()){EditorSceneManager.OpenScene(ProcessAuthoringSceneSetup.ScenePath,OpenSceneMode.Single);Select();}
+            if(GUILayout.Button("공정 편집 씬 열기",GUILayout.Height(30)))OpenV46Scene();
             return;
         }
-        using(new EditorGUILayout.VerticalScope()){GUILayout.Space(8);EditorGUILayout.LabelField("공정 편집",new GUIStyle(EditorStyles.boldLabel){fontSize=16});
-        EditorGUILayout.LabelField(Application.isPlaying?(preview.Paused?"일시정지 · 배치 편집 가능":"실행 중 · 배치 편집·저장 가능"):"편집 모드 · Scene에서 배치",EditorStyles.miniLabel);
-        int next=EditorGUILayout.Popup("공정",processIndex,(preview.fuelStation!=null?draft.processes.Select(x=>x.displayName).Concat(new[]{"주유"}):draft.processes.Select(x=>x.displayName)).ToArray());
-        if(next!=processIndex){processIndex=next;actorIndex=stockIndex=targetIndex=0;Select();}
-        next=EditorGUILayout.Popup("차종",vehicleIndex,draft.vehicles.Select(x=>x.displayName).ToArray());if(next!=vehicleIndex){vehicleIndex=next;Select();}
-        int mode=GUILayout.Toolbar(robot?1:0,new[]{"작업자","로봇팔"},GUILayout.Height(25));if(mode!=(robot?1:0)){robot=mode==1;actorIndex=targetIndex=0;Select();}
-        GUILayout.Space(6);DrawPlayback(preview);GUILayout.Space(8);
-        tabIndex=GUILayout.Toolbar(tabIndex,new[]{"배치","잡기","동선 · IK","차종","공통","재고 배치"},GUILayout.Height(25));
+        bool scenePlayback = Application.isPlaying && preview.UsesV46Models;
+        using(new EditorGUILayout.VerticalScope()){GUILayout.Space(10);EditorGUILayout.LabelField("체결 데이터 편집",new GUIStyle(EditorStyles.boldLabel){fontSize=17});
+        EditorGUILayout.LabelField(Application.isPlaying?(preview.Paused?"일시정지 · 배치 편집 가능":"Play 모드 · 배치 편집 및 저장"):"편집 모드 · Scene에서 배치",EditorStyles.miniLabel);
+        if (scenePlayback)
+        {
+            string processName = processIndex == draft.processes.Count ? "주유" : draft.processes[processIndex].displayName;
+            EditorGUILayout.LabelField(processName, EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(draft.vehicles[vehicleIndex].displayName + (robot ? " · 로봇팔" : " · 작업자"));
+            EditorGUILayout.HelpBox("공정 선택과 실행은 Game 화면에서 조작하세요.", MessageType.None);
+        }
+        else
+        {
+            int next=EditorGUILayout.Popup("공정",processIndex,(preview.fuelStation!=null?draft.processes.Select(x=>x.displayName).Concat(new[]{"주유"}):draft.processes.Select(x=>x.displayName)).ToArray());
+            if(next!=processIndex){processIndex=next;actorIndex=stockIndex=targetIndex=0;Select();}
+            next=EditorGUILayout.Popup("차종",vehicleIndex,draft.vehicles.Select(x=>x.displayName).ToArray());if(next!=vehicleIndex){vehicleIndex=next;Select();}
+            int mode=GUILayout.Toolbar(robot?1:0,new[]{"작업자","로봇팔"},GUILayout.Height(25));if(mode!=(robot?1:0)){robot=mode==1;actorIndex=targetIndex=0;Select();}
+            GUILayout.Space(6);
+            DrawPlayback(preview);
+        }
+        GUILayout.Space(10);
+        bool narrow = position.width < 475f;
+        tabIndex = GUILayout.SelectionGrid(tabIndex, EditingTabs, narrow ? 3 : 6, EditorStyles.miniButton,
+            GUILayout.Height(narrow ? 52 : 28));
         scroll=EditorGUILayout.BeginScrollView(scroll);
         using(new EditorGUI.DisabledScope(!Editable))
         {
@@ -220,6 +331,15 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
         if(sceneEditing==null)RebuildBindings();if(sceneEditing==null||sceneEditing.bindings.Count==0)return;
         targetIndex=EditorGUILayout.Popup("편집 대상",Mathf.Clamp(targetIndex,0,sceneEditing.bindings.Count-1),sceneEditing.bindings.Select(x=>x.label).ToArray());
         var item=sceneEditing.bindings[targetIndex];UpdateBindingContext(item);GUILayout.Space(6);
+        if (!preview.FuelMode)
+        {
+            var process = preview.progression.processes[processIndex];
+            if (FactoryStationCells.HasControl(process) && GUILayout.Button("공정 제어반 보기"))
+            {
+                Selection.activeTransform = process.hiringPost.Find(FactoryStationCells.ControlVisual);
+                SceneView.lastActiveSceneView?.FrameSelected();
+            }
+        }
         using(new EditorGUILayout.HorizontalScope())
         {
             if(GUILayout.Button("Scene에서 선택",GUILayout.Height(26))&&item.target!=null){Selection.activeGameObject=item.target.gameObject;Tools.current=Tool.Move;SceneView.RepaintAll();}
@@ -268,7 +388,7 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
     void DrawCommon(ProcessAuthoringPreview preview)
     {
         EditorGUI.BeginChangeCheck();Undo.RecordObject(draft,"Edit Common Layout");GUILayout.Label("전체 공정에 적용",EditorStyles.boldLabel);
-        draft.actorDistance=Mathf.Max(0,EditorGUILayout.FloatField("라인 → 주체 거리 (m)",draft.actorDistance));draft.hiringPostDistance=Mathf.Max(0,EditorGUILayout.FloatField("라인 → 고용 표지 (m)",draft.hiringPostDistance));draft.railWidth=Mathf.Max(.1f,EditorGUILayout.FloatField("레일 폭 (m)",draft.railWidth));
+        draft.actorDistance=Mathf.Max(0,EditorGUILayout.FloatField("라인 → 주체 거리 (m)",draft.actorDistance));if(!preview.UsesV46Models)draft.hiringPostDistance=Mathf.Max(0,EditorGUILayout.FloatField("라인 → 고용 표지 (m)",draft.hiringPostDistance));draft.railWidth=Mathf.Max(.1f,EditorGUILayout.FloatField("레일 폭 (m)",draft.railWidth));
         GUILayout.Space(10);if(!preview.FuelMode){var actor=draft.processes[processIndex].actors.Where(x=>(x.kind==ProcessActorKind.Robot)==robot).ElementAtOrDefault(actorIndex);if(actor!=null)actor.side=EditorGUILayout.Popup("주체가 서는 쪽",actor.side<0?0:1,new[]{"진행 기준 왼쪽","진행 기준 오른쪽"})==0?-1:1;}
         else {draft.fuel.carPort=EditorGUILayout.Vector3Field("공통 차량 로컬 주유구",draft.fuel.carPort);draft.fuel.stopOffsetMeters=EditorGUILayout.FloatField("주유 정차 보정 (m)",draft.fuel.stopOffsetMeters);}
         if(EditorGUI.EndChangeCheck())Changed();
@@ -290,10 +410,10 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
             preview.Car.transform.SetPositionAndRotation(parked.position,parked.rotation);
             var point=PrototypeProcessCrew.DefaultWorkStandFor(preview.Car,part.AttachmentWorldPosition,home);
             var worker=entry.workers?.FirstOrDefault(x=>x!=null&&ProcessAuthoringLayout.Key(x)==actor.id);
-            var grip=record.stocks.FirstOrDefault(x=>x.part==type)?.grip;
+            var grip=ProcessPartGrip.Find(preview.progression,type,preview.Car.authoringVehicleId);
             if(worker!=null&&worker.handIK!=null&&grip!=null&&grip.configured)
             {
-                var reach=WorkerReachEnvelope.Ensure(worker);var scale=ProcessPartGrip.SourceScale(preview.progression,type);
+                var reach=WorkerReachEnvelope.Ensure(worker);var scale=ProcessPartGrip.WorkerContactScale(grip,ProcessPartGrip.SourceScale(preview.progression,type),part.transform.lossyScale);
                 var a=ProcessPartGrip.Contact(part.AttachmentWorldPosition,part.AttachmentWorldRotation,scale,grip.left);
                 var b=ProcessPartGrip.Contact(part.AttachmentWorldPosition,part.AttachmentWorldRotation,scale,grip.right);
                 var finger=Vector3.ProjectOnPlane(part.AttachmentWorldRotation*Vector3.Scale(scale,grip.finger),b-a);
@@ -347,6 +467,15 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
                     data.overridePose=EditorGUILayout.Toggle("체결점 보정 사용",data.overridePose);if(data.overridePose)DrawPoseFields("차량 로컬 체결점",ref data.attachment);
                     data.overrideGrip=EditorGUILayout.Toggle("양손 그립 보정 사용",data.overrideGrip);
                     if(data.overrideGrip){data.leftGrip=EditorGUILayout.Vector3Field("부품 로컬 그립 A",data.leftGrip);data.rightGrip=EditorGUILayout.Vector3Field("부품 로컬 그립 B",data.rightGrip);data.finger=EditorGUILayout.Vector3Field("손가락 방향",data.finger);}
+                    data.readyOffset=EditorGUILayout.Vector3Field("재고 집기 위치 보정 (m)",data.readyOffset);
+                    data.reverseReadyHands=EditorGUILayout.Toggle("재고 집기 좌우 손 교체",data.reverseReadyHands);
+                    data.overrideRobotGrip=EditorGUILayout.Toggle("로봇 접촉점 보정 사용",data.overrideRobotGrip);
+                    if(data.overrideRobotGrip)
+                    {
+                        data.robotGrip=EditorGUILayout.Vector3Field("부품 로컬 로봇 접촉점",data.robotGrip);
+                        data.robotMountOffset=EditorGUILayout.Vector3Field("로봇 베이스 보정 (라인 좌표 m)",data.robotMountOffset);
+                        data.robotContactRadius=Mathf.Max(0,EditorGUILayout.FloatField("로봇 접촉 허용거리 (m, 0은 공통)",data.robotContactRadius));
+                    }
                 }
                 var record=draft.processes[processIndex];var actors=record.actors.Where(a=>a.kind==(robot?ProcessActorKind.Robot:ProcessActorKind.Worker)).ToArray();
                 if(actors.Length>0)
@@ -355,12 +484,18 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
                     var tuning=model.overrides.Find(x=>x.processId==record.id && x.actorId==actor.id && x.part==types[partIndex]);
                     if(tuning==null && GUILayout.Button("이 차종·주체·부품의 동작 보정 추가"))
                     {
-                        tuning=new ProcessVehicleOverride{processId=record.id,actorId=actor.id,part=types[partIndex],assemblyWait=actor.assemblyWait,workPose=actor.workPose,stopOffsetMeters=record.stopOffsetMeters,
+                        tuning=new ProcessVehicleOverride{processId=record.id,actorId=actor.id,part=types[partIndex],assemblyWait=actor.assemblyWait,workPose=actor.workPose,robotRest=actor.robotRest,stopOffsetMeters=record.stopOffsetMeters,
                             fetchPath=CopyCurve(actor.fetchPath),approachPath=CopyCurve(actor.approachPath),walkPath=CopyCurve(actor.walkPath),carryPath=CopyCurve(actor.carryPath)};
                         model.overrides.Add(tuning);dirty=true;hasUnsavedChanges=true;
                     }
                     if(tuning!=null)
                     {
+                        if(actor.kind==ProcessActorKind.Robot)
+                        {
+                            tuning.overrideRobotRest=EditorGUILayout.Toggle("차종별 로봇 대기 위치",tuning.overrideRobotRest);
+                            if(tuning.overrideRobotRest)DrawPoseFields("로봇 대기 위치",ref tuning.robotRest);
+                            tuning.robotTrackingRateScale=Mathf.Max(0,EditorGUILayout.FloatField("로봇 모터 추적 배율",tuning.robotTrackingRateScale));
+                        }
                         tuning.overrideStop=EditorGUILayout.Toggle("차종별 정차 보정",tuning.overrideStop);if(tuning.overrideStop)tuning.stopOffsetMeters=EditorGUILayout.FloatField("정차 거리",tuning.stopOffsetMeters);
                         tuning.overrideWait=EditorGUILayout.Toggle("차종별 체결 대기",tuning.overrideWait);if(tuning.overrideWait)DrawPoseFields("체결 대기",ref tuning.assemblyWait);
                         tuning.overrideWork=EditorGUILayout.Toggle("차종별 작업 위치",tuning.overrideWork);if(tuning.overrideWork)DrawPoseFields("작업 위치",ref tuning.workPose);
@@ -442,7 +577,8 @@ public sealed partial class ProcessAuthoringWindow : EditorWindow
     }
     void DrawScene(SceneView view)
     {
-        var preview=Preview;if(preview==null||draft==null||!Editable)return;
+        if (gameEditing?.IsDragging(this) == true) return;
+        var preview=Preview;if(preview==null||draft==null||!Editable||!view.drawGizmos)return;
         WheelProcessMigration.ExpandScene(preview.progression,preview);
         if(sceneEditing==null)RebuildBindings();if(sceneEditing==null||sceneEditing.bindings.Count==0)return;
         ProcessAuthoringMarkers.Begin();ProcessAuthoringMarkers.Draw(sceneEditing);DrawStockPackingScene(preview);
