@@ -128,9 +128,15 @@ public static class FactoryCharacterChecks
             for(int frame=0;frame<9;frame++){player.SimulateMovement(direction,sprint,false,Time.deltaTime);yield return null;}
             Vector3 delta=player.transform.position-before;delta.y=0;
             float speed=sprint?player.settings.playerSprintSpeed:player.settings.playerWalkSpeed;
-            Vector2 expected=player.FirstPerson ? direction.normalized*speed : Vector2.up*speed;
+            Vector2 expected=Vector2.ClampMagnitude(direction,1f)*speed;
             Check(Mathf.Abs(player.bodyAnimator.GetFloat("MoveX")-expected.x)<.02f && Mathf.Abs(player.bodyAnimator.GetFloat("MoveZ")-expected.y)<.02f,
                 $"direction {direction} sprint={sprint} MoveX/Z={player.bodyAnimator.GetFloat("MoveX"):F2}/{player.bodyAnimator.GetFloat("MoveZ"):F2}, displacement={delta}");
+            var viewForward=Quaternion.Euler(0,player.ViewYaw,0)*Vector3.forward;
+            Check(Vector3.Dot(player.BodyForward,viewForward)>.999f,
+                $"direction {direction} keeps body facing view yaw");
+            Check(Vector3.Dot(player.bodyAnimator.transform.forward,viewForward)>.999f &&
+                player.CarryAnchor!=null && Vector3.Dot(player.CarryAnchor.forward,viewForward)>.999f,
+                $"direction {direction} keeps visual and carry anchor aligned with body");
         }
         player.Teleport(origin);bool takeoff=false,air=false,land=false;float highest=origin.y;
         for(int frame=0;frame<150;frame++)

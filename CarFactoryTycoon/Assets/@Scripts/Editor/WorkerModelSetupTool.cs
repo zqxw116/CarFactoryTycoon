@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text;
 using UnityEditor;
@@ -38,7 +37,6 @@ public static class WorkerModelSetupTool
 
     // 목표 키(m). 사용자 지정 1.7~1.8m의 중간값.
     private const float TARGET_HEIGHT = 1.75f;
-    private const int TEXTURE_MAX_SIZE = 2048;
     // 스케일 재계산 허용 오차(상대). 이 이내면 재임포트하지 않는다.
     private const float SCALE_TOLERANCE = 0.002f;
     // 피벗 판정 허용 오차(m)
@@ -48,8 +46,8 @@ public static class WorkerModelSetupTool
     [MenuItem(MENU_PATH)]
     public static void SetupAll()
     {
-        EnsureFolder(MATERIAL_DIR);
-        EnsureFolder(PREFAB_DIR);
+        ModelSetupImportUtility.EnsureFolder(MATERIAL_DIR);
+        ModelSetupImportUtility.EnsureFolder(PREFAB_DIR);
 
         var summary = new StringBuilder();
         summary.AppendLine($"{LOG_TAG} 설정 결과");
@@ -81,8 +79,8 @@ public static class WorkerModelSetupTool
         }
 
         // 1) 텍스처
-        bool baseOk = ConfigureTexture(baseColorPath, isNormal: false);
-        ConfigureTexture(normalPath, isNormal: true);
+        bool baseOk = ModelSetupImportUtility.ConfigureTexture(baseColorPath, isNormal: false);
+        ModelSetupImportUtility.ConfigureTexture(normalPath, isNormal: true);
         var baseColor = AssetDatabase.LoadAssetAtPath<Texture2D>(baseColorPath);
         if (!baseOk || baseColor == null)
         {
@@ -91,7 +89,7 @@ public static class WorkerModelSetupTool
         }
 
         // 2) 재질
-        Material material = CreateOrUpdateMaterial(materialPath, baseColor);
+        Material material = ModelSetupImportUtility.CreateOrUpdateMaterial(materialPath, baseColor);
         if (material == null)
         {
             log.AppendLine($"- {name}: URP Lit 셰이더를 찾지 못해 재질 생성 실패");
@@ -99,7 +97,7 @@ public static class WorkerModelSetupTool
         }
 
         // 3) 모델 임포트 설정 + 스케일
-        ConfigureModelImporter(importer);
+        ModelSetupImportUtility.ConfigureModelImporter(importer, ModelImporterAnimationType.Human);
         Measure m = MeasureModel(fbxPath);
         if (m.valid && m.height > 0.0001f)
         {
@@ -146,91 +144,6 @@ public static class WorkerModelSetupTool
             $"재질 {materialPath}, 프리팹 {(prefabOk ? prefabPath : "생성 실패")}");
 
         return humanoidOk && prefabOk && embeddedTex == 0 && embeddedMat == 0;
-    }
-
-    // ───────────────────────── 텍스처 ─────────────────────────
-
-    private static bool ConfigureTexture(string path, bool isNormal)
-    {
-        if (AssetImporter.GetAtPath(path) is not TextureImporter ti) return false;
-
-        bool changed = false;
-        var wantedType = isNormal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-        if (ti.textureType != wantedType) { ti.textureType = wantedType; changed = true; }
-        if (!isNormal && !ti.sRGBTexture) { ti.sRGBTexture = true; changed = true; }
-        if (ti.maxTextureSize != TEXTURE_MAX_SIZE) { ti.maxTextureSize = TEXTURE_MAX_SIZE; changed = true; }
-        if (!ti.mipmapEnabled) { ti.mipmapEnabled = true; changed = true; }
-        if (ti.textureCompression != TextureImporterCompression.Compressed) { ti.textureCompression = TextureImporterCompression.Compressed; changed = true; }
-        if (ti.alphaSource != TextureImporterAlphaSource.None && !isNormal) { ti.alphaSource = TextureImporterAlphaSource.None; changed = true; }
-
-        if (changed) ti.SaveAndReimport();
-        return true;
-    }
-
-    // ───────────────────────── 재질 ─────────────────────────
-
-    private static Material CreateOrUpdateMaterial(string path, Texture2D baseColor)
-    {
-        Shader lit = Shader.Find("Universal Render Pipeline/Lit");
-        if (lit == null) return null;
-
-        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (mat == null)
-        {
-            mat = new Material(lit) { name = Path.GetFileNameWithoutExtension(path) };
-            AssetDatabase.CreateAsset(mat, path);
-        }
-        else if (mat.shader != lit)
-        {
-            mat.shader = lit;
-        }
-
-        mat.SetTexture("_BaseMap", baseColor);
-        mat.SetTexture("_MainTex", baseColor);
-        mat.SetColor("_BaseColor", Color.white);
-        mat.SetColor("_Color", Color.white);
-        mat.SetFloat("_WorkflowMode", 1f); // Metallic
-        mat.SetFloat("_Metallic", 0f);
-        mat.SetFloat("_Smoothness", 0f);
-        mat.SetTexture("_MetallicGlossMap", null);
-        mat.SetTexture("_BumpMap", null);   // 노멀맵은 지금 연결하지 않는다 (ART_DIRECTION: 알베도만)
-        mat.DisableKeyword("_NORMALMAP");
-        mat.DisableKeyword("_METALLICSPECGLOSSMAP");
-        mat.SetFloat("_Surface", 0f);       // Opaque
-        mat.enableInstancing = true;
-
-        EditorUtility.SetDirty(mat);
-        return mat;
-    }
-
-    // ───────────────────────── 모델 ─────────────────────────
-
-    private static void ConfigureModelImporter(ModelImporter mi)
-    {
-        // Model
-        mi.useFileScale = true;              // FBX cm → m (fileScale 0.01)
-        mi.importBlendShapes = false;
-        mi.importVisibility = false;
-        mi.importCameras = false;
-        mi.importLights = false;
-        mi.meshCompression = ModelImporterMeshCompression.Off;
-        mi.isReadable = false;
-        mi.importNormals = ModelImporterNormals.Import;
-
-        // Rig
-        mi.animationType = ModelImporterAnimationType.Human;
-        mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-        mi.optimizeGameObjects = false;      // IK·손 뼈 Transform을 코드에서 찾을 수 있게 유지
-
-        // Animation (클립 없음)
-        mi.importAnimation = false;
-
-        // Materials: 임베드 재질·텍스처를 만들지 않는다. 재질은 프리팹 렌더러에 지정.
-        mi.materialImportMode = ModelImporterMaterialImportMode.None;
-        foreach (var kv in mi.GetExternalObjectMap().Where(kv => kv.Key.type == typeof(Material)).ToList())
-            mi.RemoveRemap(kv.Key);
-
-        mi.SaveAndReimport();
     }
 
     private struct Measure
@@ -418,12 +331,4 @@ public static class WorkerModelSetupTool
     }
 
     // ───────────────────────── 유틸 ─────────────────────────
-
-    private static void EnsureFolder(string path)
-    {
-        if (AssetDatabase.IsValidFolder(path)) return;
-        string parent = Path.GetDirectoryName(path).Replace('\\', '/');
-        EnsureFolder(parent);
-        AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
-    }
 }
