@@ -1,8 +1,6 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.UI;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -57,6 +55,8 @@ public class TimeScaleUI : MonoBehaviour
     private static void Bootstrap()
     {
         if (FindAnyObjectByType<TimeScaleUI>() != null) return;
+        var preview = FindAnyObjectByType<ProcessAuthoringPreview>();
+        if (preview && preview.UsesV46Models) return;
 
         var go = new GameObject("TimeScaleUI (Auto)");
         DontDestroyOnLoad(go);
@@ -81,7 +81,7 @@ public class TimeScaleUI : MonoBehaviour
     /// </summary>
     private void BuildUI()
     {
-        EnsureEventSystem();
+        RuntimeUI.EnsureEventSystem();
 
         var canvasGo = new GameObject("TimeScaleCanvas");
         canvasGo.transform.SetParent(transform, false);
@@ -117,7 +117,7 @@ public class TimeScaleUI : MonoBehaviour
         layout.childForceExpandWidth = false;
         layout.childForceExpandHeight = false;
 
-        if (minusButton == null) minusButton = CreateButton(rowGo.transform, "-");
+        if (minusButton == null) minusButton = RuntimeUI.CreateLayoutButton(rowGo.transform, "Button_-", "-", 50f, 32f);
 
         if (scaleText == null)
         {
@@ -133,49 +133,7 @@ public class TimeScaleUI : MonoBehaviour
             le.preferredHeight = 50f;
         }
 
-        if (plusButton == null) plusButton = CreateButton(rowGo.transform, "+");
-    }
-
-    /// <summary>단색 배경 + TMP 라벨로 구성된 최소 버튼 하나를 만든다.</summary>
-    private static Button CreateButton(Transform parent, string label)
-    {
-        var go = new GameObject($"Button_{label}");
-        go.transform.SetParent(parent, false);
-
-        var image = go.AddComponent<Image>();
-        image.color = new Color(0f, 0f, 0f, 0.6f);
-
-        var le = go.AddComponent<LayoutElement>();
-        le.preferredWidth = 50f;
-        le.preferredHeight = 50f;
-
-        var button = go.AddComponent<Button>();
-        button.targetGraphic = image;
-
-        var textGo = new GameObject("Label");
-        textGo.transform.SetParent(go.transform, false);
-        var text = textGo.AddComponent<TextMeshProUGUI>();
-        text.text = label;
-        text.fontSize = 32;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = Color.white;
-        var textRt = text.rectTransform;
-        textRt.anchorMin = Vector2.zero;
-        textRt.anchorMax = Vector2.one;
-        textRt.offsetMin = Vector2.zero;
-        textRt.offsetMax = Vector2.zero;
-
-        return button;
-    }
-
-    /// <summary>EventSystem이 씬에 없으면 새 Input System용 모듈로 자동 생성한다(클릭 입력에 필수).</summary>
-    private static void EnsureEventSystem()
-    {
-        if (FindAnyObjectByType<EventSystem>() != null) return;
-
-        var go = new GameObject("EventSystem");
-        go.AddComponent<EventSystem>();
-        go.AddComponent<InputSystemUIInputModule>();
+        if (plusButton == null) plusButton = RuntimeUI.CreateLayoutButton(rowGo.transform, "Button_+", "+", 50f, 32f);
     }
 
     private void OnEnable()
@@ -232,6 +190,13 @@ public class TimeScaleUI : MonoBehaviour
         if (PrototypeDayCycle.Current != null && PrototypeDayCycle.Current.IsSettlement) return;
         tenths = Mathf.RoundToInt(scale * 10f);
         ClampAndApply();
+    }
+
+    internal void SetSettlementResumeScale(float scale)
+    {
+        tenths = Mathf.Clamp(Mathf.RoundToInt(scale * 10f), MinTenths, MaxTenths);
+        Time.fixedDeltaTime = defaultFixedDeltaTime * CurrentScale;
+        if (scaleText != null) scaleText.text = $"{CurrentScale:0.0}x";
     }
 
     private void ClampAndApply()

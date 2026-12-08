@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 공정에 쌓여 있는 부품 재고. 실제 부품 프리팹을 쌓아 보여주고, 체결마다 눈에 보이게 줄어든다.
@@ -101,7 +101,7 @@ public partial class PartStack : MonoBehaviour
             var extent=new Vector3(Mathf.Abs(matrix.m00)*e.x+Mathf.Abs(matrix.m01)*e.y+Mathf.Abs(matrix.m02)*e.z,
                 Mathf.Abs(matrix.m10)*e.x+Mathf.Abs(matrix.m11)*e.y+Mathf.Abs(matrix.m12)*e.z,
                 Mathf.Abs(matrix.m20)*e.x+Mathf.Abs(matrix.m21)*e.y+Mathf.Abs(matrix.m22)*e.z);
-            return new Bounds(matrix.MultiplyPoint3x4(displayLocalBounds.center),extent*2f);
+            return new Bounds(matrix.MultiplyPoint3x4(readyClickCollider.center),extent*2f);
         }
     }
 
@@ -111,7 +111,7 @@ public partial class PartStack : MonoBehaviour
 
     public bool HasReadyPart
     {
-        get { TickReadySlot(Time.time); return readySlotConfigured && !readyRefillPending && count > 0; }
+        get { TickReadySlot(Time.time); return readySlotConfigured && !readyRefillPending && !rackAdvancing && RackFrontOccupied; }
     }
     /// <summary>Fixed world pose of the pooled display root, also used by the actor's pickup pose.</summary>
     public Vector3 ReadyPosition => readyPosition;
@@ -120,8 +120,8 @@ public partial class PartStack : MonoBehaviour
     public void ConfigureReadySlot(Vector3 worldPosition, Quaternion rotation)
     {
         EnsureBuilt();
-        readyPosition = worldPosition;
-        readyRotation = rotation;
+        readyPosition = RackFeedEnabled ? PackedSlotWorld(0) : worldPosition;
+        readyRotation = RackFeedEnabled ? GetTopSlotWorldRot() : rotation;
         readySlotConfigured = true;
         EnsureReadyClickCollider();
         if (Application.isPlaying) PreparePortablePool();
@@ -141,7 +141,9 @@ public partial class PartStack : MonoBehaviour
 
     public void ResetReadySlot()
     {
-        readyReservation=null;readyRefillPending=false;departingGrip=null;Refresh();
+        readyReservation=null;readyRefillPending=false;departingGrip=null;
+        ResetRackFeedMotion();
+        Refresh();
     }
 
     public bool TryReserveReady(UnityEngine.Object owner)
@@ -189,26 +191,40 @@ public partial class PartStack : MonoBehaviour
         if (Application.isPlaying) TickReadySlot(Time.time);
     }
 
-    private void OnDisable() => readyReservation = null;
+    private void OnDisable()
+    {
+        readyReservation = null;
+        if (RackFeedEnabled) ResetReadySlot();
+    }
 
     private void TickReadySlot(float now)
     {
         if (!IsReadyOwnerActive(readyReservation)) readyReservation = null;
-        if (!readyRefillPending) return;
+        if (!readyRefillPending)
+        {
+            TryAdvanceRackIntake(now);
+            return;
+        }
         bool cleared = departingGrip != null &&
                        (departingGrip.position - readyClearanceOrigin).sqrMagnitude >= readyClearanceSquared;
         if (!cleared && now - readyPickupTime < readyRefillSeconds) return;
         readyRefillPending = false;
         departingGrip = null;
-        Refresh();
+        if (RackFeedEnabled)
+        {
+            rackGap = 0;
+            RefreshRackFeed(slide: true, closePickup: true);
+        }
+        else Refresh();
     }
 
     public int Count => count;
-    public int Capacity => capacity;
+    public int Capacity => RackFeedEnabled ? RackFeedSeatCount : capacity;
+    internal int PoolCapacity => capacity;
     public bool IsEmpty => count <= 0;
-    public bool IsFull => count >= capacity;
+    public bool IsFull => count >= Capacity;
     /// <summary>재고 비율 0~1 (UI 게이지용).</summary>
-    public float Fill => capacity > 0 ? (float)count / capacity : 0f;
+    public float Fill => Capacity > 0 ? (float)count / Capacity : 0f;
 
     private void Start()
     {
@@ -233,8 +249,27 @@ public partial class PartStack : MonoBehaviour
     private void EnsureReadyClickCollider()
     {
         if (readyClickCollider != null) return;
-        GameObject proxy = new GameObject("ReadyPartPickup");
-        proxy.layer = 9;
+
+        const string pickupName = "ReadyPartPickup";
+        const int pickupLayer = 9;
+        // The cached reference is transient, but older scenes may already own a pickup trigger.
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            var child = transform.GetChild(i);
+            var candidate = child.gameObject;
+            if (child.name != pickupName || candidate.layer != pickupLayer || child.childCount != 0 ||
+                !candidate.TryGetComponent<BoxCollider>(out var collider) || !collider.isTrigger ||
+                candidate.GetComponents<Component>().Length != 2) continue;
+
+            readyClickCollider = collider;
+            return;
+        }
+
+        var proxy = new GameObject(pickupName)
+        {
+            layer = pickupLayer,
+            hideFlags = HideFlags.DontSaveInEditor
+        };
         proxy.transform.SetParent(transform, false);
         readyClickCollider = proxy.AddComponent<BoxCollider>();
         readyClickCollider.isTrigger = true;
@@ -276,6 +311,7 @@ public partial class PartStack : MonoBehaviour
     {
         if (items != null && builtType == partType && builtCapacity == capacity) return;
 
+        ResetRackFeedMotion();
         stagedDisplayIndex = -1;
         readyReservation = null;
         readyRefillPending = false;
@@ -322,9 +358,27 @@ public partial class PartStack : MonoBehaviour
         Refresh();
     }
 
+    GameObject vehiclePartTemplate;
+
+    public void SetVehiclePartTemplate(GameObject template)
+    {
+        if (vehiclePartTemplate == template) return;
+        vehiclePartTemplate = template;
+        int previousCount = count;
+        bool hadStock = items != null && builtType == partType;
+        builtType = PartType.None;
+        EnsureBuilt();
+        if (hadStock)
+        {
+            count = Mathf.Clamp(previousCount, 0, capacity);
+            Refresh();
+        }
+    }
+
     private GameObject LoadPrefab()
     {
         if (partType == PartType.None) return null;
+        if (vehiclePartTemplate != null) return vehiclePartTemplate;
         string path = PartResourceManager.GetPrefabPath(partType);
         return string.IsNullOrEmpty(path) ? null : Resources.Load<GameObject>(path);
     }
@@ -513,6 +567,17 @@ public partial class PartStack : MonoBehaviour
 
         box.center = local.center;
         box.size = local.size + Vector3.one * Mathf.Max(0f, colliderPadding) * 2f;
+        // The physical stock footprint must also be avoided by workers and auto observation.
+        if (Application.isPlaying && allowAdd && !box.isTrigger)
+        {
+            var obstacle = GetComponent<UnityEngine.AI.NavMeshObstacle>();
+            if (obstacle == null) obstacle = gameObject.AddComponent<UnityEngine.AI.NavMeshObstacle>();
+            obstacle.shape = UnityEngine.AI.NavMeshObstacleShape.Box;
+            obstacle.center = box.center;
+            obstacle.size = box.size;
+            obstacle.carving = true;
+            obstacle.carveOnlyStationary = true;
+        }
     }
 
     /// <summary>표시용 인스턴스 하나의 메시 bounds를 이 오브젝트의 로컬 공간으로 옮겨 누적한다.</summary>
@@ -583,6 +648,7 @@ public partial class PartStack : MonoBehaviour
         if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return;
         if (UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating) return;
         if (UnityEditor.PrefabUtility.IsPartOfPrefabAsset(gameObject)) return; // 프리팹 에셋 자체는 건드리지 않음
+        if (FirstProductionLoop.IsBlenderScenario(gameObject.scene.name)) return;
         if (!gameObject.scene.IsValid()) return;                    // 씬에 속하지 않은 인스턴스(프리뷰 등)
 
         // 아래 정리에서 자식을 통째로 지우므로, EnsureBuilt가 조기 반환하지 않도록 빌드 상태를 초기화한다.
@@ -614,6 +680,11 @@ public partial class PartStack : MonoBehaviour
     private void Refresh()
     {
         if (items == null) return;
+        if (RackFeedEnabled)
+        {
+            RefreshRackFeed();
+            return;
+        }
         RestoreStagedDisplay();
         if (count <= 0) readyReservation = null;
         bool useRank = rankOfSlot != null && rankOfSlot.Length == items.Length;
@@ -629,13 +700,22 @@ public partial class PartStack : MonoBehaviour
             if (stagedDisplayIndex >= 0 && stagedDisplayIndex < items.Length && items[stagedDisplayIndex] != null)
                 items[stagedDisplayIndex].transform.SetPositionAndRotation(readyPosition, readyRotation);
         }
+        RefreshReadyCollider();
+    }
+
+    private void RefreshReadyCollider()
+    {
         if (readyClickCollider != null)
         {
             readyClickCollider.transform.SetPositionAndRotation(readyPosition, readyRotation);
-            readyClickCollider.transform.localScale = items.Length > 0 && items[0] != null ? items[0].transform.localScale : Vector3.one;
-            readyClickCollider.center = displayLocalBounds.center;
+            var displayScale = items.Length > 0 && items[0] != null ? items[0].transform.localScale : Vector3.one;
+            // Physics boxes cannot use reflected scales. Mirror the local centre instead;
+            // absolute scale preserves the same world volume and leaves the visual/pivot alone.
+            readyClickCollider.transform.localScale = new Vector3(Mathf.Abs(displayScale.x), Mathf.Abs(displayScale.y), Mathf.Abs(displayScale.z));
+            var reflection = new Vector3(displayScale.x < 0f ? -1f : 1f, displayScale.y < 0f ? -1f : 1f, displayScale.z < 0f ? -1f : 1f);
+            readyClickCollider.center = Vector3.Scale(displayLocalBounds.center, reflection);
             readyClickCollider.size = Vector3.Max(displayLocalBounds.size, Vector3.one * .04f);
-            readyClickCollider.enabled = readySlotConfigured && !readyRefillPending && count > 0;
+            readyClickCollider.enabled = readySlotConfigured && !readyRefillPending && !rackAdvancing && RackFrontOccupied;
         }
     }
 
@@ -645,6 +725,7 @@ public partial class PartStack : MonoBehaviour
         get
         {
             if (count <= 0) return -1;
+            if (RackFeedEnabled) return rackHead;
             if (fillOrder == null || fillOrder.Length == 0) return Mathf.Min(count, Mathf.Max(0, capacity)) - 1;
             return fillOrder[Mathf.Clamp(count - 1, 0, fillOrder.Length - 1)];
         }
@@ -653,6 +734,7 @@ public partial class PartStack : MonoBehaviour
     /// <summary>작업자·로봇팔이 집으러 올 지점 — 다음에 소모될 슬롯의 월드 좌표. 재고가 없으면 이 오브젝트 위치.</summary>
     public Vector3 GetTopSlotWorldPos()
     {
+        if (RackFeedEnabled) return ReadyPosition;
         int idx = TopSlotIndex;
         if (idx < 0) return transform.position;
         return transform.TransformPoint(GetSlotLocalPos(idx));
@@ -666,8 +748,17 @@ public partial class PartStack : MonoBehaviour
     {
         EnsureBuilt();
         if (count <= 0) return false;
+        if (HasRackShuttle && (rackMotion != null || !RackFrontOccupied)) return false;
+        // Explicit inventory operations can consume while deliveries are still staged.
+        if (RackFeedEnabled && (!RackFrontOccupied || rackIntaking)) ResetRackFeedMotion();
         count--;
-        Refresh();
+        if (RackFeedEnabled)
+        {
+            rackHead = (rackHead + 1) % items.Length;
+            rackGap = readyRefillPending ? 1 : 0;
+            RefreshRackFeed(slide: true, closePickup: true);
+        }
+        else Refresh();
         return true;
     }
 
@@ -710,15 +801,17 @@ public partial class PartStack : MonoBehaviour
     {
         EnsureBuilt();
         if (amount <= 0) return 0;
-        int added = Mathf.Min(amount, capacity - count);
+        if (HasRackShuttle && (rackMotion != null || rackPendingCount > 0 || rackDeliveryReserved > 0)) return 0;
+        int added = Mathf.Min(amount, Capacity - count);
         if (added <= 0) return 0;
         count += added;
+        if (RackFeedEnabled && (rackPendingCount > 0 || rackDeliveryReserved > 0)) ResetRackFeedMotion();
         Refresh();
         return added;
     }
 
     /// <summary>가득 채운다. 실제로 추가된 개수를 반환한다.</summary>
-    public int Fill_Full() => Add(capacity - count);
+    public int Fill_Full() => Add(Capacity - count);
 
     /// <summary>부품 타입을 지정한다(WorkerStation이 공정 타입에 맞춰 호출).</summary>
     public void SetPartType(PartType type)

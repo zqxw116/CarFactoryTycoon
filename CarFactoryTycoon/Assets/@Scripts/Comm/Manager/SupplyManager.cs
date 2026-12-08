@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 /// <summary>
 /// 재고 보급 시스템의 관리자 (GAME_DESIGN_PROGRESS.md 9-1, 9-15).
@@ -81,6 +82,13 @@ public class SupplyManager : GameObjectSingleton<SupplyManager>
     private bool built = false;
     private Transform fallbackWarehouse;
     private bool warnedLoadPoint = false;
+    PartStack previewRack;
+
+    internal void UsePreviewRack(PartStack stack, Transform loadPoint)
+    {
+        previewRack = stack;
+        warehouseLoadPoint = loadPoint;
+    }
 
     /// <summary>보급 대상(재고 파일) 수 — 디버그/UI용.</summary>
     public int TargetCount { get { EnsureBuilt(); return targets.Count; } }
@@ -98,6 +106,11 @@ public class SupplyManager : GameObjectSingleton<SupplyManager>
     {
         if (built) return;
         built = true;
+        if (previewRack)
+        {
+            targets.Add(new SupplyTarget { stack = previewRack, prototypeTarget = true });
+            return;
+        }
 
         // 비활성 공정도 포함해 수집한다 — 나중에 켜지는 공정(로봇↔사람 교체 등)도 대상이 되고,
         // 활성 여부는 선정 시점에 isActiveAndEnabled로 거른다.
@@ -196,7 +209,86 @@ public class SupplyManager : GameObjectSingleton<SupplyManager>
     /// <summary>재고 파일 앞에서 보급 작업자가 설 지점(월드).</summary>
     public Vector3 GetApproachPoint(PartStack stack)
     {
-        return stack.transform.TransformPoint(stackApproachOffset);
+        return stack.TryGetRackDelivery(out var approach, out _)
+            ? approach : stack.transform.TransformPoint(stackApproachOffset);
+    }
+
+    NavMeshPath approachPath;
+    readonly Collider[] approachObstacles = new Collider[32];
+    readonly Vector3[] approachCorners = new Vector3[96];
+
+    // Keep the authored hint when reachable; a rotated stock collider can carve that
+    // hint onto an isolated polygon, so try the outside of the stock before waiting.
+    public bool TryGetReachableApproach(PartStack stack, Vector3 origin, out Vector3 point, bool preferOpenRoute = false)
+    {
+        point = GetApproachPoint(stack);
+        if (!NavMesh.SamplePosition(origin, out var start, 1.5f, NavMesh.AllAreas)) return false;
+        approachPath ??= new NavMeshPath();
+        Vector3 preferred = point;
+        bool preferredReachable = Reachable(preferred, 1.5f, start.position, out point);
+        if (preferredReachable && (!preferOpenRoute || ApproachPathClear())) return true;
+        Vector3 preferredFallback = point;
+        Vector3 alternateFallback = point;
+        float bestFallback = float.PositiveInfinity;
+
+        var collider = stack.GetComponent<BoxCollider>();
+        Bounds bounds = collider != null && collider.enabled
+            ? collider.bounds : new Bounds(stack.transform.position, Vector3.one);
+        float best = float.PositiveInfinity;
+        for (int i = 0; i < 16; i++)
+        {
+            float angle = i * Mathf.PI / 8f;
+            Vector3 direction = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
+            float radius = 1f / Mathf.Max(Mathf.Abs(direction.x) / Mathf.Max(.1f, bounds.extents.x),
+                Mathf.Abs(direction.z) / Mathf.Max(.1f, bounds.extents.z));
+            Vector3 candidate = bounds.center + direction * (radius + .75f);
+            candidate.y = origin.y;
+            if (!Reachable(candidate, .5f, start.position, out var hit)) continue;
+            float score = (hit - preferred).sqrMagnitude;
+            if (preferOpenRoute && !ApproachPathClear())
+            {
+                if (score < bestFallback) { bestFallback = score; alternateFallback = hit; }
+                continue;
+            }
+            if (score >= best) continue;
+            best = score;
+            point = hit;
+        }
+        if (!float.IsPositiveInfinity(best)) return true;
+        if (preferredReachable) { point = preferredFallback; return true; }
+        if (float.IsPositiveInfinity(bestFallback)) return false;
+        point = alternateFallback;
+        return true;
+    }
+
+    bool ApproachPathClear()
+    {
+        int count = approachPath.GetCornersNonAlloc(approachCorners);
+        if (count == approachCorners.Length) return false;
+        const int obstacles = (1 << 0) | (1 << CarBodyCollision.CarBodyLayer);
+        for (int i = 1; i < count; i++)
+        {
+            Vector3 start = approachCorners[i - 1];
+            Vector3 delta = approachCorners[i] - start;
+            if (delta.sqrMagnitude > .0001f && Physics.SphereCast(start + Vector3.up * .85f, .37f,
+                delta.normalized, out _, delta.magnitude, obstacles, QueryTriggerInteraction.Ignore)) return false;
+        }
+        return true;
+    }
+
+    bool Reachable(Vector3 candidate, float radius, Vector3 origin, out Vector3 point)
+    {
+        point = candidate;
+        if (!NavMesh.SamplePosition(candidate, out var hit, radius, NavMesh.AllAreas)) return false;
+        point = hit.position;
+        int count = Physics.OverlapCapsuleNonAlloc(point + Vector3.up * .4f,
+            point + Vector3.up * 1.45f, .32f, approachObstacles,
+            ~((1 << 2) | (1 << 6) | (1 << 9) | (1 << 10)), QueryTriggerInteraction.Ignore);
+        if (count == approachObstacles.Length) return false;
+        for (int i = 0; i < count; i++)
+            if (approachObstacles[i].GetComponentInParent<NavMover>() == null) return false;
+        return NavMesh.CalculatePath(origin, point, NavMesh.AllAreas, approachPath)
+            && approachPath.status == NavMeshPathStatus.PathComplete;
     }
 
     /// <summary>

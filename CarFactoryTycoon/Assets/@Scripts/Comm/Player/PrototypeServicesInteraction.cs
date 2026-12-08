@@ -27,7 +27,7 @@ public sealed class PrototypeServicesInteraction : MonoBehaviour
         var worker=supply.Hire();
         if(worker==null){EconomyManager.Instance.Earn(cost);return false;}
         var day=PrototypeDayCycle.Current;
-        worker.SetDutyStatus(day==null || !day.IsSettlement&&(day.GameHour<20 || day.OvertimeEnabled));
+        worker.SetDutyStatus(day==null || day.WorkersOnDuty);
         return true;
     }
     bool warehouseOnly;

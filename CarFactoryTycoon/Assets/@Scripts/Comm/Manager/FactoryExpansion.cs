@@ -19,6 +19,7 @@ public sealed class FactoryExpansion : MonoBehaviour
     Mesh temporaryFloor;
     FactoryProductionFence productionFence;
     float warehouseMinZ;
+    float deliveryMinZ;
     public int VisiblePrefix => visiblePrefix;
     public Bounds ActiveBounds => GetBoundsForPrefix(visiblePrefix);
     public event Action<Bounds> BoundsChanged;
@@ -30,11 +31,16 @@ public sealed class FactoryExpansion : MonoBehaviour
         int i=Mathf.Clamp(prefix-1,0,count-1);
         float bottom=prefix>=count?finalMinZ:25f-9f*progression.processes[i].row;
         if (productionFence != null)
-            bottom = Mathf.Max(finalMinZ, Mathf.Min(bottom, warehouseMinZ, productionFence.RowEdge(i)));
+            bottom = Mathf.Max(finalMinZ, Mathf.Min(bottom, warehouseMinZ, productionFence.RowEdge(i), deliveryMinZ));
         return new Bounds(new Vector3((minX+maxX)*.5f,2.8f,(bottom+maxZ)*.5f),new Vector3(maxX-minX,6.4f,maxZ-bottom));
     }
     public void ApplyProductionArea(int prefix, Vector3 deliveryPoint, PrototypeServicesInteraction services)
     {
+        if (FirstProductionLoop.IsBlenderScenario(gameObject.scene.name))
+        {
+            ApplyPrefix(prefix);
+            return;
+        }
         if (productionFence == null)
         {
             productionFence = gameObject.AddComponent<FactoryProductionFence>();
@@ -48,8 +54,14 @@ public sealed class FactoryExpansion : MonoBehaviour
         Vector3 loading = services.supply.LoadPoint;
         const float aisleClearance = 3f;
         warehouseMinZ = Mathf.Min(desk.z, loading.z) - aisleClearance;
+        // A buffered outlet can already be on the return bend of the next row.
+        // Reserve its loaded-forklift apron before placing walls or carving navigation.
+        deliveryMinZ = deliveryPoint.z - FactoryProductionFence.DeliveryClearance;
         ApplyPrefix(prefix);
-        productionFence.SetOpenArea(visiblePrefix, deliveryPoint, Mathf.Min(desk.x, loading.x) - aisleClearance);
+        float aisleX = Mathf.Min(desk.x, loading.x) - aisleClearance;
+        var fleet = FindFirstObjectByType<FactoryForkliftTransport>();
+        if (fleet != null) aisleX = Mathf.Min(aisleX, fleet.RoadWestEdge);
+        productionFence.SetOpenArea(visiblePrefix, deliveryPoint, aisleX);
     }
 
     /// <summary>Presentation only. Does not hire workers, modify contracts or write the production save.</summary>
@@ -59,7 +71,7 @@ public sealed class FactoryExpansion : MonoBehaviour
         visiblePrefix=progression.prototypeMode && productionFence == null?progression.processes.Length:Mathf.Clamp(prefix,1,progression.processes.Length);
         var b=ActiveBounds;float bottom=b.min.z;
         bool complete=visiblePrefix==progression.processes.Length;
-        if(complete) floor.sharedMesh=finishedFloor;
+        if(complete || productionFence != null) floor.sharedMesh=finishedFloor;
         else
         {
             if(temporaryFloor==null){temporaryFloor=new Mesh{name="Active factory floor"};temporaryFloor.hideFlags=HideFlags.DontSave;}
@@ -77,26 +89,29 @@ public sealed class FactoryExpansion : MonoBehaviour
             bool horizontal=i<2;
             var center=horizontal?new Vector3(b.center.x,-.405f,i==0?maxZ:bottom):new Vector3(i==2?minX:maxX,-.405f,b.center.z);
             var size=horizontal?new Vector3(b.size.x,1.2f,.22f):new Vector3(.22f,1.2f,b.size.z);
-            if(walls!=null&&i<walls.Length&&walls[i]!=null){walls[i].position=center+Vector3.up*.6f;walls[i].localScale=size;}
-            if(wallCaps!=null&&i<wallCaps.Length&&wallCaps[i]!=null){wallCaps[i].position=center+Vector3.up*1.21f;wallCaps[i].localScale=new Vector3(size.x+.03f,.08f,size.z+.03f);}
+            if(walls!=null&&i<walls.Length&&walls[i]!=null){walls[i].gameObject.SetActive(productionFence == null);walls[i].position=center+Vector3.up*.6f;walls[i].localScale=size;}
+            if(wallCaps!=null&&i<wallCaps.Length&&wallCaps[i]!=null){wallCaps[i].gameObject.SetActive(productionFence == null);wallCaps[i].position=center+Vector3.up*1.21f;wallCaps[i].localScale=new Vector3(size.x+.03f,.08f,size.z+.03f);}
         }
         if(futureArea!=null)
         {
             float depth=Mathf.Max(0,bottom-finalMinZ);
-            futureArea.gameObject.SetActive(depth>.01f);
+            futureArea.gameObject.SetActive(productionFence == null && depth>.01f);
             futureArea.transform.position=new Vector3(b.center.x,0,finalMinZ+depth*.5f-.25f);
             futureArea.size=new Vector3(b.size.x+4,8,depth+.5f);
         }
         BoundsChanged?.Invoke(b);
     }
+    public Transform authoredDispatchDoor;
     Transform outboundDoor;
 
     public Transform OpenOutboundDoor()
     {
-        if (outboundDoor != null) return outboundDoor;
+        if (FirstProductionLoop.IsBlenderScenario(gameObject.scene.name)) return authoredDispatchDoor;
+        if (productionFence != null && authoredDispatchDoor != null) return authoredDispatchDoor;
+        if (outboundDoor != null) return authoredDispatchDoor != null ? authoredDispatchDoor : outboundDoor;
         var b = ActiveBounds;
         float y = floor != null ? floor.transform.position.y : -.405f;
-        outboundDoor = new GameObject("하단 중앙 출고문").transform;
+        outboundDoor = new GameObject("MainOutboundDoor").transform;
         outboundDoor.SetParent(transform, false);
         outboundDoor.position = new Vector3(b.center.x, y, b.min.z);
         const float opening = 5.5f;
@@ -108,7 +123,7 @@ public sealed class FactoryExpansion : MonoBehaviour
             for (int sign = -1; sign <= 1; sign += 2)
             {
                 var segment = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                segment.name = "출고문 측벽";
+                segment.name = "OutboundDoorSideWall";
                 segment.transform.SetParent(outboundDoor, false);
                 segment.transform.localPosition = new Vector3(sign * (opening + sideWidth) * .5f, .6f, 0);
                 segment.transform.localScale = new Vector3(sideWidth, 1.2f, .22f);
@@ -118,9 +133,10 @@ public sealed class FactoryExpansion : MonoBehaviour
             wall.gameObject.SetActive(false);
             if (cap != null) cap.gameObject.SetActive(false);
         }
+        if (authoredDispatchDoor != null) return authoredDispatchDoor;
         // Keep the yard road level with the interior floor where the perimeter opens.
         var apron = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        apron.name = "출고 진입로";
+        apron.name = "OutboundApron";
         apron.transform.SetParent(outboundDoor, false);
         apron.transform.localPosition = new Vector3(0, -.09f, -4f);
         apron.transform.localScale = new Vector3(opening + 1f, .18f, 8f);

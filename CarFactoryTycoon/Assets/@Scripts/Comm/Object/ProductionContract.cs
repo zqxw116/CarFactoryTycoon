@@ -13,6 +13,8 @@ public sealed class ProductionContract : MonoBehaviour
     public bool settled;
     public string inspectionFailure;
     public bool requireWholeWash;
+    public int ScenarioOrderId { get; internal set; }
+    public bool OpeningInventory { get; internal set; }
     public event Action<ProductionContract,bool> SettlementCompleted;
     public void NotifySettlement(bool accepted)=>SettlementCompleted?.Invoke(this,accepted);
     public string FailureReason
@@ -59,6 +61,8 @@ public sealed class ProductionContract : MonoBehaviour
         settled = false;
         inspectionFailure = null;
         requireWholeWash=false;
+        ScenarioOrderId = 0;
+        OpeningInventory = false;
         hasContract = true;
         returned = false;
     }

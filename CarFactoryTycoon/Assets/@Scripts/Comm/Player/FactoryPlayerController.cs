@@ -78,10 +78,17 @@ public sealed class FactoryPlayerController : MonoBehaviour
         if(delta.sqrMagnitude>range*range)return false;
         var planar=Vector3.ProjectOnPlane(delta,Vector3.up);
         if(planar.sqrMagnitude>.04f && Vector3.Dot(BodyForward,planar.normalized)<.05f)return false;
+        return StaticInteractionPathClear(origin, point);
+    }
+    internal static bool StaticInteractionPathClear(Vector3 origin, Vector3 point)
+    {
         // Static architecture can obstruct a service. Target vehicles are checked by their own interaction.
-        return !Physics.Linecast(origin,point,out var obstruction,1<<0,QueryTriggerInteraction.Ignore) ||
-            obstruction.collider.GetComponentInParent<CarController>()!=null ||
-            (obstruction.collider.ClosestPoint(point)-point).sqrMagnitude<.0025f;
+        if (!Physics.Linecast(origin, point, out var obstruction, 1 << 0, QueryTriggerInteraction.Ignore) ||
+            obstruction.collider.GetComponentInParent<CarController>() != null) return true;
+        bool supported = obstruction.collider is BoxCollider || obstruction.collider is SphereCollider ||
+            obstruction.collider is CapsuleCollider || (obstruction.collider is MeshCollider mesh && mesh.convex);
+        Vector3 closest = supported ? obstruction.collider.ClosestPoint(point) : obstruction.point;
+        return (closest - point).sqrMagnitude < .0025f;
     }
     void ClearSupport(){supportCar=null;supportVersion=0;}
     void ApplySupportMotion()
@@ -143,7 +150,7 @@ public sealed class FactoryPlayerController : MonoBehaviour
         SetFirstPersonBodyHidden(value && !MapMode);
     }
 
-    private void SetFirstPersonBodyHidden(bool hidden)
+    internal void SetFirstPersonBodyHidden(bool hidden)
     {
         if (firstPersonHiddenRenderers == null) return;
         for (int i = 0; i < firstPersonHiddenRenderers.Length; i++)
@@ -162,7 +169,7 @@ public sealed class FactoryPlayerController : MonoBehaviour
             if (InteractionUIOpen || PrototypeDayCycle.SettlementOpen || viewCamera == null) return;
             if (Tablet == null)
             {
-                var device = new GameObject("현장 관리 태블릿");
+                var device = new GameObject("ManagementTablet");
                 device.transform.SetParent(transform, false);
                 Tablet = device.AddComponent<FactoryManagementTablet>();
                 Tablet.Initialize(this, loop);
@@ -184,8 +191,38 @@ public sealed class FactoryPlayerController : MonoBehaviour
         if(interactor!=null)interactor.inputEnabled=!value && !InteractionUIOpen && (loop == null || !loop.WashToolActive);
         SetFirstPersonBodyHidden(FirstPerson && !value);
     }
+    internal bool AutoDriving, AutoJump;
+    internal Vector2 AutoMove;
+    internal Vector3? AutoMoveTarget;
+    internal void AimAuto(Vector3 direction)
+    {
+        var look = Quaternion.LookRotation(direction).eulerAngles;
+        yaw = look.y;
+        pitch = Mathf.Clamp(Mathf.DeltaAngle(0f,look.x), -70f,75f);
+    }
     void Update()
     {
+        if (AutoDriving)
+        {
+            bool canAct = !PrototypeDayCycle.SettlementOpen && !InteractionUIOpen;
+            if (interactor != null) interactor.inputEnabled = canAct && FirstProductionLoop.Current != null && !FirstProductionLoop.Current.WashToolActive;
+            if (canAct)
+            {
+                // Resolve the waypoint using this frame's dt, not the coroutine's previous frame.
+                // At high simulation speed a stale step can overshoot a narrow aisle corner.
+                Vector2 autoInput = AutoMove;
+                if (AutoMoveTarget.HasValue)
+                {
+                    Vector3 delta = Vector3.ProjectOnPlane(AutoMoveTarget.Value - transform.position, Vector3.up);
+                    if (delta.sqrMagnitude > .0001f) AimAuto(delta);
+                    autoInput = Vector2.up * Mathf.Clamp01(delta.magnitude /
+                        Mathf.Max(.001f, settings.playerWalkSpeed * Time.deltaTime));
+                }
+                SimulateMovement(autoInput,false,AutoJump,Time.deltaTime,true);
+            }
+            AutoJump=false;
+            return;
+        }
         var keyboard=Keyboard.current; var mouse=Mouse.current;
         // Escape always makes the pointer available, including during settlement or while a UI is open.
         if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame)
@@ -253,9 +290,18 @@ public sealed class FactoryPlayerController : MonoBehaviour
         if(grounded && verticalSpeed<0)verticalSpeed=-2f;
         bool tookOff=grounded && jump;
         if(tookOff){verticalSpeed=Mathf.Sqrt(2f*settings.jumpHeight*-settings.playerGravity);grounded=false;BeltVelocity=Vector3.zero;}
+        // Integrate displacement with the frame's average vertical velocity. Applying the
+        // end velocity to the whole frame makes jump height collapse at simulation speed.
+        float verticalDistance = verticalSpeed * dt + .5f * settings.playerGravity * dt * dt;
         verticalSpeed+=settings.playerGravity*dt;
         var direction=ResolveMoveDirection(input);
-        if(direction.sqrMagnitude>.001f || looking)
+        if(!AutoDriving)
+        {
+            // Manual movement stays in the view frame: A/D strafe and S backpedals.
+            // Keep the body, hand targets and held tool on that same yaw even at rest.
+            transform.rotation=Quaternion.Euler(0,yaw,0);
+        }
+        else if(direction.sqrMagnitude>.001f || looking)
         {
             var facing=direction.sqrMagnitude>.001f?Quaternion.LookRotation(direction):Quaternion.Euler(0,yaw,0);
             transform.rotation=Quaternion.RotateTowards(transform.rotation,facing,(looking?lookTurnSpeed:movementTurnSpeed)*Mathf.Max(0f,dt));
@@ -264,7 +310,7 @@ public sealed class FactoryPlayerController : MonoBehaviour
         if(holdAnchor!=null && holdAnchor.parent==transform)holdAnchor.localRotation=Quaternion.identity;
         float speed=sprint?settings.playerSprintSpeed:settings.playerWalkSpeed;
         // In map/cursor mode the character stands still relative to the belt, rather than freezing in world space.
-        controller.Move((direction*speed+BeltVelocity+Vector3.up*verticalSpeed)*dt);
+        controller.Move((direction*speed+BeltVelocity)*dt+Vector3.up*verticalDistance);
         if((controller.collisionFlags&CollisionFlags.Above)!=0 && verticalSpeed>0)verticalSpeed=0;
         if(!tookOff)grounded=controller.isGrounded || onSurface && verticalSpeed<=0;
         if(tookOff || !grounded)ClearSupport();
@@ -276,7 +322,7 @@ public sealed class FactoryPlayerController : MonoBehaviour
             Vector3 localPlanarVelocity=new Vector3(input.x,0,input.y);
             if(localPlanarVelocity.sqrMagnitude>1f)localPlanarVelocity.Normalize();
             localPlanarVelocity*=speed;
-            if (!FirstPerson && bodyAnimator.transform != transform)
+            if (AutoDriving && !FirstPerson && bodyAnimator.transform != transform)
             {
                 localPlanarVelocity = Vector3.forward * direction.magnitude * speed;
             }
@@ -327,6 +373,7 @@ public sealed class FactoryPlayerController : MonoBehaviour
     }
     void OnGUI()
     {
+        if (FirstProductionLoop.Current?.ObservingScenario == true) return;
         using var gui=PrototypeGui.Scope();
         if (TabletOpen || PrototypeDayCycle.SettlementOpen) return;
         bool hasTablet = FirstProductionLoop.Current != null;

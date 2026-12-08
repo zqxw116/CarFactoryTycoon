@@ -34,7 +34,7 @@ public sealed class FactoryManagementTablet : MonoBehaviour
         transform.localPosition = new Vector3(0, 1.28f, .40f);
         transform.localRotation = Quaternion.Euler(44f, 0f, 0f);
         var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        body.name = "태블릿 케이스";
+        body.name = "TabletBody";
         body.layer = 2;
         body.GetComponent<Collider>().enabled = false;
         body.transform.SetParent(transform, false);
@@ -42,7 +42,7 @@ public sealed class FactoryManagementTablet : MonoBehaviour
         shell = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = new Color(.16f, .18f, .20f) };
         body.GetComponent<Renderer>().sharedMaterial = shell;
 
-        var display = new GameObject("태블릿 화면", typeof(RectTransform), typeof(Canvas));
+        var display = new GameObject("TabletScreen", typeof(RectTransform), typeof(Canvas));
         screen = display.GetComponent<RectTransform>();
         screen.SetParent(transform, false);
         screen.localPosition = new Vector3(0, 0, -.0095f);
@@ -51,21 +51,21 @@ public sealed class FactoryManagementTablet : MonoBehaviour
         ScreenCanvas = display.GetComponent<Canvas>();
         ScreenCanvas.renderMode = RenderMode.WorldSpace;
         ScreenCanvas.worldCamera = player.viewCamera;
-        Block("화면 바탕", new Rect(0, 0, Width, Height), Ink);
-        money = Label("보유 자금", new Rect(14, 5, 285, 66), 32, Color.white);
-        feed = Label("투입 상태", new Rect(300, 5, 265, 66), 26, Cyan);
-        ButtonFace(CloseButton, "닫기");
-        Block("약도 바탕", new Rect(10, 80, 316, 290), Panel);
-        Label("약도 제목", new Rect(22, 85, 300, 39), 26, Color.white).text = "가동 구간 약도";
-        var map = Place("컨베이어 경로", new Rect(24, 130, 288, 171));
+        Block("ScreenBackground", new Rect(0, 0, Width, Height), Ink);
+        money = Label("FundsLabel", new Rect(14, 5, 285, 66), 32, Color.white);
+        feed = Label("InputStatusLabel", new Rect(300, 5, 265, 66), 26, Cyan);
+        ButtonFace(CloseButton, "CloseButton", "닫기");
+        Block("MapBackground", new Rect(10, 80, 316, 290), Panel);
+        Label("MapTitle", new Rect(22, 85, 300, 39), 26, Color.white).text = "가동 구간 약도";
+        var map = Place("ConveyorRoute", new Rect(24, 130, 288, 171));
         Route = map.gameObject.AddComponent<FactoryTabletRoute>();
         Route.raycastTarget = false;
-        Label("범례", new Rect(19, 313, 302, 46), 21, Muted).text = "<color=#66e8db>◆ 세척</color>   <color=#ffffff>◆ 공정</color>   <color=#ffbf59>◆ 인수</color>";
+        Label("MapLegend", new Rect(19, 313, 302, 46), 21, Muted).text = "<color=#66e8db>◆ 세척</color>   <color=#ffffff>◆ 공정</color>   <color=#ffbf59>◆ 인수</color>";
         for (int i = 0; i < Rows; i++)
-            stations[i] = Label("공정 " + (i + 1), new Rect(343, 80 + i * 56, 329, 55), 25, Color.white);
-        ButtonFace(PreviousButton, "이전");
-        ButtonFace(NextButton, "다음");
-        pageNumber = Label("페이지", new Rect(449, 308, 118, 64), 23, Muted);
+            stations[i] = Label("ProcessRow_" + (i + 1), new Rect(343, 80 + i * 56, 329, 55), 25, Color.white);
+        ButtonFace(PreviousButton, "PreviousButton", "이전");
+        ButtonFace(NextButton, "NextButton", "다음");
+        pageNumber = Label("PageIndicator", new Rect(449, 308, 118, 64), 23, Muted);
         pageNumber.alignment = TextAlignmentOptions.Center;
     }
 
@@ -101,10 +101,10 @@ public sealed class FactoryManagementTablet : MonoBehaviour
         return text;
     }
 
-    void ButtonFace(Rect rect, string caption)
+    void ButtonFace(Rect rect, string objectName, string caption)
     {
-        Block(caption, rect, Panel);
-        var label = Label(caption, rect, 26, Cyan);
+        Block(objectName + "Background", rect, Panel);
+        var label = Label(objectName + "Label", rect, 26, Cyan);
         label.text = caption;
         label.alignment = TextAlignmentOptions.Center;
     }

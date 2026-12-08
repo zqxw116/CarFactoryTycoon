@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +15,7 @@ public sealed class PrototypePlayerTestControls : MonoBehaviour
 
     private void Update()
     {
+        SyncObserver(GetComponent<FactoryPlayerController>());
         if (Time.unscaledTime >= refreshAt)
             RefreshContactCar();
 
@@ -29,8 +30,11 @@ public sealed class PrototypePlayerTestControls : MonoBehaviour
     static bool panelExpanded;
     static ProductionProgression Progression => FirstProductionLoop.Current != null ?
         FirstProductionLoop.Current.progression : ProductionProgression.Current;
+    private static bool IsObserving => FirstProductionLoop.Current != null
+        && FirstProductionLoop.Current.TryGetComponent<FirstProductionAutoRun>(out var run) && run.Running;
+    private static bool ObservationBlocked => FirstProductionLoop.Current != null && FirstProductionLoop.Current.TryGetComponent<FirstProductionAutoRun>(out var run) && run.Blocked;
     public static Rect AdminPanelRect => FirstProductionLoop.Current != null
-        ? new Rect(12f, 164f, 296f, panelExpanded ? 346f : 42f)
+        ? new Rect(12f, 164f, 296f, IsObserving ? (ObservationBlocked ? 184f : 124f) : panelExpanded ? 366f : 42f)
         : new Rect(18f, 54f, 296f, panelExpanded ? 274f : 60f);
 
     public static bool PointerOverAdminPanel(Mouse mouse)
@@ -142,12 +146,67 @@ public sealed class PrototypePlayerTestControls : MonoBehaviour
         return orderedParts.Count > 0;
     }
 
+    private FirstProductionAutoRun autoRun;
+    private GUIStyle stageStyle;
+    private static readonly float[] observationSpeeds = { .5f, 1f, 2f, 4f, 8f };
+    private static readonly string[] observationLabels = { "0.5×", "1×", "2×", "4×", "8×" };
+
+    void Observe(FirstProductionLoop loop)
+    {
+        if (!loop.TryGetComponent(out autoRun)) autoRun = loop.gameObject.AddComponent<FirstProductionAutoRun>();
+        autoRun.Begin();
+        if (autoRun.Running) status = "";
+    }
+
+    void SyncObserver(FactoryPlayerController player)
+    {
+        if (autoRun == null)
+        {
+            var loop = FirstProductionLoop.Current;
+            if (loop != null) loop.TryGetComponent(out autoRun);
+        }
+        if (autoRun == null || !autoRun.Running) return;
+        if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame)
+        {
+            autoRun.End();
+            return;
+        }
+        if (player != null && !autoRun.TryGetComponent<FirstProductionAutoCamera>(out _))
+            autoRun.gameObject.AddComponent<FirstProductionAutoCamera>().Follow(autoRun, player);
+    }
+
+    private void DrawObservation(Rect panel)
+    {
+        float x = panel.x + 10f;
+        GUI.Box(panel, GUIContent.none);
+        GUI.Label(new Rect(x, panel.y + 5f, 140f, 26f), "공정 자동 관전");
+        if (GUI.Button(new Rect(x + 150f, panel.y + 5f, 126f, 25f), "종료  [F8]"))
+        {
+            autoRun.End();
+            return;
+        }
+        stageStyle ??= new GUIStyle(GUI.skin.box) { wordWrap = true };
+        GUI.Label(new Rect(x, panel.y + 32f, 276f, autoRun.Blocked ? 112f : 52f),
+            autoRun.Stage + "\n생산 중 " + autoRun.ActiveVehicles + "대 · 연속 시뮬레이션", stageStyle);
+        for (int i = 0; i < observationSpeeds.Length; i++)
+        {
+            bool selected = Mathf.Approximately(autoRun.Speed, observationSpeeds[i]);
+            if (GUI.Toggle(new Rect(x + i * 55.6f, panel.y + (autoRun.Blocked ? 150f : 90f), 52f, 27f), selected,
+                observationLabels[i], GUI.skin.button) && !selected) autoRun.SetSpeed(observationSpeeds[i]);
+        }
+    }
+
     private void OnGUI()
     {
+        if (FirstProductionLoop.Current?.ObservingScenario == true) return;
         FactoryPlayerController player = GetComponent<FactoryPlayerController>();
-        if (player != null && (player.MapMode || player.InteractionUIOpen)) return;
-
         using var gui = PrototypeGui.Scope();
+        if (autoRun != null && autoRun.Running)
+        {
+            DrawObservation(AdminPanelRect);
+            return;
+        }
+        if (player != null && (player.MapMode || player.InteractionUIOpen)) return;
         Rect panel = AdminPanelRect;
         float x = panel.x + 10f;
         float y = panel.y + 36f;
@@ -191,7 +250,8 @@ public sealed class PrototypePlayerTestControls : MonoBehaviour
                 if (queued) loop.BeginAdminSession();
                 status = queued ? "투입 대기에 추가" : "투입 대기가 가득 찼습니다";
             }
-            extra = 90f;
+            if (GUI.Button(new Rect(x, y + 252f, 276f, 27f), "공정 자동 관전 시작")) Observe(loop);
+            extra = 120f;
         }
         GUI.enabled = true;
 
@@ -199,7 +259,8 @@ public sealed class PrototypePlayerTestControls : MonoBehaviour
             settlement ? "정산 중 · 경제/차량 변경 잠김" : closestCar == null ? "차량 가까이에서 체결 상태 변경 가능" :
             !closestCar.CanRepair ? "수리 기한이 지난 차량입니다" : "차량 테스트 및 자금 조정 가능";
         GUI.Label(new Rect(x, y + 162f + extra, 276f, 26f), loop != null && loop.AdminSession ? "관리자 테스트 중 · 일반 진행 저장 일시 중지" : availability);
-        if (!string.IsNullOrEmpty(status)) GUI.Label(new Rect(x, y + 190f + extra, 276f, 26f), status);
+        string last = autoRun != null && !string.IsNullOrEmpty(autoRun.Stage) && string.IsNullOrEmpty(status) ? autoRun.Stage : status;
+        if (!string.IsNullOrEmpty(last)) GUI.Label(new Rect(x, y + 187f + extra, 276f, 21f), last);
     }
 
     private void GrantDebugMoney(int amount)

@@ -126,14 +126,17 @@ public sealed class FactoryHiringUI : MonoBehaviour
         Transform post = hits[nearest].transform;
         while (post != null && post.parent != postsRoot) post = post.parent;
         if (post == null || post.parent != postsRoot) return -1;
-        int index = post.GetSiblingIndex();
+        int index = System.Array.FindIndex(progression.processes, entry => entry.hiringPost == post);
+        if (index < 0) index = post.GetSiblingIndex();
         return IsNearPost(index) ? index : -1;
     }
 
     Vector3 GetPostPosition(int index)
     {
-        if (postsRoot == null || index < 0 || index >= postsRoot.childCount) return Vector3.positiveInfinity;
-        return postsRoot.GetChild(index).position;
+        if (progression == null || index < 0 || index >= progression.processes.Length) return Vector3.positiveInfinity;
+        var post = progression.processes[index].hiringPost;
+        if (!post && postsRoot && index < postsRoot.childCount) post = postsRoot.GetChild(index);
+        return post ? post.position : Vector3.positiveInfinity;
     }
 
     bool IsNearPost(int index) => Vector3.Distance(player.transform.position, GetPostPosition(index)) <= interactionRange;

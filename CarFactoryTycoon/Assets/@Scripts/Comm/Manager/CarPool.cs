@@ -12,6 +12,8 @@ public class CarPool : GameObjectSingleton<CarPool>
     private const int prewarmCount = 5;
 
     private GameObject carPrefab;
+    // FirstProductionLoop disables the legacy progression behaviour after Awake.
+    private ProductionProgression progression;
     private readonly Queue<CarController> pool = new Queue<CarController>();
 
     // 라인에서 동작 중인(활성) 차량들을 담는 컨테이너. 하이러키 정리용.
@@ -24,7 +26,8 @@ public class CarPool : GameObjectSingleton<CarPool>
         activeRoot.SetParent(transform, false);
 
         // 차량 프리팹은 인스펙터 연결 없이 실행 시 Resources에서 로드한다.
-        var profile=ProductionProgression.Current!=null?ProductionProgression.Current.authoringProfile:null;
+        progression = ProductionProgression.Current;
+        var profile = progression != null ? progression.authoringProfile : null;
         var model=profile!=null?profile.FindVehicle(profile.defaultVehicleId):null;
         carPrefab=profile!=null?(model!=null?model.prefab:null):Resources.Load<GameObject>(prefabResourcePath);
         if (carPrefab == null)
@@ -53,12 +56,12 @@ public class CarPool : GameObjectSingleton<CarPool>
     public CarController Get()
     {
         CarController car = pool.Count > 0 ? pool.Dequeue() : CreateNew();
-        if (ProductionProgression.Current != null && ProductionProgression.Current.prototypeMode)
+        if (progression != null && progression.prototypeMode)
             CarBodyCollision.EnsureCreated(car.gameObject);
         car.transform.SetParent(activeRoot, true); // 활성 차량 컨테이너로 이동
         // 폐기 연출(방수 테스트 해치 등)로 줄어든 스케일이 남아 있지 않도록 프리팹 스케일로 복원
         if (carPrefab != null) car.transform.localScale = carPrefab.transform.localScale;
-        var profile=ProductionProgression.Current!=null?ProductionProgression.Current.authoringProfile:null;
+        var profile = progression != null ? progression.authoringProfile : null;
         if(profile!=null)ProcessAuthoringLayout.ApplyVehicle(car,profile,profile.defaultVehicleId);
         car.gameObject.SetActive(true);
         return car;

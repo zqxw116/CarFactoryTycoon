@@ -37,7 +37,29 @@ public class CarPaintController : MonoBehaviour
     public bool Revealed { get; private set; }
 
     private readonly List<Material> paintMats = new List<Material>();
+    sealed class PaintedRenderer
+    {
+        public Renderer renderer;
+        public Material[] original, assigned;
+    }
+    private readonly List<PaintedRenderer> paintedRenderers = new List<PaintedRenderer>();
     private bool initialized;
+
+    // Explicit False protects trim on newly authored multi-material body meshes.
+    // Untagged opaque legacy materials retain the previous paint behaviour.
+    static bool Paintable(Material material)
+    {
+        if (material == null || IsTransparent(material)) return false;
+        return !string.Equals(material.GetTag("VehiclePaintable", false, ""), "False", System.StringComparison.OrdinalIgnoreCase);
+    }
+
+    static bool IsTransparent(Material material)
+    {
+        return (material.HasProperty("_Surface") && material.GetFloat("_Surface") > .5f)
+            || (material.HasProperty("_Mode") && material.GetFloat("_Mode") >= 2f)
+            || material.renderQueue >= (int)UnityEngine.Rendering.RenderQueue.Transparent
+            || material.GetTag("RenderType", false, "") == "Transparent";
+    }
 
     private void OnEnable()
     {
@@ -60,6 +82,7 @@ public class CarPaintController : MonoBehaviour
 
         initialized = true;
         paintMats.Clear();
+        var materialCache = new Dictionary<Material, Material>();
 
         AssemblyPart[] parts = GetComponentsInChildren<AssemblyPart>(true);
         foreach (AssemblyPart part in parts)
@@ -68,11 +91,26 @@ public class CarPaintController : MonoBehaviour
             if (part.myGroup != targetGroup) continue;
             foreach (Renderer r in part.GetComponentsInChildren<Renderer>(true))
             {
-                // .materials = 이 차량 전용 인스턴스 (다른 차량/원본 에셋에 영향 없음)
-                foreach (Material mat in r.materials)
+                var original = r.sharedMaterials;
+                var assigned = (Material[])original.Clone();
+                bool changed = false;
+                for (int slot = 0; slot < original.Length; slot++)
                 {
-                    mat.shader = paintShader; // 동일 이름 프로퍼티(_BaseMap 등)는 자동 승계
-                    paintMats.Add(mat);
+                    var source = original[slot];
+                    if (!Paintable(source)) continue;
+                    if (!materialCache.TryGetValue(source, out var material))
+                    {
+                        material = new Material(source) { shader = paintShader, hideFlags = HideFlags.DontSave };
+                        materialCache.Add(source, material);
+                        paintMats.Add(material);
+                    }
+                    assigned[slot] = material;
+                    changed = true;
+                }
+                if (changed)
+                {
+                    r.sharedMaterials = assigned;
+                    paintedRenderers.Add(new PaintedRenderer { renderer = r, original = original, assigned = assigned });
                 }
             }
         }
@@ -123,4 +161,21 @@ public class CarPaintController : MonoBehaviour
             paintMats[i].SetFloat(PaintModeId, 0f); // 페인트 없음 = 원본색
         return true;
     }
+    private void OnDestroy()
+    {
+        foreach (var entry in paintedRenderers)
+        {
+            if (entry.renderer == null) continue;
+            var current = entry.renderer.sharedMaterials;
+            bool stillAssigned = current.Length == entry.assigned.Length;
+            for (int i = 0; stillAssigned && i < current.Length; i++)
+                stillAssigned = current[i] == entry.assigned[i];
+            // A later wash layer owns its renderer bindings; do not overwrite it.
+            if (stillAssigned) entry.renderer.sharedMaterials = entry.original;
+        }
+        foreach (var material in paintMats) if (material != null) Destroy(material);
+        paintMats.Clear();
+        paintedRenderers.Clear();
+    }
+
 }

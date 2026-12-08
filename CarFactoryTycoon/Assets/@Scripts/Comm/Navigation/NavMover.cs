@@ -55,6 +55,10 @@ public class NavMover : MonoBehaviour
             if(Time.time>=nextRetry){nextRetry=Time.time+1;Initialize();}
             if(!UsingNavMesh)return false;
         }
+        // A domain reload restores MonoBehaviour fields but native NavMeshPath is transient.
+        route ??= new NavMeshPath();
+        if (avoidance == null) avoidance = GetComponent<PrototypeVehicleAvoidance>();
+        if (avoidance == null) avoidance = gameObject.AddComponent<PrototypeVehicleAvoidance>();
         agent.isStopped=true;agent.velocity=Vector3.zero;
         if(!hasDestination||Flat(target-destination).sqrMagnitude>.0025f)
         {

@@ -1,7 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem.UI;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -113,7 +111,7 @@ public class SupplyHireUI : MonoBehaviour
     /// <summary>Canvas/버튼/텍스트를 코드로 생성한다(TimeScaleUI.BuildUI와 같은 구성).</summary>
     private void BuildUI()
     {
-        EnsureEventSystem();
+        RuntimeUI.EnsureEventSystem();
 
         var canvasGo = new GameObject("SupplyHireCanvas");
         canvasGo.transform.SetParent(transform, false);
@@ -142,7 +140,7 @@ public class SupplyHireUI : MonoBehaviour
         layout.childForceExpandWidth = false;
         layout.childForceExpandHeight = false;
 
-        if (hireButton == null) hireButton = CreateButton(rowGo.transform, "보급 작업자 +1", 200f);
+        if (hireButton == null) hireButton = RuntimeUI.CreateLayoutButton(rowGo.transform, "SupplyHireButton", "보급 작업자 +1", 200f, 26f);
 
         if (countText == null)
         {
@@ -157,47 +155,5 @@ public class SupplyHireUI : MonoBehaviour
             le.preferredWidth = 560f;
             le.preferredHeight = 50f;
         }
-    }
-
-    /// <summary>단색 배경 + TMP 라벨 버튼 (TimeScaleUI.CreateButton과 같은 구성, 폭만 지정).</summary>
-    private static Button CreateButton(Transform parent, string label, float width)
-    {
-        var go = new GameObject($"Button_{label}");
-        go.transform.SetParent(parent, false);
-
-        var image = go.AddComponent<Image>();
-        image.color = new Color(0f, 0f, 0f, 0.6f);
-
-        var le = go.AddComponent<LayoutElement>();
-        le.preferredWidth = width;
-        le.preferredHeight = 50f;
-
-        var button = go.AddComponent<Button>();
-        button.targetGraphic = image;
-
-        var textGo = new GameObject("Label");
-        textGo.transform.SetParent(go.transform, false);
-        var text = textGo.AddComponent<TextMeshProUGUI>();
-        text.text = label;
-        text.fontSize = 26;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = Color.white;
-        var textRt = text.rectTransform;
-        textRt.anchorMin = Vector2.zero;
-        textRt.anchorMax = Vector2.one;
-        textRt.offsetMin = Vector2.zero;
-        textRt.offsetMax = Vector2.zero;
-
-        return button;
-    }
-
-    /// <summary>EventSystem이 씬에 없으면 새 Input System용 모듈로 자동 생성한다(TimeScaleUI와 동일).</summary>
-    private static void EnsureEventSystem()
-    {
-        if (FindAnyObjectByType<EventSystem>() != null) return;
-
-        var go = new GameObject("EventSystem");
-        go.AddComponent<EventSystem>();
-        go.AddComponent<InputSystemUIInputModule>();
     }
 }

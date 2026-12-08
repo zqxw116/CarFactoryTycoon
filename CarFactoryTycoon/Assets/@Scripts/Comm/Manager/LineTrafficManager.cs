@@ -105,8 +105,9 @@ public class LineTrafficManager : MonoSingleton<LineTrafficManager>
                 // ILineGate는 인터페이스라 Unity의 커스텀 == null 연산자가 동작하지 않음
                 // → MonoBehaviour 캐스트 후 Unity null 체크 + GateEnabled로 활성 여부 확인
                 MonoBehaviour mb = gate as MonoBehaviour;
-                if (mb == null || !gate.GateEnabled) continue;
+                if (mb == null) continue;
                 if (gate is ITargetedLineGate targeted && !targeted.Blocks(car)) continue;
+                if (!gate.GateEnabled) continue;
 
                 float gateT = gate.GateProgress;
                 if (car.pathProgress >= gateT) continue; // 이미 통과(방출 직후 포함)

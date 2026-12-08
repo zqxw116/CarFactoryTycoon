@@ -30,6 +30,49 @@ public class CarDolly : MonoBehaviour
     [Tooltip("최대 크기에서 원래 크기로 돌아오는 시간(초)")]
     public float appearSettleDuration = 0.12f;
 
+    const float SaddleStroke = .22142887f;
+    [SerializeField, HideInInspector] Transform authoredSaddle;
+    GameObject deployedSaddle;
+    Vector3 raisedSaddlePosition;
+
+    internal void UseFactoryDolly(Transform plate, Transform raised, bool preserveWorldScale = false)
+    {
+        if (!deployedSaddle)
+        {
+            foreach (var renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
+            var basis = _homeParent.GetComponentInParent<CarController>().transform;
+            GameObject Copy(Transform source)
+            {
+                var shell = Instantiate(source.gameObject);
+                if (preserveWorldScale)
+                {
+                    // The FBX part inherits its metre scale from the imported scene root.
+                    // An unparented clone starts with the source part's local scale.
+                    shell.transform.localScale = source.lossyScale;
+                    foreach (var collider in shell.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
+                }
+                shell.transform.SetPositionAndRotation(basis.position, basis.rotation * source.rotation);
+                shell.transform.SetParent(transform, true);
+                shell.SetActive(true);
+                return shell;
+            }
+            var frame = Copy(plate);
+            frame.GetComponentInChildren<MeshRenderer>().name = "Base";
+            deployedSaddle = Copy(raised);
+            raisedSaddlePosition = deployedSaddle.transform.localPosition;
+        }
+        SetSaddleRaised(true);
+    }
+
+    internal void SetSaddleRaised(bool raised) => SetSaddleTravel(raised ? 0f : 1f);
+
+    internal void SetSaddleTravel(float loweredFraction)
+    {
+        if (!deployedSaddle) return;
+        var offset = deployedSaddle.transform.parent.InverseTransformVector(Vector3.up * (SaddleStroke * loweredFraction));
+        deployedSaddle.transform.localPosition = raisedSaddlePosition - offset;
+    }
+
     private Vector3 _baseScale = Vector3.one;
     private Sequence _seq;
 
@@ -53,6 +96,11 @@ public class CarDolly : MonoBehaviour
         _homeParent   = transform.parent;
         _homeLocalPos = transform.localPosition;
         _homeLocalRot = transform.localRotation;
+        if (authoredSaddle != null)
+        {
+            deployedSaddle = authoredSaddle.gameObject;
+            raisedSaddlePosition = authoredSaddle.localPosition;
+        }
     }
 
     // 풀 반환 등으로 꺼지면 진행 중인 트윈을 끊는다 (재사용 시 Restore가 스케일을 원복)

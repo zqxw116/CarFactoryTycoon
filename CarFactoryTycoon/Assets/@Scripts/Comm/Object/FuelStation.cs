@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Splines;
 using Unity.Mathematics;
 
@@ -62,9 +62,23 @@ public class FuelStation : MonoBehaviour, ILineGate, ITargetedLineGate
     public float GateProgress => gateProgress;
     public bool GateEnabled => isActiveAndEnabled;
     FinalInspectionLane finalInspection;
+    [SerializeField] internal bool useLiftHandoff;
+    CarController releasedLiftVehicle;
+    int releasedLiftLife;
+
+    internal bool TryAcceptLiftVehicle(CarController car)
+    {
+        if (!useLiftHandoff || !isActiveAndEnabled || currentState != FuelState.Idle || currentCar != null ||
+            car == null || nozzle == null || nozzleDock == null || homePoint == null) return false;
+        CaptureVehicle(car);
+        return true;
+    }
+
+    internal bool ReleasedLiftVehicle(CarController car) =>
+        releasedLiftVehicle == car && car != null && releasedLiftLife == car.LifeVersion;
 
     public void SetFinalInspection(FinalInspectionLane lane) => finalInspection = lane;
-    public bool Blocks(CarController car) => finalInspection == null || finalInspection.RequiresFuelStop(car);
+    public bool Blocks(CarController car) => !useLiftHandoff && (finalInspection == null || finalInspection.RequiresFuelStop(car));
     public string StatusText
     {
         get
@@ -341,10 +355,14 @@ public class FuelStation : MonoBehaviour, ILineGate, ITargetedLineGate
 
     void Capture()
     {
-        if(mainLineSpline==null || nozzle==null || nozzleDock==null || homePoint==null)return;
+        if(useLiftHandoff || mainLineSpline==null || nozzle==null || nozzleDock==null || homePoint==null)return;
         if(!automationActive && !prototypeMode && (attendant==null || attendantMover==null))return;
         var car=LineTrafficManager.Instance.GetCarAtGate(gateProgress,.1f);
         if (car == null || !Blocks(car) || (finalInspection != null && !finalInspection.Passed(car, out _))) return;
+        CaptureVehicle(car);
+    }
+    void CaptureVehicle(CarController car)
+    {
         currentCar=car;capturedLifeVersion=car.LifeVersion;car.isMoving=false;
         if(prototypeMode && !automationActive && (!AttendantHired || !WorkersOnDuty)){Begin(FuelState.AwaitingPlayer,0);return;}
         StartCapturedCycle();
@@ -393,7 +411,20 @@ public class FuelStation : MonoBehaviour, ILineGate, ITargetedLineGate
     void ReleaseCar()
     {
         CompletedFuelCount++;
-        if(currentCar!=null){currentCar.SetProgress(gateProgress);currentCar.isMoving=true;currentCar=null;}
+        if (currentCar != null)
+        {
+            if (useLiftHandoff)
+            {
+                releasedLiftVehicle = currentCar;
+                releasedLiftLife = capturedLifeVersion;
+            }
+            else
+            {
+                currentCar.SetProgress(gateProgress);
+                currentCar.isMoving = true;
+            }
+            currentCar = null;
+        }
         if(cyclePlayer){CarryPlayerNozzle();Begin(FuelState.PlayerCarrying,0);}
         else if(cycleAutomated){SetNozzleDock();Begin(FuelState.Idle,0);}
         else{if(!prototypeMode)condition=Mathf.Max(0,condition-conditionCostPerCar);Begin(FuelState.Returning,0);}

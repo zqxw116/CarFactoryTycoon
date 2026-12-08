@@ -57,12 +57,34 @@ public class DepartureStation : MonoBehaviour
         public float speed;
         public int version;
         public bool usingDoor, aligned;
-        public float startHeight;
+        public float startHeight, tireBottomOffset;
         public Quaternion baseRot; // 레브 진동의 기준 회전 (캡처 시점)
     }
 
     Transform outboundDoor;
-    public void SetFactoryExit(Transform door) => outboundDoor = door;
+    FactoryDispatchShutter shutter;
+
+    public void SetFactoryExit(Transform door)
+    {
+        outboundDoor = door;
+        shutter = door != null ? door.GetComponent<FactoryDispatchShutter>() : null;
+    }
+
+    readonly List<AssemblyPart> wheelCandidates = new List<AssemblyPart>();
+
+    float TireBottomOffset(CarController car)
+    {
+        car.GetComponentsInChildren(false, wheelCandidates);
+        float lowest = float.PositiveInfinity;
+        foreach (var part in wheelCandidates)
+        {
+            if (part.myGroup != PartGroup.Wheel) continue;
+            foreach (var wheel in car.GetPartRenderers(part))
+                if (wheel != null && wheel.enabled && wheel.gameObject.activeInHierarchy)
+                    lowest = Mathf.Min(lowest, wheel.bounds.min.y);
+        }
+        return float.IsPositiveInfinity(lowest) ? 0f : lowest - car.transform.position.y;
+    }
 
     private readonly List<Departing> departing = new List<Departing>();
 
@@ -76,6 +98,7 @@ public class DepartureStation : MonoBehaviour
             if (departing[i].car != null && departing[i].car.LifeVersion == departing[i].version)
                 ReturnToPool(departing[i].car);
         departing.Clear();
+        if (shutter != null) shutter.CloseImmediately();
     }
 
     /// <summary>씬에 출고 공정이 있으면 차량을 넘겨받고 true, 없으면 false(호출자가 즉시 풀 반환).</summary>
@@ -104,13 +127,15 @@ public class DepartureStation : MonoBehaviour
         }
 
         departing.Add(new Departing { car = car, baseRot = car.transform.rotation, version = car.LifeVersion,
-            usingDoor = outboundDoor != null, startHeight = car.transform.position.y });
+            usingDoor = outboundDoor != null, startHeight = car.transform.position.y,
+            tireBottomOffset = outboundDoor != null ? TireBottomOffset(car) : 0f });
     }
 
     private Vector3 Destination => arrivalPoint != null ? arrivalPoint.position : transform.position;
 
     private void Update()
     {
+        if (shutter != null) shutter.Move(departing.Count > 0, Time.deltaTime);
         for (int i = departing.Count - 1; i >= 0; i--)
         {
             Departing d = departing[i];
@@ -141,9 +166,16 @@ public class DepartureStation : MonoBehaviour
                 Vector3 approach = door + Vector3.forward * 4f;
                 if (!d.aligned && Vector3.ProjectOnPlane(tf.position - approach, Vector3.up).sqrMagnitude < .16f)
                     d.aligned = true;
+                if (d.aligned && shutter != null && !shutter.IsOpen)
+                {
+                    d.speed = 0f;
+                    tf.rotation = Quaternion.RotateTowards(tf.rotation, Quaternion.LookRotation(Vector3.back),
+                        turnSpeed * Time.deltaTime);
+                    continue;
+                }
                 dest = d.aligned ? door + Vector3.back * 5f : approach;
                 float descent = Mathf.Clamp01((d.timer - revDuration) / .7f);
-                dest.y = Mathf.Lerp(d.startHeight, door.y, descent);
+                dest.y = Mathf.Lerp(d.startHeight, door.y - d.tireBottomOffset, descent);
             }
             Vector3 to = dest - tf.position;
             bool outside = !d.usingDoor || outboundDoor == null || tf.position.z < outboundDoor.position.z - 3f;
@@ -156,8 +188,9 @@ public class DepartureStation : MonoBehaviour
             }
 
             d.speed = Mathf.Min(maxSpeed, d.speed + acceleration * Time.deltaTime);
-            tf.rotation = Quaternion.RotateTowards(
-                tf.rotation, Quaternion.LookRotation(to.normalized), turnSpeed * Time.deltaTime);
+            Vector3 heading = d.usingDoor ? Vector3.ProjectOnPlane(to, Vector3.up) : to;
+            if (heading.sqrMagnitude > .0001f)
+                tf.rotation = Quaternion.RotateTowards(tf.rotation, Quaternion.LookRotation(heading), turnSpeed * Time.deltaTime);
             tf.position = Vector3.MoveTowards(tf.position, dest, d.speed * Time.deltaTime);
         }
     }

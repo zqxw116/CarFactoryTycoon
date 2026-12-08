@@ -28,11 +28,13 @@ public class CarController : MonoBehaviour
     private bool _finished = false;
     FinalInspectionLane finalLane;
     ProductionContract finalContract;
+    FactoryV46Production v46Final;
 
-    public void SetFinalInspection(FinalInspectionLane lane, ProductionContract contract)
+    public void SetFinalInspection(FinalInspectionLane lane, ProductionContract contract, FactoryV46Production v46 = null)
     {
         finalLane = lane;
         finalContract = lane != null ? contract : null;
+        v46Final = lane != null ? v46 : null;
     }
 
     // LineTrafficManager(정체 관리)가 있으면 이동을 매니저가 MoveStep으로 구동한다.
@@ -114,6 +116,7 @@ public class CarController : MonoBehaviour
         if (finalLane != null) finalLane.Forget(this);
         finalLane = null;
         finalContract = null;
+        v46Final = null;
         LifeVersion++;
         if (_managed)
         {
@@ -181,7 +184,13 @@ public class CarController : MonoBehaviour
         // 제약(앞차 꽁무니/게이트)을 넘지 못하게 클램프. 이미 제약보다 앞서 있으면 후진하지 않고 정지.
         pathProgress = Mathf.Min(next, Mathf.Max(pathProgress, maxProgress));
 
+        if (v46Final != null) pathProgress = Mathf.Min(pathProgress, v46Final.DeliveryProgress);
         SnapToProgress(pathProgress);
+        if (v46Final != null)
+        {
+            v46Final.TryInspect(this, finalContract);
+            return;
+        }
         if (finalLane != null)
         {
             finalLane.Advance(this, finalContract);
@@ -251,6 +260,18 @@ public class CarController : MonoBehaviour
             return;
         }
         ReturnAfterInspection();
+    }
+
+    internal void CompleteV46Inspection(ProductionContract contract)
+    {
+        if (contract == null || contract.settled) return;
+        _finished = true;
+        contract.settled = true;
+        var source = transform.position + Vector3.up * 1.8f;
+        EconomyManager.Instance.SellCar(contract.payout, source);
+        CashPopup.Show(source, contract.payout, 1.6f);
+        contract.NotifySettlement(true);
+        if (!DepartureStation.TryDepart(this)) ReturnAfterInspection();
     }
 
     IEnumerator LowerRejectedVehicle()

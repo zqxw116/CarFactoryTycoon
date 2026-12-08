@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.Splines;
 #endif
@@ -152,6 +152,8 @@ public class SplineConveyorDeformer : MonoBehaviour
     readonly List<Vector2> m_Uvs = new List<Vector2>();
     readonly List<int> m_Indices = new List<int>();
     readonly List<int> m_TopIndices = new List<int>();
+    readonly Dictionary<int, (Vector3 position, Quaternion rotation)> m_ModuleFrames =
+        new Dictionary<int, (Vector3 position, Quaternion rotation)>();
 
     // 구간식 흐름: 구간별 윗면 삼각형(서브메시 1+k) 과 거리 범위. 0번 스플라인 구간이 앞쪽에 오름차순으로 쌓인다
     bool m_BuildZoned;                 // 이번 Rebuild에서 윗면을 구간으로 나누는지
@@ -246,11 +248,7 @@ public class SplineConveyorDeformer : MonoBehaviour
 
     void Update()
     {
-        if (m_RebuildRequested)
-        {
-            m_RebuildRequested = false;
-            Rebuild();
-        }
+        if (m_RebuildRequested) Rebuild();
         if (!Application.isPlaying) UpdateScroll();
     }
 
@@ -468,6 +466,7 @@ public class SplineConveyorDeformer : MonoBehaviour
     [ContextMenu("★ 벨트 다시 생성")]
     public void Rebuild()
     {
+        m_RebuildRequested = false;
         var filter = GetComponent<MeshFilter>();
         if (m_Mesh == null)
         {
@@ -721,11 +720,15 @@ public class SplineConveyorDeformer : MonoBehaviour
 
     // Runtime clipping preserves authored knots, excludes and robot placement.
     [SerializeField, HideInInspector] float productionEnd = 1f;
+    [SerializeField, HideInInspector] float productionStart;
     float inspectionStart = 1f;
-    public void SetProductionEnd(float progress, float continuousFrom = 1f)
+    public void SetProductionEnd(float progress, float continuousFrom = 1f, float start = 0f)
     {
         float next = Mathf.Clamp01(progress);
-        if (Mathf.Abs(next - productionEnd) < .00001f && Mathf.Approximately(inspectionStart, continuousFrom)) return;
+        start = Mathf.Clamp(start, 0f, next);
+        if (Mathf.Abs(next - productionEnd) < .00001f && Mathf.Approximately(inspectionStart, continuousFrom) &&
+            Mathf.Approximately(productionStart, start)) return;
+        productionStart = start;
         inspectionStart = continuousFrom;
         productionEnd = next;
         Rebuild();
@@ -751,6 +754,8 @@ public class SplineConveyorDeformer : MonoBehaviour
                 float b = Mathf.Clamp(Mathf.Max(r.start, r.end), 0f, splineLength);
                 if (b - a > 0.001f) ranges.Add(new Vector2(a, b));
             }
+        if (splineIndex == 0 && productionStart > .00001f)
+            ranges.Add(new Vector2(0f, productionStart * splineLength));
         if (splineIndex == 0 && productionEnd < .99999f)
             ranges.Add(new Vector2(productionEnd * splineLength, splineLength));
         ranges.Sort((p, q) => p.x.CompareTo(q.x));
@@ -816,8 +821,17 @@ public class SplineConveyorDeformer : MonoBehaviour
             // 끝단 모듈의 마감 쪽이 스플라인 바깥을 향하도록 길이·폭 방향을 함께 뒤집음(180도 회전)
             bool flip = (isEnd && !m_EndCapAtPositive) || (isStart && m_EndCapAtPositive);
 
-            float centerDist = segFrom + (i + 0.5f) * segLength;
-            EvaluateFrame(spline, centerDist, splineLength, toLocal, out var cPos, out var cRot);
+            Vector3 cPos = default;
+            Quaternion cRot = default;
+            if (m_Deform)
+            {
+                m_ModuleFrames.Clear();
+            }
+            else
+            {
+                float centerDist = segFrom + (i + 0.5f) * segLength;
+                EvaluateFrame(spline, centerDist, splineLength, toLocal, out cPos, out cRot);
+            }
 
             int baseIndex = m_Positions.Count;
             for (int v = 0; v < data.positions.Length; v++)
@@ -830,7 +844,15 @@ public class SplineConveyorDeformer : MonoBehaviour
                 Vector3 framePos; Quaternion frameRot;
                 if (m_Deform)
                 {
-                    EvaluateFrame(spline, segFrom + (i + u) * segLength, splineLength, toLocal, out framePos, out frameRot);
+                    float distance = segFrom + (i + u) * segLength;
+                    // The tangent fallback in EvaluateFrame uses the original, unclamped distance.
+                    int frameKey = math.asint(distance);
+                    if (!m_ModuleFrames.TryGetValue(frameKey, out var frame))
+                    {
+                        EvaluateFrame(spline, distance, splineLength, toLocal, out frame.position, out frame.rotation);
+                        m_ModuleFrames.Add(frameKey, frame);
+                    }
+                    (framePos, frameRot) = frame;
                 }
                 else
                 {

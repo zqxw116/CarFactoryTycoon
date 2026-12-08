@@ -78,7 +78,7 @@ public sealed class PrototypeHammerContact : MonoBehaviour
     }
 
     public bool Sweep(BoxCollider head, Vector3 from, Quaternion fromRotation, Vector3 to, Quaternion toRotation,
-        Vector3 origin, float range, out AssemblyPart part, out Vector3 point)
+        Vector3 origin, float range, out AssemblyPart part, out Vector3 point, AssemblyPart aimedPart = null)
     {
         part = null; point = to;
         if (head == null) return false;
@@ -92,6 +92,7 @@ public sealed class PrototypeHammerContact : MonoBehaviour
             var rotation = Quaternion.Slerp(fromRotation, toRotation, t);
             foreach (var surface in surfaces)
             {
+                if (aimedPart != null && surface.part != aimedPart) continue;
                 if (surface.part == null || surface.source == null || surface.mesh == null || !surface.part.gameObject.activeInHierarchy || !surface.source.enabled) continue;
                 if (surface.part.IsPlayerAttaching || (!surface.part.IsPlayerAttached && surface.part.currentWork <= 0f)) continue;
                 if (Vector3.Distance(origin, position) > range || surface.source.bounds.SqrDistance(position) > .21f * .21f) continue;

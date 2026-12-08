@@ -1,7 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -87,7 +85,7 @@ public sealed class ProductionGrowthUI : MonoBehaviour
 
     private void BuildUI()
     {
-        EnsureEventSystem(gameObject.scene);
+        RuntimeUI.EnsureEventSystem(gameObject.scene);
 
         GameObject canvasObject = new GameObject("ProductionGrowthCanvas", typeof(RectTransform));
         canvasObject.transform.SetParent(transform, false);
@@ -111,11 +109,11 @@ public sealed class ProductionGrowthUI : MonoBehaviour
         Image panelImage = panel.AddComponent<Image>();
         panelImage.color = new Color(0.015f, 0.025f, 0.04f, 0.82f);
 
-        TextMeshProUGUI title = CreateText(panel.transform, "공장 확장", 21f, TextAlignmentOptions.MidlineLeft);
-        SetRect(title.rectTransform, new Vector2(12f, -8f), new Vector2(326f, 28f));
-        statusText = CreateText(panel.transform, string.Empty, 14f, TextAlignmentOptions.TopLeft);
+        TextMeshProUGUI title = RuntimeUI.CreateText(panel.transform, "공장 확장", 21f, TextAlignmentOptions.MidlineLeft);
+        RuntimeUI.SetRect(title.rectTransform, new Vector2(12f, -8f), new Vector2(326f, 28f));
+        statusText = RuntimeUI.CreateText(panel.transform, string.Empty, 14f, TextAlignmentOptions.TopLeft);
         statusText.enableWordWrapping = true;
-        SetRect(statusText.rectTransform, new Vector2(12f, -37f), new Vector2(326f, 42f));
+        RuntimeUI.SetRect(statusText.rectTransform, new Vector2(12f, -37f), new Vector2(326f, 42f));
 
         hireButton = AddButton(panel.transform, "HireButton", new Vector2(12f, -82f), new Vector2(326f, 34f), out hireLabel);
         unlockButton = AddButton(panel.transform, "UnlockButton", new Vector2(12f, -120f), new Vector2(326f, 34f), out unlockLabel);
@@ -124,8 +122,8 @@ public sealed class ProductionGrowthUI : MonoBehaviour
         previousButton.GetComponentInChildren<TextMeshProUGUI>().text = "이전";
         nextButton = AddButton(panel.transform, "NextProcessButton", new Vector2(296f, -159f), new Vector2(42f, 32f), out _);
         nextButton.GetComponentInChildren<TextMeshProUGUI>().text = "다음";
-        selectedLabel = CreateText(panel.transform, "공정 없음", 14f, TextAlignmentOptions.Center);
-        SetRect(selectedLabel.rectTransform, new Vector2(58f, -159f), new Vector2(232f, 32f));
+        selectedLabel = RuntimeUI.CreateText(panel.transform, "공정 없음", 14f, TextAlignmentOptions.Center);
+        RuntimeUI.SetRect(selectedLabel.rectTransform, new Vector2(58f, -159f), new Vector2(232f, 32f));
 
         upgradeButton = AddButton(panel.transform, "WorkerUpgradeButton", new Vector2(12f, -197f), new Vector2(326f, 32f), out upgradeLabel);
         automateButton = AddButton(panel.transform, "AutomationButton", new Vector2(12f, -233f), new Vector2(326f, 32f), out automateLabel);
@@ -232,7 +230,7 @@ public sealed class ProductionGrowthUI : MonoBehaviour
     {
         GameObject buttonObject = new GameObject(objectName, typeof(RectTransform));
         buttonObject.transform.SetParent(parent, false);
-        SetRect(buttonObject.GetComponent<RectTransform>(), topLeft, size);
+        RuntimeUI.SetRect(buttonObject.GetComponent<RectTransform>(), topLeft, size);
         Image image = buttonObject.AddComponent<Image>();
         image.color = new Color(0.10f, 0.16f, 0.22f, 0.98f);
         Button button = buttonObject.AddComponent<Button>();
@@ -243,7 +241,7 @@ public sealed class ProductionGrowthUI : MonoBehaviour
         colors.pressedColor = new Color(0.05f, 0.10f, 0.15f, 1f);
         colors.disabledColor = new Color(0.22f, 0.24f, 0.26f, 0.72f);
         button.colors = colors;
-        label = CreateText(buttonObject.transform, string.Empty, 15f, TextAlignmentOptions.Center);
+        label = RuntimeUI.CreateText(buttonObject.transform, string.Empty, 15f, TextAlignmentOptions.Center);
         label.enableAutoSizing = true;
         label.fontSizeMin = 12f;
         label.fontSizeMax = 16f;
@@ -252,50 +250,5 @@ public sealed class ProductionGrowthUI : MonoBehaviour
         label.rectTransform.offsetMin = new Vector2(5f, 2f);
         label.rectTransform.offsetMax = new Vector2(-5f, -2f);
         return button;
-    }
-
-    private static TextMeshProUGUI CreateText(Transform parent, string content, float fontSize, TextAlignmentOptions alignment)
-    {
-        GameObject textObject = new GameObject("Text", typeof(RectTransform));
-        textObject.transform.SetParent(parent, false);
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        text.font = TMP_Settings.defaultFontAsset;
-        text.text = content;
-        text.fontSize = fontSize;
-        text.alignment = alignment;
-        text.color = Color.white;
-        text.raycastTarget = false;
-        return text;
-    }
-
-    private static void SetRect(RectTransform rect, Vector2 topLeftOffset, Vector2 size)
-    {
-        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = topLeftOffset;
-        rect.sizeDelta = size;
-    }
-
-    private static void EnsureEventSystem(Scene scene)
-    {
-        EventSystem[] systems = FindObjectsByType<EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        EventSystem fallback = null;
-        for (int i = 0; i < systems.Length; i++)
-        {
-            EventSystem eventSystem = systems[i];
-            if (eventSystem == null) continue;
-            if (eventSystem.gameObject.scene == scene) { EnsureInputModule(eventSystem); return; }
-            if (fallback == null) fallback = eventSystem;
-        }
-        if (fallback != null) { EnsureInputModule(fallback); return; }
-        GameObject eventSystemObject = new GameObject("EventSystem");
-        SceneManager.MoveGameObjectToScene(eventSystemObject, scene);
-        EnsureInputModule(eventSystemObject.AddComponent<EventSystem>());
-    }
-
-    private static void EnsureInputModule(EventSystem eventSystem)
-    {
-        if (eventSystem.GetComponent<InputSystemUIInputModule>() == null)
-            eventSystem.gameObject.AddComponent<InputSystemUIInputModule>();
     }
 }

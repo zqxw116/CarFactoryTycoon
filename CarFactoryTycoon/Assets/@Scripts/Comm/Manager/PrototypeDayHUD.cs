@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>Temporary prototype information only; final interface follows play feedback.</summary>
@@ -19,6 +19,7 @@ public sealed class PrototypeDayHUD : MonoBehaviour
     }
     void OnGUI()
     {
+        if (FirstProductionLoop.Current?.ObservingScenario == true) return;
         if (cycle == null) return;
         using var gui = PrototypeGui.Scope();
         if (cycle.IsSettlement) { DrawSettlement(); return; }

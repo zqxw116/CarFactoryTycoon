@@ -29,6 +29,7 @@ public class CarSpawner : MonoBehaviour
     public RequestFeedback LastRequestFeedback { get; private set; }
     public event Action<RequestFeedback> RequestFeedbackChanged;
     private float preparationRemaining;
+    internal FactoryV46Production v46;
 
     private void SetRequestFeedback(RequestFeedback value)
     {
@@ -114,7 +115,8 @@ public class CarSpawner : MonoBehaviour
         if (mainLineSpline == null || CarPool.Instance == null) return false;
 
         // 스포너 위치에서 가장 가까운 스플라인 지점(진행도)을 출발점으로 사용
-        float startProgress = GetNearestProgress();
+        if (v46 != null && v46.InfeedBusy) return false;
+        float startProgress = v46 != null ? v46.IncomingProgress : GetNearestProgress();
 
         // 스폰 가드: 출발 지점 앞 minGap 안에 차량이 있으면 보류 (겹침 방지)
         if (LineTrafficManager.Instance != null && !LineTrafficManager.Instance.CanSpawnAt(startProgress))
@@ -126,6 +128,7 @@ public class CarSpawner : MonoBehaviour
         car.SetPath(mainLineSpline, (manualInput ? globalLineSpeed : globalLineSpeed * SpeedMultiplier), startProgress);
         if(FirstProductionLoop.Current!=null&&FirstProductionLoop.Current.Owns(this))FirstProductionLoop.Current.Stamp(car);
         else if (ProductionProgression.Current != null) ProductionProgression.Current.Stamp(car);
+        if (v46 != null) v46.Receive(car);
         return true;
     }
 

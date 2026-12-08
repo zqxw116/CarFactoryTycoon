@@ -33,7 +33,7 @@ public static class WorkerHammerAnimation
     }
     public static bool Play(Animator actor)
     {
-        if (actor == null || !actor.isActiveAndEnabled || actor.runtimeAnimatorController == null) return false;
+        if (actor == null || !actor.isActiveAndEnabled || !actor.isInitialized || actor.runtimeAnimatorController == null) return false;
         int layer = actor.GetLayerIndex("Hammer");
         if (layer < 0) return false;
         actor.SetLayerWeight(layer, 1f);
@@ -42,7 +42,7 @@ public static class WorkerHammerAnimation
     }
     public static void Stop(Animator actor)
     {
-        if(actor==null || actor.runtimeAnimatorController==null)return;
+        if(actor==null || !actor.isActiveAndEnabled || !actor.isInitialized || actor.runtimeAnimatorController==null)return;
         int layer=actor.GetLayerIndex("Hammer");
         if(layer>=0)actor.SetLayerWeight(layer,0f);
     }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 공정에 고정 배치되는 사람 작업자. 부품을 파일에서 집어 차량 부착점까지 옮겨 체결한다.
@@ -35,6 +35,9 @@ public class Worker : MonoBehaviour
         float previousRadius=arriveRadius;
         if(state==WorkerState.Working)arriveRadius=Mathf.Min(arriveRadius,.05f);
         if((state==WorkerState.Fetching||state==WorkerState.Working)&&held!=null&&held.TryGetComponent<PartGripOverride>(out var grip)&&grip.authoredByProcess)arriveRadius=Mathf.Min(arriveRadius,.005f);
+        if (state == WorkerState.MovingToPart && held != null &&
+            held.TryGetComponent<PartGripOverride>(out var fitted) && fitted.processPose?.workerMeshSpace == true)
+            arriveRadius = Mathf.Min(arriveRadius, .035f);
         bool arrived;try{arrived=MoveToward(point);}finally{arriveRadius=previousRadius;}
         if (state == WorkerState.Working && held != null) FaceTowards(held.AttachmentWorldPosition);
         UpdateAnimator(); return arrived;
@@ -83,7 +86,7 @@ public class Worker : MonoBehaviour
     }
 
     public void PrototypeRelease()
-    { postureTarget = 0f; WorkTargetHeight = null; ReleaseGrip(); targetPart = null; currentState = WorkerState.Idle; }
+    { postureTarget = 0f; kneelTarget = 0f; WorkTargetHeight = null; ReleaseGrip(); targetPart = null; currentState = WorkerState.Idle; }
     public enum WorkerState
     {
         GoingToWork,   // 출근 중 (입구 → 자기 자리)

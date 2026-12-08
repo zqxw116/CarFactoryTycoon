@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,7 +20,7 @@ public class PrototypeVehicleAvoidance : MonoBehaviour
     static Vector3[] sceneCorners;
     readonly Vector3[] localSceneNodes=new Vector3[64];
     readonly float[] localSceneScores=new float[64];
-    struct Observation{public Vector3 position;public float time;}
+    struct Observation{public Vector3 position;public float time;public int frame;}
     readonly Dictionary<int,Observation> observations=new Dictionary<int,Observation>();
     int count,nodeCount,pathCount,pathIndex;
     float blockedFor,nextPlan;
@@ -33,6 +33,7 @@ public class PrototypeVehicleAvoidance : MonoBehaviour
     {
         if(dt<=0||speed<=0)return Vector3.zero;
         var p=agent.nextPosition;count=0;
+        bool scenario = FirstProductionLoop.Current?.IsScenario == true;
         float lineSpeed=PrototypeLineController.Current!=null?PrototypeLineController.Current.CurrentSpeed:1f;
         float sensingRadius=Mathf.Max(6f,(speed+lineSpeed)*predictionTime+3f);
         int found=Physics.OverlapSphereNonAlloc(p,sensingRadius,nearby,1<<11,QueryTriggerInteraction.Ignore);
@@ -47,14 +48,17 @@ public class PrototypeVehicleAvoidance : MonoBehaviour
             if(observations.TryGetValue(id,out var observation))
             {
                 float elapsed=Time.time-observation.time;
-                if(elapsed>0&&elapsed<.25f)v=(b.center-observation.position)/elapsed;
+                if(elapsed>0 && (elapsed<.25f || (scenario && observation.frame == Time.frameCount - 1)))
+                    v=(b.center-observation.position)/elapsed;
             }
-            observations[id]=new Observation{position=b.center,time=Time.time};
+            observations[id]=new Observation{position=b.center,time=Time.time,frame=Time.frameCount};
             v.y=0;b.Expand(new Vector3((radius+safetyMargin)*2,0,(radius+safetyMargin)*2));
             bounds[count]=b;velocities[count++]=v;
         }
         var direct=Flat(pathGoal-p);
-        bool directSafe=Safe(p,direct.normalized*speed,Mathf.Max(dt,Mathf.Min(predictionTime,direct.magnitude/speed)),out _);
+        float directHorizon = Mathf.Max(dt, Mathf.Min(predictionTime, direct.magnitude / speed));
+        bool directSafe = scenario ? SafeThroughStop(p, direct.normalized * speed, direct.magnitude, directHorizon) :
+            Safe(p, direct.normalized * speed, directHorizon, out _);
         // NavMover supplies a connected native path segment. Boundary visibility rays can
         // report a hit at its shared corner; the native Move still clamps to walkable space.
         bool directVisible=SegmentClear(p,pathGoal);
@@ -68,7 +72,7 @@ public class PrototypeVehicleAvoidance : MonoBehaviour
                 plannedGoal=pathGoal;nextPlan=Time.time+.7f;
                 BuildRoute(agent,p,InsideAny(pathGoal)?finalGoal:pathGoal);
             }
-            while(pathIndex<pathCount&&Flat(path[pathIndex]-p).magnitude<.18f)
+            while(pathIndex<pathCount&&Flat(path[pathIndex]-p).magnitude<(scenario ? .035f : .18f))
             {
                 if(pathIndex+1<pathCount && (!SegmentClear(p,path[pathIndex+1]) || NavMesh.Raycast(p,path[pathIndex+1],out _,agent.areaMask)) && Flat(path[pathIndex]-p).magnitude>.025f)break;
                 pathIndex++;
@@ -99,7 +103,9 @@ public class PrototypeVehicleAvoidance : MonoBehaviour
             // Prediction stops at the waypoint; extrapolating through the turn falsely blocks
             // valid corner routes and was another source of endless corner oscillation.
             float horizon=threatened?predictionTime:Mathf.Max(dt,Mathf.Min(predictionTime,Flat(goal-p).magnitude/speed));
-            if(!Safe(p,velocity,horizon,out _))continue;
+            bool safe = scenario ? SafeThroughStop(p, velocity, threatened ? distance : Flat(goal - p).magnitude, horizon) :
+                Safe(p, velocity, horizon, out _);
+            if (!safe) continue;
             float score=Vector3.Dot(velocity.normalized,desired.normalized)-.08f*Mathf.Abs(angle)/180;
             if(score>bestScore){bestScore=score;best=velocity.normalized*distance;}
         }
@@ -248,12 +254,24 @@ public class PrototypeVehicleAvoidance : MonoBehaviour
         }
         return true;
     }
-    bool Safe(Vector3 p,Vector3 velocity,float horizon,out int blocker)
+    bool SafeThroughStop(Vector3 origin, Vector3 velocity, float distance, float horizon)
+    {
+        float speed = velocity.magnitude;
+        if (speed < .001f) return Safe(origin, Vector3.zero, horizon, out _);
+        // The agent cannot walk past its actual waypoint in this frame. Evaluate
+        // the movement and the remaining time at the endpoint separately.
+        float moving = Mathf.Min(horizon, distance / speed);
+        if (!Safe(origin, velocity, moving, out _)) return false;
+        return moving >= horizon || Safe(origin + velocity * moving, Vector3.zero, horizon - moving, out _, moving);
+    }
+
+    bool Safe(Vector3 p,Vector3 velocity,float horizon,out int blocker,float after = 0f)
     {
         blocker=-1;
         for(int i=0;i<count;i++)
         {
             var b=bounds[i];var relative=velocity-velocities[i];
+            if (after > 0f) b.center += velocities[i] * after;
             bool inside=p.x>b.min.x&&p.x<b.max.x&&p.z>b.min.z&&p.z<b.max.z;
             if(inside)
             {

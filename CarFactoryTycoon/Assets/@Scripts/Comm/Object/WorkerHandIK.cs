@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -76,6 +76,12 @@ public class WorkerHandIK : MonoBehaviour
     private Transform gripTarget;
     private Vector3 leftLocal, rightLocal, fingerLocal = Vector3.forward;
     private bool holding;
+    int evaluatedGripFrames;
+    int lastGripEvaluationFrame = -1;
+
+    internal int EvaluatedGripFrames(Transform target)
+        => holding && gripTarget == target ? evaluatedGripFrames : 0;
+
     ProcessGripSettings poseSettings;
     public void SetPose(ProcessGripSettings settings){poseSettings=settings;}
     public Vector3 LeftPoseEuler => leftHandEuler+(poseSettings!=null?poseSettings.leftWristEuler:Vector3.zero);
@@ -114,6 +120,11 @@ public class WorkerHandIK : MonoBehaviour
     /// </summary>
     public void Grip(Transform target, Vector3 leftGripLocal, Vector3 rightGripLocal, Vector3 fingerDirLocal)
     {
+        if (!holding || gripTarget != target)
+        {
+            evaluatedGripFrames = 0;
+            lastGripEvaluationFrame = -1;
+        }
         gripTarget = target;
         leftLocal = leftGripLocal;
         rightLocal = rightGripLocal;
@@ -185,6 +196,12 @@ public class WorkerHandIK : MonoBehaviour
             if (gripTarget != null && !gripTarget.gameObject.activeInHierarchy) weight = 0f;
             ClearIK();
             return;
+        }
+
+        if (holding && lastGripEvaluationFrame != Time.frameCount)
+        {
+            lastGripEvaluationFrame = Time.frameCount;
+            evaluatedGripFrames++;
         }
 
         // 블렌드는 smoothstep으로 — 선형보다 잡는 순간·놓는 순간이 덜 튄다.

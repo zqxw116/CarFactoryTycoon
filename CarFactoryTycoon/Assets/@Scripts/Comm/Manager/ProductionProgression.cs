@@ -96,6 +96,7 @@ public sealed class ProductionProgression : MonoBehaviour
             HiredPrefix=Mathf.Clamp(HiredPrefix,1,processes.Length);
             for(int i=0;i<processes.Length;i++) processes[i].hired=i<HiredPrefix;
         }
+        FactoryStationCells.InstallMain(this);
         ConfigurePickupSlots();
         ProcessAuthoringLayout.Apply(this, authoringProfile);
         ApplyAll();

@@ -33,6 +33,8 @@ public class RoboticArmIK : MonoBehaviour
     [Header("핵심 타겟")]
     public Transform target;
     public Transform endEffector;
+    internal Transform SolverPivot { get; set; }
+    Transform TrackingPoint => SolverPivot ? SolverPivot : endEffector;
 
     [Header("순수 관절 리스트")]
     public BasicJoint[] joints;
@@ -116,9 +118,14 @@ public class RoboticArmIK : MonoBehaviour
     }
 
     private bool jointsInitialized = false; // Start()에서 zeroRotation 세팅 완료 여부 (시뮬레이션 가드)
+    float[] restAngles, dockAngles;
+    Vector3 dockGoal;
+    float nextDockPlan;
 
     void Start()
     {
+        restAngles=new float[joints.Length];
+        int index=0;
         foreach (var joint in joints)
         {
             if (joint.bone != null)
@@ -138,6 +145,7 @@ public class RoboticArmIK : MonoBehaviour
                 joint.initialLocalSky = joint.bone.InverseTransformDirection(Vector3.up);
                 joint.initialLocalSky = Vector3.ProjectOnPlane(joint.initialLocalSky, joint.rotationAxis).normalized;
             }
+            restAngles[index++]=joint.currentAngle;
         }
         jointsInitialized = true;
     }
@@ -145,20 +153,136 @@ public class RoboticArmIK : MonoBehaviour
     int solvedFrame = -1;
     Vector3 previousTarget;
     bool hasPreviousTarget;
+    internal bool AuthoringPoseMode { get; set; }
+
+    internal bool IsAtAuthoredPose(Vector3 targetAngles)
+    {
+        if (!jointsInitialized || joints.Length != 3) return false;
+        for (int i = 0; i < 3; i++)
+            if (Mathf.Abs(joints[i].currentAngle - targetAngles[i]) > .05f) return false;
+        return true;
+    }
+
+    internal bool MoveToAuthoredPose(Vector3 targetAngles, float degreesPerSecond)
+    {
+        if (!jointsInitialized || joints.Length != 3) return false;
+        if (solvedFrame == Time.frameCount) return IsAtAuthoredPose(targetAngles);
+        solvedFrame = Time.frameCount;
+        float seconds = 0f;
+        for (int i = 0; i < 3; i++)
+            seconds = Mathf.Max(seconds, Mathf.Abs(joints[i].currentAngle - targetAngles[i]) /
+                Mathf.Min(degreesPerSecond, joints[i].baseSpeed));
+        float step = seconds <= Time.deltaTime ? 1f : Time.deltaTime / seconds;
+        for (int i = 0; i < 3; i++)
+            SetJointAngle(i, Mathf.Lerp(joints[i].currentAngle, targetAngles[i], step));
+        return step >= 1f;
+    }
+
+    internal Pose EvaluateAuthoredPose(Transform point, Vector3 angles)
+    {
+        var saved = new Vector3(joints[0].currentAngle, joints[1].currentAngle, joints[2].currentAngle);
+        for (int i = 0; i < 3; i++) SetJointAngle(i, angles[i]);
+        var pose = new Pose(point.position, point.rotation);
+        for (int i = 0; i < 3; i++) SetJointAngle(i, saved[i]);
+        return pose;
+    }
+
     void LateUpdate() => TrackTargetNow();
     /// <summary>Evaluate before contact tests; LateUpdate cannot advance motors a second time.</summary>
-    public void TrackTargetNow()
+    public void TrackTargetNow() => TrackTargetNow(1f);
+
+    public void TrackTargetNow(float motorRate) => TrackTargetNow(motorRate,false);
+
+    internal void TrackTargetNow(float motorRate,bool stableDock)
     {
-        if(!jointsInitialized || target==null || endEffector==null || joints.Length==0 || solvedFrame==Time.frameCount)return;
+        if(AuthoringPoseMode || !jointsInitialized || target==null || endEffector==null || joints.Length==0 || solvedFrame==Time.frameCount)return;
         solvedFrame=Time.frameCount;
         var destination=target.position;
         if(!hasPreviousTarget){previousTarget=destination;hasPreviousTarget=true;}
-        float dt=Mathf.Max(0f,Time.deltaTime);
+        if (!stableDock || (dockGoal-destination).sqrMagnitude>.0016f) dockAngles=null;
+        if (dockAngles!=null)
+        {
+            for (int j=0;j<joints.Length;j++)
+            {
+                var joint=joints[j];
+                SetJointAngle(j,Mathf.MoveTowards(joint.currentAngle,dockAngles[j],
+                    joint.baseSpeed*trackingMultiplier*motorRate*Time.deltaTime));
+            }
+            previousTarget=destination;
+            return;
+        }
+        float dt=Mathf.Max(0f,Time.deltaTime) * motorRate;
         int steps=Mathf.Clamp(Mathf.CeilToInt(dt/(1f/60f)),1,32);
         for(int i=1;i<=steps;i++)SolveStep(Vector3.Lerp(previousTarget,destination,(float)i/steps),dt/steps);
+        if (stableDock && Time.time>=nextDockPlan && (destination-previousTarget).sqrMagnitude<.000025f &&
+            (destination-TrackingPoint.position).sqrMagnitude>.0016f)
+        {
+            nextDockPlan=Time.time+1.25f;
+            dockAngles=PlanDockBend(destination);
+            dockGoal=destination;
+        }
         previousTarget=destination;
     }
-    void OnEnable(){solvedFrame=-1;hasPreviousTarget=false;}
+    void OnEnable(){solvedFrame=-1;hasPreviousTarget=false;dockAngles=null;nextDockPlan=0f;}
+
+    void SetJointAngle(int index,float angle)
+    {
+        var joint=joints[index];
+        joint.currentAngle=angle;
+        if (joint.bone) joint.bone.localRotation=joint.zeroRotation*Quaternion.AngleAxis(angle,joint.rotationAxis);
+    }
+
+    // Alternate elbow bends are evaluated off-pose. Only the closest reachable
+    // bend is returned, and the live arm approaches it at its real motor rates.
+    float[] PlanDockBend(Vector3 goal)
+    {
+        var current=new float[joints.Length];
+        for(int j=0;j<current.Length;j++) current[j]=joints[j].currentAngle;
+        var proposed=new float[current.Length];
+        float[] best=null;
+        float lowestCost=float.PositiveInfinity;
+        try
+        {
+            foreach (float bend in new[]{-1f,0f,.23f,.5f,.77f})
+            {
+                for(int j=0;j<joints.Length;j++)
+                {
+                    var joint=joints[j];
+                    float seed=bend<0f?current[j]:restAngles[j];
+                    if(bend>0f && j>0 && joint.useLimits && !joint.keepLevel)
+                        seed=Mathf.Lerp(joint.minAngle,joint.maxAngle,j % 2==0?bend:1f-bend);
+                    SetJointAngle(j,joint.useLimits?Mathf.Clamp(seed,joint.minAngle,joint.maxAngle):seed);
+                }
+                var foot=joints[0];
+                if(foot.bone && !foot.useLimits)
+                {
+                    var arm=Vector3.ProjectOnPlane(foot.bone.InverseTransformPoint(TrackingPoint.position),foot.rotationAxis);
+                    var wanted=Vector3.ProjectOnPlane(foot.bone.InverseTransformPoint(goal),foot.rotationAxis);
+                    if(arm.sqrMagnitude>.001f && wanted.sqrMagnitude>.001f)
+                        SetJointAngle(0,foot.currentAngle+Vector3.SignedAngle(arm,wanted,foot.rotationAxis));
+                }
+                for(int step=0;step<70;step++) SolveStep(goal,.045f);
+                if((TrackingPoint.position-goal).sqrMagnitude>.000841f) continue;
+                float cost=0f;
+                for(int j=0;j<joints.Length;j++)
+                {
+                    var joint=joints[j];
+                    float movement=joint.useLimits ? joint.currentAngle-current[j] : Mathf.DeltaAngle(current[j],joint.currentAngle);
+                    proposed[j]=current[j]+movement;
+                    cost+=Mathf.Abs(movement)/Mathf.Max(1f,joint.baseSpeed);
+                }
+                if(cost>=lowestCost) continue;
+                lowestCost=cost;
+                best??=new float[current.Length];
+                System.Array.Copy(proposed,best,proposed.Length);
+            }
+        }
+        finally
+        {
+            for(int j=0;j<current.Length;j++) SetJointAngle(j,current[j]);
+        }
+        return best;
+    }
 
 
     /// <summary>
@@ -219,7 +343,7 @@ public class RoboticArmIK : MonoBehaviour
                 // 2. 일반 IK 추적 모드
 
                 // endEffector와 target의 월드 위치를 현재 관절 bone 기준 로컬 위치로 변환
-                Vector3 localEffector = bone.InverseTransformPoint(endEffector.position);
+                Vector3 localEffector = bone.InverseTransformPoint(TrackingPoint.position);
                 Vector3 localTarget = bone.InverseTransformPoint(targetPos);
 
                 // 관절 회전축(axis) 방향 성분은 제거하고,

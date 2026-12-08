@@ -14,6 +14,23 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
     public Animator bodyAnimator;
     public PrototypeBalanceSettings settings;
     public bool inputEnabled = true;
+    internal bool AutoHolding;
+    internal Vector3? AutoStrikePoint;
+    internal AssemblyPart AutoStrikePart;
+
+    internal bool AimAtStrikeSurface(AssemblyPart part, Vector3 approximate, out Vector3 surface)
+    {
+        AutoStrikePart = part;
+        AutoStrikePoint = null;
+        var origin = ReachOrigin;
+        if (hammerContact.TrySurfacePoint(part, new Ray(origin, (approximate - origin).normalized),
+                origin, interactionRange, out surface))
+        {
+            AutoStrikePoint = surface;
+            return true;
+        }
+        return false;
+    }
     public Transform ExternalCarryTarget;
     public Vector3 ExternalLeftGrip, ExternalRightGrip;
     FactoryPlayerController player;
@@ -115,7 +132,7 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
     {
         if (swingActive) AdvanceHammerSwing(Time.deltaTime);
         RefreshNearbyCars();
-        AdvanceHeldAttachment(Keyboard.current != null && Keyboard.current.eKey.isPressed, Time.deltaTime);
+        AdvanceHeldAttachment(AutoHolding || (player != null && !player.AutoDriving && Keyboard.current != null && Keyboard.current.eKey.isPressed), Time.deltaTime);
         if (WorkingPart != null && (!WorkingPart.gameObject.activeInHierarchy || !WorkingPart.CanPlayerRepair)) WorkingPart = null;
         if (!inputEnabled)
         {
@@ -123,6 +140,7 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
             return;
         }
         UpdateFocus();
+        if (player != null && player.AutoDriving) return;
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
         if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
@@ -281,7 +299,7 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
             if(line!=null && line.TryHammerContact(previousHeadPosition,hammerHead.transform.position,headRadius))
                 swingContacted=true;
             if (!swingContacted && hammerContact.Sweep(hammerHead, previousHeadPosition, previousHeadRotation,
-                hammerHead.transform.position, hammerHead.transform.rotation, ReachOrigin, interactionRange, out var part, out var point))
+                hammerHead.transform.position, hammerHead.transform.rotation, ReachOrigin, interactionRange, out var part, out var point, player != null && player.AutoDriving ? AutoStrikePart : null))
             {
                 swingContacted=true;
                 if (part != null && InBodyReach(point) && part.CanPlayerRepair && part.GetComponentInParent<CarController>().CanRepair && part.TryPlayerHammer(PlayerHammerHits))
@@ -575,6 +593,13 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
             return;
         float workWeight = inputEnabled && (IsAttaching || swingActive) ? 1f : 0f;
         Vector3 target = swingActive ? SwingTarget(Mathf.Clamp01(swingElapsed / WorkerHammerAnimation.Duration)) : lastHitPoint;
+        bool guided = swingActive && player != null && player.AutoDriving && AutoStrikePoint.HasValue;
+        if (guided)
+        {
+            // Follow the real approach arc into the measured mesh surface during the strike.
+            float blow = Mathf.Sin(Mathf.Clamp01(SwingProgress) * Mathf.PI);
+            target = AutoStrikePoint.Value + (Vector3.up * .23f - BodyForward * .17f) * (1f - blow);
+        }
         if (IsAttaching)
             target = TransformBounds(LocalTargetBounds(attachingPart),attachingPart.transform.localToWorldMatrix).center;
         if (carrying)
@@ -592,9 +617,27 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
             {
                 Vector3 gripToHead = hammerHead != null && hammerAnchor != null
                     ? hammerHead.transform.position - hammerAnchor.position : Vector3.zero;
+                var hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                Quaternion gripRotation = hand != null ? hand.rotation : Quaternion.identity;
+                var shoulder = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                if (guided && hand != null && shoulder != null && gripToHead.sqrMagnitude > .0001f)
+                {
+                    // Aim the held tool toward contact before solving arm reach. The strike
+                    // clip can otherwise point its head behind the hand, outside arm reach.
+                    Quaternion steer = Quaternion.FromToRotation(gripToHead, target - shoulder.position);
+                    gripToHead = steer * gripToHead;
+                    gripRotation = steer * gripRotation;
+                }
                 SetHand(animator, AvatarIKGoal.RightHand,
                     WorkerHammerAnimation.Aim(animator, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm,
-                        HumanBodyBones.RightHand, target - gripToHead), .35f);
+                        HumanBodyBones.RightHand, target - gripToHead, guided ? 1f : .1f), guided ? 1f : .35f);
+                if (guided && hand != null)
+                {
+                    // Preserve the rotation used by gripToHead while IK moves the hand.
+                    // Otherwise solving the arm rotates the tool away from the measured surface.
+                    animator.SetIKRotationWeight(AvatarIKGoal.RightHand, 1f);
+                    animator.SetIKRotation(AvatarIKGoal.RightHand, gripRotation);
+                }
             }
             else SetHand(animator, AvatarIKGoal.RightHand, Vector3.zero, 0f);
         }
@@ -643,6 +686,7 @@ public sealed class PlayerAssemblyInteractor : MonoBehaviour
 
     private void OnGUI()
     {
+        if (FirstProductionLoop.Current?.ObservingScenario == true) return;
         using var gui=PrototypeGui.Scope();
         if (!showHints || !inputEnabled) return;
         GUI.Label(new Rect(PrototypeGui.Width * .5f - 4, PrototypeGui.Height * .5f - 10, 20, 24), "+");

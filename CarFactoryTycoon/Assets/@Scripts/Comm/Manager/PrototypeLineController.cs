@@ -12,6 +12,7 @@ public sealed class PrototypeLineController : MonoBehaviour
     public CarSpawner spawner;
     public FactoryPlayerController player;
     public Transform supplyTunnel, leverRoot, leverHandle;
+    public Collider infeedConsole;
     public TextMesh queueLabel;
     PrototypeTunnelFeedback tunnelFeedback;
     public LeverPosition lever = LeverPosition.Low;
@@ -56,8 +57,9 @@ public sealed class PrototypeLineController : MonoBehaviour
     {
         if (spawner == null) return;
         spawner.globalLineSpeed = CurrentSpeed;
-        if (LineTrafficManager.Instance != null)
-            foreach (var car in LineTrafficManager.Instance.ActiveCars) if (car != null) car.moveSpeed = CurrentSpeed;
+        var traffic = FindFirstObjectByType<LineTrafficManager>();
+        if (traffic != null)
+            foreach (var car in traffic.ActiveCars) if (car != null) car.moveSpeed = CurrentSpeed;
         if (leverHandle != null) leverHandle.localRotation = Quaternion.Euler(-35f + (int)lever * 35f, 0, 0);
     }
     readonly Collider[] contactHits=new Collider[48];
@@ -72,7 +74,7 @@ public sealed class PrototypeLineController : MonoBehaviour
         for(int i=0;i<count;i++)
         {
             var hit=contactHits[i].transform;
-            bool tunnel=supplyTunnel!=null && (hit==supplyTunnel || hit.IsChildOf(supplyTunnel));
+            bool tunnel=contactHits[i]==infeedConsole || supplyTunnel!=null && (hit==supplyTunnel || hit.IsChildOf(supplyTunnel));
             bool leverHit=leverRoot!=null && (hit==leverRoot || hit.IsChildOf(leverRoot));
             if(!tunnel && !leverHit)continue;
             var point=contactHits[i].ClosestPoint(to);
@@ -85,6 +87,7 @@ public sealed class PrototypeLineController : MonoBehaviour
     }
     void OnGUI()
     {
+        if (FirstProductionLoop.Current?.ObservingScenario == true) return;
         if(settings==null || spawner==null || player!=null && (!player.MapMode || player.TabletOpen))return;
         using var gui=PrototypeGui.Scope();
         GUI.Box(panel,"라인 · 대기 "+spawner.PendingCount+"/"+spawner.queueCapacity+" · "+CurrentSpeed.ToString("0.00")+" m/s");

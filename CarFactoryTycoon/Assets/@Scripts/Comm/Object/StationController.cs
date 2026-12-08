@@ -31,6 +31,32 @@ public class StationController : MonoBehaviour
     public GameObject stationPileMesh;
 
     public Transform trackingTarget;
+    [SerializeField, HideInInspector] float blenderScenarioDockProgress = -1f;
+    [SerializeField, HideInInspector] Vector3 blenderScenarioMountTrim;
+    [SerializeField, HideInInspector] Vector3 blenderScenarioPickupTrim;
+    internal float BlenderScenarioDockProgress => blenderScenarioDockProgress;
+    internal Vector3 BlenderScenarioPickupTrim => blenderScenarioPickupTrim;
+    private Transform authoredRig;
+    private Vector3 authoredRigRest;
+    private float authoredTrackingRate;
+
+    public void ApplyAuthoringRigOffset(Vector3 worldOffset, float rateScale)
+    {
+        if (!Application.isPlaying || robotArm == null) return;
+        rateScale = rateScale > 0f ? rateScale : 1f;
+        var rig = robotArm.transform;
+        if (rig == transform || rig.parent == null) return;
+        if (FirstProductionLoop.IsBlenderScenario(gameObject.scene.name)) worldOffset+=blenderScenarioMountTrim;
+        if (authoredRig != rig)
+        {
+            if (worldOffset == Vector3.zero && Mathf.Approximately(rateScale, 1f)) return;
+            authoredRig = rig;
+            authoredRigRest = rig.localPosition;
+            authoredTrackingRate = robotArm.trackingMultiplier;
+        }
+        rig.localPosition = authoredRigRest + rig.parent.InverseTransformVector(worldOffset);
+        robotArm.trackingMultiplier = authoredTrackingRate * rateScale;
+    }
 
 
     [Header("라인 좌/우 배치 (상위 LineSettings 기준)")]

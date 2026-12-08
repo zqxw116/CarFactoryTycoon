@@ -18,6 +18,16 @@ public sealed class PrototypeDayCycle : MonoBehaviour
     public float GameHour { get; private set; } = 8f;
     public bool OvertimeEnabled { get; private set; }
     public bool IsSettlement { get; private set; }
+    public bool ContinuousSimulation { get; private set; }
+    public bool WorkersOnDuty => ContinuousSimulation || (!IsSettlement && (GameHour < 20f || OvertimeEnabled));
+
+    public void SetContinuousSimulation(bool enabled)
+    {
+        ContinuousSimulation = enabled;
+        if (enabled && IsSettlement) ContinueNextDay();
+        previousDuty = null;
+        ApplyDuty();
+    }
     public int SoldCars { get; private set; }
     public int RejectedDeliveries { get; private set; }
     public int SalesIncome { get; private set; }
@@ -113,7 +123,7 @@ public sealed class PrototypeDayCycle : MonoBehaviour
             float step = Mathf.Min(hours, boundary - GameHour);
             int count = HumanCount;
             float hourly = settings.dailyWage / 12f;
-            if (GameHour < 20f) RegularWagesAccrued += count * hourly * step;
+            if (ContinuousSimulation || GameHour < 20f) RegularWagesAccrued += count * hourly * step;
             else if (OvertimeEnabled) OvertimeWagesAccrued += count * hourly * settings.overtimeWageMultiplier * step;
             GameHour = Mathf.Min(boundary, GameHour + step);
             hours -= step;
@@ -123,8 +133,8 @@ public sealed class PrototypeDayCycle : MonoBehaviour
     }
     void ApplyDuty()
     {
-        bool overtime = GameHour >= 20f && GameHour < 22f && OvertimeEnabled;
-        bool duty = !IsSettlement && (GameHour < 20f || overtime);
+        bool overtime = !ContinuousSimulation && GameHour >= 20f && GameHour < 22f && OvertimeEnabled;
+        bool duty = WorkersOnDuty;
         if (previousDuty == duty && previousOvertime == overtime) return;
         previousDuty = duty;
         previousOvertime = overtime;
@@ -181,6 +191,11 @@ public sealed class PrototypeDayCycle : MonoBehaviour
         ownMoneyChange = true;
         economy.Charge(RegularWages + OvertimeWages);
         ownMoneyChange = false;
+        if (ContinuousSimulation)
+        {
+            ResetDailyLedger();
+            return;
+        }
         IsSettlement = true;
         SettlementStartedAt = Time.realtimeSinceStartupAsDouble;
         settlementDeadline = SettlementStartedAt + SettlementDuration;
@@ -205,15 +220,20 @@ public sealed class PrototypeDayCycle : MonoBehaviour
         LastSettlementElapsedSeconds = Time.realtimeSinceStartupAsDouble - SettlementStartedAt;
         LastSettlementWasAccelerated = settlementAccelerated;
         RestorePause();
-        DayNumber++; GameHour = 8f; OvertimeEnabled = false;
-        SoldCars = RejectedDeliveries = SalesIncome = MissionIncome = AssemblyIncome = PartLosses = PurchaseCosts = RegularWages = OvertimeWages = 0;
-        RegularWagesAccrued = OvertimeWagesAccrued = 0f;
-        missionAwarded = false;
+        ResetDailyLedger();
         if (hiring != null) hiring.enabled = previousHiringEnabled;
         if (player != null) { player.InteractionUIOpen = false; if (player.interactor != null) player.interactor.inputEnabled = player.ControlsActive && (FirstProductionLoop.Current == null || !FirstProductionLoop.Current.WashToolActive); }
         ApplyDuty();
         continuingDay = false;
     }
+    void ResetDailyLedger()
+    {
+        DayNumber++; GameHour = 8f; OvertimeEnabled = false;
+        SoldCars = RejectedDeliveries = SalesIncome = MissionIncome = AssemblyIncome = PartLosses = PurchaseCosts = RegularWages = OvertimeWages = 0;
+        RegularWagesAccrued = OvertimeWagesAccrued = 0f;
+        missionAwarded = false;
+    }
+
     [Serializable]
     public sealed class DayRecord
     {
@@ -252,6 +272,11 @@ public sealed class PrototypeDayCycle : MonoBehaviour
         OvertimeWagesAccrued = record.overtimeWages;
         previousDuty = null;
         ApplyDuty();
+    }
+
+    internal void SetResumeTimeScale(float value)
+    {
+        if (paused) previousTimeScale = value;
     }
 
     void RestorePause()

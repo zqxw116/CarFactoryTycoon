@@ -1,7 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -215,7 +213,7 @@ public sealed class FuelUpgradeUI : MonoBehaviour
 
     private void BuildUI()
     {
-        EnsureEventSystem(gameObject.scene);
+        RuntimeUI.EnsureEventSystem(gameObject.scene);
 
         GameObject canvasObject = new GameObject("FuelUpgradeCanvas", typeof(RectTransform));
         canvasObject.transform.SetParent(transform, false);
@@ -241,21 +239,21 @@ public sealed class FuelUpgradeUI : MonoBehaviour
         Image panelImage = panel.AddComponent<Image>();
         panelImage.color = new Color(0.015f, 0.025f, 0.04f, 0.78f);
 
-        TextMeshProUGUI title = CreateText(panel.transform, "주유 업그레이드", 21f, TextAlignmentOptions.MidlineLeft);
-        SetRect(title.rectTransform, new Vector2(12f, -8f), new Vector2(296f, 28f));
+        TextMeshProUGUI title = RuntimeUI.CreateText(panel.transform, "주유 업그레이드", 21f, TextAlignmentOptions.MidlineLeft);
+        RuntimeUI.SetRect(title.rectTransform, new Vector2(12f, -8f), new Vector2(296f, 28f));
 
-        statusText=CreateText(panel.transform,string.Empty,16f,TextAlignmentOptions.MidlineLeft);
-        SetRect(statusText.rectTransform,new Vector2(12f,-36f),new Vector2(296f,24f));
+        statusText=RuntimeUI.CreateText(panel.transform,string.Empty,16f,TextAlignmentOptions.MidlineLeft);
+        RuntimeUI.SetRect(statusText.rectTransform,new Vector2(12f,-36f),new Vector2(296f,24f));
         restButton=CreateButton(panel.transform,"RestButton");
-        SetRect(restButton.GetComponent<RectTransform>(),new Vector2(12f,-170f),new Vector2(296f,34f));
+        RuntimeUI.SetRect(restButton.GetComponent<RectTransform>(),new Vector2(12f,-170f),new Vector2(296f,34f));
         CreateButtonLabel(restButton.transform).text="작업자 선제 휴식";
 
         automationButton = CreateButton(panel.transform, "AutomationButton");
-        SetRect(automationButton.GetComponent<RectTransform>(), new Vector2(12f, -66f), new Vector2(296f, 44f));
+        RuntimeUI.SetRect(automationButton.GetComponent<RectTransform>(), new Vector2(12f, -66f), new Vector2(296f, 44f));
         automationLabel = CreateButtonLabel(automationButton.transform);
 
         speedButton = CreateButton(panel.transform, "SpeedButton");
-        SetRect(speedButton.GetComponent<RectTransform>(), new Vector2(12f, -117f), new Vector2(296f, 44f));
+        RuntimeUI.SetRect(speedButton.GetComponent<RectTransform>(), new Vector2(12f, -117f), new Vector2(296f, 44f));
         speedLabel = CreateButtonLabel(speedButton.transform);
 
         TMP_FontAsset defaultFont = TMP_Settings.defaultFontAsset;
@@ -284,7 +282,7 @@ public sealed class FuelUpgradeUI : MonoBehaviour
 
     private static TextMeshProUGUI CreateButtonLabel(Transform parent)
     {
-        TextMeshProUGUI label = CreateText(parent, string.Empty, 18f, TextAlignmentOptions.Center);
+        TextMeshProUGUI label = RuntimeUI.CreateText(parent, string.Empty, 18f, TextAlignmentOptions.Center);
         label.enableAutoSizing = true;
         label.fontSizeMin = 14f;
         label.fontSizeMax = 18f;
@@ -293,60 +291,5 @@ public sealed class FuelUpgradeUI : MonoBehaviour
         label.rectTransform.offsetMin = new Vector2(8f, 3f);
         label.rectTransform.offsetMax = new Vector2(-8f, -3f);
         return label;
-    }
-
-    private static TextMeshProUGUI CreateText(Transform parent, string content, float fontSize, TextAlignmentOptions alignment)
-    {
-        GameObject textObject = new GameObject("Text", typeof(RectTransform));
-        textObject.transform.SetParent(parent, false);
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        text.font = TMP_Settings.defaultFontAsset;
-        text.text = content;
-        text.fontSize = fontSize;
-        text.alignment = alignment;
-        text.color = Color.white;
-        text.raycastTarget = false;
-        return text;
-    }
-
-    private static void SetRect(RectTransform rect, Vector2 topLeftOffset, Vector2 size)
-    {
-        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = topLeftOffset;
-        rect.sizeDelta = size;
-    }
-
-    private static void EnsureEventSystem(Scene scene)
-    {
-        EventSystem[] systems = FindObjectsByType<EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        EventSystem fallback = null;
-        for (int i = 0; i < systems.Length; i++)
-        {
-            EventSystem eventSystem = systems[i];
-            if (eventSystem == null) continue;
-            if (eventSystem.gameObject.scene == scene)
-            {
-                EnsureInputModule(eventSystem);
-                return;
-            }
-            if (fallback == null) fallback = eventSystem;
-        }
-        if (fallback != null)
-        {
-            EnsureInputModule(fallback);
-            return;
-        }
-
-        GameObject eventSystemObject = new GameObject("EventSystem");
-        SceneManager.MoveGameObjectToScene(eventSystemObject, scene);
-        EventSystem created = eventSystemObject.AddComponent<EventSystem>();
-        EnsureInputModule(created);
-    }
-
-    private static void EnsureInputModule(EventSystem eventSystem)
-    {
-        if (eventSystem.GetComponent<InputSystemUIInputModule>() == null)
-            eventSystem.gameObject.AddComponent<InputSystemUIInputModule>();
     }
 }

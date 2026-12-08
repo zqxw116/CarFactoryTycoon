@@ -105,11 +105,14 @@ public class AssemblyPart : MonoBehaviour
         return true;
     }
 
-    public bool CompletePlayerAttachment(Object requester)
+    public bool CompletePlayerAttachment(Object requester) => CompleteAttachment(requester,true);
+    internal bool CompleteRobotAttachment(Object requester) => CompleteAttachment(requester,false);
+
+    bool CompleteAttachment(Object requester,bool posePulse)
     {
         if (playerOwner != requester || !playerAttaching || !CanPlayerRepair) return false;
         playerAttaching = false; playerAttached = true; playerOwner = null;
-        hitPulse = .35f;
+        hitPulse = posePulse ? .35f : 0f;
         ApplyPlayerPose();
         return true;
     }
@@ -124,14 +127,17 @@ public class AssemblyPart : MonoBehaviour
     }
 
     /// <summary>Each successful hit advances one player's share; continuous NPC work is retained.</summary>
-    public bool TryPlayerHammer(int requiredHits)
+    public bool TryPlayerHammer(int requiredHits) => TryFasten(requiredHits,true);
+    internal bool TryRobotFasten(int requiredHits) => TryFasten(requiredHits,false);
+
+    bool TryFasten(int requiredHits,bool posePulse)
     {
         if (!CanPlayerRepair || playerAttaching || (!playerAttached && currentWork <= 0f)) return false;
         workSpline = null; assembling = false; playerAttached = true;
         float before = currentWork;
         currentWork = Mathf.Min(requiredWork, currentWork + requiredWork * HammerUnits(requiredHits) / FasteningUnits);
         if (requiredWork - currentWork < .0001f) currentWork = requiredWork;
-        hitPulse = IsAssembled ? 1.35f : 1f;
+        hitPulse = posePulse ? (IsAssembled ? 1.35f : 1f) : 0f;
         gameObject.SetActive(true);
         ApplyPlayerPose();
         NotifyWorkProgress(before);

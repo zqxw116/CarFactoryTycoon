@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 재고 보급 전담 작업자 (GAME_DESIGN_PROGRESS.md 9-15). 창고에서 부품을 싣고 공정의 재고 파일(PartStack)을
@@ -137,11 +137,27 @@ public class SupplyWorker : MonoBehaviour
     private float stateTimer = 0f;               // Loading/Unloading 경과, Idle 재탐색 대기
     private bool warnedNoManager = false;
 
+    private FactoryForkliftTransport inboundFleet;
+    private float nextInboundFleetSearch;
     private UpgradeManager upgrade;              // Start에서 캐시 (OnDisable/OnDestroy에서 Instance 접근 금지)
     private GameObject carryVisual;
     private WorkerHandIK carryIK;
     private Transform carryAnchor;
+    Vector3 supplyWalkSample;
+    float supplyWalkProgressAt;
+    bool preferOpenSupplyRoute;
     private NavMover mover;                      // 이동 담당 (없으면 Awake에서 붙인다)
+    bool previewRackRoute;
+    float previewRouteSpeed;
+    bool previewPlacingDoor;
+    Vector3 previewCarryLocalPosition, previewPlaceStart, previewPlaceEnd;
+    Quaternion previewCarryLocalRotation, previewPlaceStartRotation, previewPlaceEndRotation;
+
+    internal void UsePreviewRack(SupplyManager source)
+    {
+        manager = source;
+        previewRackRoute = true;
+    }
 
     // 애니메이터 파라미터 캐시 (Worker와 동일)
     private int speedHash, motionSpeedHash, groundedHash;
@@ -186,11 +202,13 @@ public class SupplyWorker : MonoBehaviour
         // NavMover.Start가 에이전트를 준비하므로 Start보다 먼저 붙여 둔다(씬에 미리 붙여 둔 값이 있으면 그대로 사용)
         mover = GetComponent<NavMover>();
         if (mover == null) mover = gameObject.AddComponent<NavMover>();
+        if (previewRackRoute) mover.useNavMesh = false;
     }
 
     private void Start()
     {
         upgrade = UpgradeManager.Instance;
+        inboundFleet = FindFirstObjectByType<FactoryForkliftTransport>();
         if (manager == null) manager = SupplyManager.Instance;
         SetupAnimator();
         BuildCarryVisual();
@@ -199,6 +217,7 @@ public class SupplyWorker : MonoBehaviour
 
     private void OnDisable()
     {
+        RestorePreviewCarryPose();
         // 해제 경로 ③: 비활성화 — 예약을 쥔 채 사라지면 그 파일은 영원히 아무도 채우지 않는다.
         ReleaseReservation();
         carrying = 0;
@@ -215,6 +234,7 @@ public class SupplyWorker : MonoBehaviour
 
     private void Update()
     {
+        previewRouteSpeed = 0f;
         // 이동 파라미터는 이 컴포넌트가 원본 — 업그레이드로 속도가 바뀌어도 즉시 반영
         mover.Speed = EffectiveMoveSpeed;
         mover.arriveRadius = arriveRadius;
@@ -264,7 +284,13 @@ public class SupplyWorker : MonoBehaviour
                 if (!CheckTargetAlive()) break;
                 stateTimer += Time.deltaTime;
                 if (stateTimer < loadDuration) break;
-                carrying = EffectiveCarry;
+                if (prototypeMode && inboundFleet == null && Time.time >= nextInboundFleetSearch)
+                {
+                    inboundFleet = FindFirstObjectByType<FactoryForkliftTransport>();
+                    nextInboundFleetSearch = Time.time + 2f;
+                }
+                if (prototypeMode && inboundFleet != null && !inboundFleet.TryTakeSupplyLoad()) break;
+                carrying = previewRackRoute ? 1 : EffectiveCarry;
                 carryingType = target.stack.partType;
                 if (carryVisual != null) carryVisual.SetActive(true);
                 SetState(SupplyState.ToStack);
@@ -272,13 +298,51 @@ public class SupplyWorker : MonoBehaviour
 
             case SupplyState.ToStack:
                 if (!CheckTargetAlive()) break;
-                if (MoveToward(manager.GetApproachPoint(target.stack))) SetState(SupplyState.Unloading);
+                if (previewRackRoute)
+                {
+                    if (target.stack.TryGetRackDelivery(out var dock, out _) && MoveToward(dock))
+                        SetState(SupplyState.Unloading);
+                    break;
+                }
+                if (approachStack != target.stack)
+                {
+                    approachStack = target.stack;
+                    nextApproachRetry = 0;
+                    hasReachableApproach = false;
+                    supplyWalkSample = transform.position;
+                    supplyWalkProgressAt = Time.time;
+                    preferOpenSupplyRoute = false;
+                }
+                if (Time.time >= nextApproachRetry)
+                {
+                    nextApproachRetry = Time.time + 1f;
+                    if (FirstProductionLoop.Current?.IsScenario == true)
+                    {
+                        if ((transform.position - supplyWalkSample).sqrMagnitude > .0324f)
+                        {
+                            supplyWalkSample = transform.position;
+                            supplyWalkProgressAt = Time.time;
+                        }
+                        preferOpenSupplyRoute |= Time.time - supplyWalkProgressAt >= 6f;
+                    }
+                    hasReachableApproach = manager.TryGetReachableApproach(target.stack, transform.position,
+                        out reachableApproach, preferOpenSupplyRoute);
+                }
+                if (!hasReachableApproach) { mover.Stop(); break; }
+                if (MoveToward(reachableApproach)) SetState(SupplyState.Unloading);
                 break;
 
             case SupplyState.Unloading:
                 if (!CheckTargetAlive()) break;
-                FaceTowards(target.stack.transform.position);
+                FaceTowards(previewRackRoute && target.stack.TryGetRackDelivery(out _, out var load)
+                    ? load : target.stack.transform.position);
                 stateTimer += Time.deltaTime;
+                if (previewPlacingDoor)
+                {
+                    float blend = Mathf.SmoothStep(0f, 1f, stateTimer / Mathf.Max(.01f, unloadDuration));
+                    carryAnchor.SetPositionAndRotation(Vector3.Lerp(previewPlaceStart, previewPlaceEnd, blend),
+                        Quaternion.Slerp(previewPlaceStartRotation, previewPlaceEndRotation, blend));
+                }
                 if (stateTimer < unloadDuration) break;
                 Unload();
                 break;
@@ -372,6 +436,8 @@ public class SupplyWorker : MonoBehaviour
 
     private void SetState(SupplyState next)
     {
+        RestorePreviewCarryPose();
+        if (previewRackRoute && next == SupplyState.Unloading) BeginPreviewPlacement();
         if (verboseLog && next != currentState)
         {
             string extra = hasReservation && target.stack != null
@@ -381,6 +447,29 @@ public class SupplyWorker : MonoBehaviour
         }
         currentState = next;
         stateTimer = 0f;
+    }
+
+    void BeginPreviewPlacement()
+    {
+        if (!carryAnchor || !carryVisual || carryVisual.transform.childCount == 0 ||
+            !target.stack.TryGetRackDelivery(out _, out var loadingRoot)) return;
+        var door = carryVisual.transform.GetChild(0);
+        var localDoorRotation = Quaternion.Inverse(carryAnchor.rotation) * door.rotation;
+        var localDoorPosition = carryAnchor.InverseTransformPoint(door.position);
+        previewCarryLocalPosition = carryAnchor.localPosition;
+        previewCarryLocalRotation = carryAnchor.localRotation;
+        previewPlaceStart = carryAnchor.position;
+        previewPlaceStartRotation = carryAnchor.rotation;
+        previewPlaceEndRotation = target.stack.ReadyRotation * Quaternion.Inverse(localDoorRotation);
+        previewPlaceEnd = loadingRoot - previewPlaceEndRotation * Vector3.Scale(localDoorPosition, carryAnchor.lossyScale);
+        previewPlacingDoor = true;
+    }
+
+    void RestorePreviewCarryPose()
+    {
+        if (!previewPlacingDoor) return;
+        previewPlacingDoor = false;
+        if (carryAnchor) carryAnchor.SetLocalPositionAndRotation(previewCarryLocalPosition, previewCarryLocalRotation);
     }
 
     /// <summary>
@@ -500,7 +589,7 @@ public class SupplyWorker : MonoBehaviour
         }
         if (animator == null) return;
 
-        float speed = mover.CurrentSpeed;
+        float speed = previewRackRoute ? previewRouteSpeed : mover.CurrentSpeed;
 
         if (hasSpeedParam) animator.SetFloat(speedHash, speed * animSpeedScale);
         if (hasMotionSpeedParam) animator.SetFloat(motionSpeedHash, 1f); // 0이면 애니메이션이 멈춘다
@@ -508,7 +597,23 @@ public class SupplyWorker : MonoBehaviour
     }
 
     /// <summary>목표로 이동한다(NavMesh 길찾기·차량 예측 회피 포함, NavMover 참조). 도착했으면 true.</summary>
-    private bool MoveToward(Vector3 target) => mover.MoveTo(target);
+    PartStack approachStack;
+    Vector3 reachableApproach;
+    float nextApproachRetry;
+    bool hasReachableApproach;
+
+    private bool MoveToward(Vector3 target)
+    {
+        if (!previewRackRoute) return mover.MoveTo(target);
+
+        // The workbench has no baked navigation; the dock and depot share one clear floor lane.
+        var position = transform.position;
+        var next = Vector3.MoveTowards(position, target, EffectiveMoveSpeed * Time.deltaTime);
+        FaceTowards(target);
+        transform.position = next;
+        previewRouteSpeed = Time.deltaTime > 0f ? Vector3.Distance(position, next) / Time.deltaTime : 0f;
+        return next == target;
+    }
 
     /// <summary>수평면에서 지정 지점을 바라보도록 turnSpeed로 회전한다.</summary>
     private void FaceTowards(Vector3 worldPoint) => mover.FaceTowards(worldPoint);

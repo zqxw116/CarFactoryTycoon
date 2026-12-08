@@ -4,6 +4,9 @@ using UnityEngine;
 public sealed class PrototypeAssemblyEffects : MonoBehaviour
 {
     public AssemblyPart WorkingPart;
+    public Vector3? WorkContact { get; set; }
+    public bool AimWristAtWorkContact { get; set; }
+    public bool AlignHammerShaft { get; set; }
     public int PulseCount { get; private set; }
     bool robot, configured;
     Animator animator;
@@ -69,22 +72,59 @@ public sealed class PrototypeAssemblyEffects : MonoBehaviour
     {
         pulse=Mathf.MoveTowards(pulse,0,Time.deltaTime*5);
         if(tool!=null)tool.localRotation=rest;
+        if(hammerRunning && AlignHammerShaft && WorkContact is Vector3 strike && hammerHead!=null)
+        {
+            // The visible hammer keeps its calibrated grip as the animated hand turns toward the edge.
+            var hand=animator.GetBoneTransform(HumanBodyBones.RightHand);
+            var shaft=hammerHead.transform.position-hand.position;
+            var desired=strike-hand.position;
+            if(shaft.sqrMagnitude>.0001f && desired.sqrMagnitude>.0001f)
+            {
+                var correction=Quaternion.FromToRotation(shaft,desired);
+                float turnLimit=WorkingPart!=null && WorkingPart.myGroup==PartGroup.Wheel ? 140f : 95f;
+                hand.rotation=Quaternion.RotateTowards(Quaternion.identity,correction,turnLimit*SwingAim(animator))*hand.rotation;
+            }
+        }
         if(hammerRunning && WorkingPart==null)EndHammerSwing();
     }
     public void ApplyHandIK(Animator actor)
     {
         if(robot || (WorkingPart==null && pulse<=0))return;
-        Vector3 point=WorkingPart!=null?WorkingPart.AttachmentWorldPosition:lastPoint;
-        if(WorkingPart!=null){var r=WorkingPart.GetComponentInChildren<Renderer>();if(r!=null)point=r.bounds.ClosestPoint(actor.transform.position+Vector3.up*1.2f);}
+        Vector3 point=WorkContact ?? (WorkingPart!=null?WorkingPart.AttachmentWorldPosition:lastPoint);
         if(!hammerRunning)return;
         var hand=actor.GetBoneTransform(HumanBodyBones.RightHand);
-        Vector3 gripToHead=hammerHead!=null&&hand!=null?hammerHead.transform.position-hand.position:Vector3.zero;
-        actor.SetIKPositionWeight(AvatarIKGoal.RightHand,.75f);
-        actor.SetIKRotationWeight(AvatarIKGoal.RightHand,0);
+        if (hammerHead==null || hand==null) return;
+        var gripToHead=hammerHead.transform.position-hand.position;
+        float aim=SwingAim(actor);
+        var toContact=point-hand.position;
+        if(AlignHammerShaft)
+        {
+            var wrist=point-toContact.normalized*gripToHead.magnitude;
+            actor.SetIKPositionWeight(AvatarIKGoal.RightHand,aim);
+            actor.SetIKRotationWeight(AvatarIKGoal.RightHand,0f);
+            actor.SetIKPosition(AvatarIKGoal.RightHand,WorkerHammerAnimation.Aim(actor,
+                HumanBodyBones.RightUpperArm,HumanBodyBones.RightLowerArm,HumanBodyBones.RightHand,wrist,.6f));
+            return;
+        }
+        var wristCorrection=AimWristAtWorkContact?Quaternion.RotateTowards(Quaternion.identity,
+            Quaternion.FromToRotation(gripToHead,toContact),65f):Quaternion.identity;
+        var desiredGrip=point-wristCorrection*gripToHead;
+        actor.SetIKPositionWeight(AvatarIKGoal.RightHand,aim);
+        actor.SetIKRotationWeight(AvatarIKGoal.RightHand,AimWristAtWorkContact?aim:0f);
+        if(AimWristAtWorkContact)actor.SetIKRotation(AvatarIKGoal.RightHand,wristCorrection*actor.GetIKRotation(AvatarIKGoal.RightHand));
         actor.SetIKPosition(AvatarIKGoal.RightHand,WorkerHammerAnimation.Aim(actor,
-            HumanBodyBones.RightUpperArm,HumanBodyBones.RightLowerArm,HumanBodyBones.RightHand,point-gripToHead,.35f));
+            HumanBodyBones.RightUpperArm,HumanBodyBones.RightLowerArm,HumanBodyBones.RightHand,desiredGrip,.6f));
+    }
+
+    static float SwingAim(Animator actor)
+    {
+        int layer=actor.GetLayerIndex("Hammer");
+        float motion=layer>=0?actor.GetCurrentAnimatorStateInfo(layer).normalizedTime:0f;
+        return Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.22f,.77f,motion));
     }
 
     void OnDisable(){hammerRunning=false;WorkerHammerAnimation.Stop(animator);}
     void OnDestroy(){if(material!=null)Destroy(material);if(particlesMaterial!=null)Destroy(particlesMaterial);}
 }
+
+
