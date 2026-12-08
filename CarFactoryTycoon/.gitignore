@@ -49,3 +49,10 @@ MemoryCaptures/
 !Assets/@Resource/Models/Factory/Factory_V29_Art/*.fbx.meta
 !Assets/@Resource/Models/Factory/Factory_V29_Art/Materials/*.mat.meta
 !Assets/@Resource/Models/Factory/Factory_V29_Art/Textures/*.png.meta
+
+# 로컬 검증 캡처·복구·백업 씬 (커밋하지 않음)
+Assets/Screenshots/
+Assets/_Recovery/
+Assets/Scenes/CarCompareTemp.unity
+Assets/Scenes/CarFactory_Pre*.unity
+Assets/Scenes/CarFactory_DirtySnapshot_*.unity
