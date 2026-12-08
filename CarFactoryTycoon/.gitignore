@@ -43,7 +43,9 @@ MemoryCaptures/
 
 # 로컬 검증 캡처·복구·백업 씬 (커밋하지 않음)
 Assets/Screenshots/
+Assets/Screenshots.meta
 Assets/_Recovery/
-Assets/Scenes/CarCompareTemp.unity
-Assets/Scenes/CarFactory_Pre*.unity
-Assets/Scenes/CarFactory_DirtySnapshot_*.unity
+Assets/_Recovery.meta
+Assets/Scenes/CarCompareTemp.unity*
+Assets/Scenes/CarFactory_Pre*.unity*
+Assets/Scenes/CarFactory_DirtySnapshot_*.unity*
