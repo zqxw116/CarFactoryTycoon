@@ -1,4 +1,4 @@
-﻿// Copyright Elliot Bentine, 2018-
+// Copyright Elliot Bentine, 2018-
 #if UNITY_EDITOR
 using UnityEditor;
 
@@ -20,7 +20,7 @@ namespace ProPixelizer
         {
             if (didDomainReload)
             {
-                ProPixelizerVerification.ReimportShaders();
+                ProPixelizerVerification.ScheduleStartupRepair();
             }
         }
         #endif

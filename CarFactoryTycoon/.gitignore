@@ -43,3 +43,9 @@ MemoryCaptures/
 
 # User preference: ignore newly generated Unity metadata
 *.meta
+
+# Stable GUIDs for the production-scene Blender environment.
+!Assets/@Scripts/Comm/Manager/FactoryInteriorArt.cs.meta
+!Assets/@Resource/Models/Factory/Factory_V29_Art/*.fbx.meta
+!Assets/@Resource/Models/Factory/Factory_V29_Art/Materials/*.mat.meta
+!Assets/@Resource/Models/Factory/Factory_V29_Art/Textures/*.png.meta

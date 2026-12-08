@@ -1,4 +1,4 @@
-﻿// Copyright Elliot Bentine, 2018-
+// Copyright Elliot Bentine, 2018-
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
@@ -20,9 +20,32 @@ namespace ProPixelizer
         static ProPixelizerVerification()
         {
 #if UNITY_EDITOR
-            EditorApplication.delayCall += ReimportShaders;
+            ScheduleStartupRepair();
 #endif
         }
+
+#if UNITY_EDITOR
+        const string StartupRepairKey = "ProPixelizer.OrderedShaderRepair";
+
+        internal static void ScheduleStartupRepair()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(StartupRepairKey, false))
+                return;
+
+            EditorApplication.delayCall -= RunStartupRepair;
+            EditorApplication.delayCall += RunStartupRepair;
+        }
+
+        static void RunStartupRepair()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(StartupRepairKey, false))
+                return;
+
+            // Keep the ordered UsePass repair out of Play and run at most once per Editor session.
+            SessionState.SetBool(StartupRepairKey, true);
+            ReimportShaders();
+        }
+#endif
 
         /// <summary>
         /// Forces ProPixelizer shaders to be imported in the correct order.
