@@ -1,0 +1,401 @@
+fileFormatVersion: 2
+guid: 628208e9abb228343b12913d197c547f
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dark_Brown
+    second: {fileID: 2100000, guid: e5f67e71de07c9e4685a9d3dd57ff2ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dynamometer _ Scrolling packed tread
+    second: {fileID: 2100000, guid: 0a9efe9f04464d146aa239f92e513b10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dynamometer___Scrolling_packed_tread
+    second: {fileID: 2100000, guid: 0a9efe9f04464d146aa239f92e513b10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Industrial_Blue
+    second: {fileID: 2100000, guid: f460e1cc565ff384fac55337eb4cd340, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeakBooth_Brushed_Stainless
+    second: {fileID: 2100000, guid: 85dfba3bb38191f4da2f4228858ad3fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeakBooth_Observation_Glass
+    second: {fileID: 2100000, guid: 16b9fcbf4c037f24dbb2c0afa69ef0d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Machine_Sage
+    second: {fileID: 2100000, guid: 68fd67c123573464a8a1ab240901f64d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mesh_Dark
+    second: {fileID: 2100000, guid: d278d1015e29bfc42b2ef45e2ac65d1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mesh_Dark.001
+    second: {fileID: 2100000, guid: 55187d83c43e4ea4b8348f40ca72f5bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Monitor
+    second: {fileID: 2100000, guid: 0b17107d5e174bf4091b0cfe073f7d72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ochre
+    second: {fileID: 2100000, guid: 5bbda4e3f680e6540aa1dd941c5f0901, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pipe
+    second: {fileID: 2100000, guid: b2f61441711ef1e45aa5e6f7dba2f269, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rubber
+    second: {fileID: 2100000, guid: cb96c3bea500c8b4d8be208d41e7814a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Safety_Yellow
+    second: {fileID: 2100000, guid: d9adbf6e24dab3c4fb2769699b1d3638, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel_Blue
+    second: {fileID: 2100000, guid: 6562bed574dc1a04dac9cba93b816ccd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel_Light
+    second: {fileID: 2100000, guid: 61aaffb565224e342b5b51603ac84d36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity fuel _ FuelGreen
+    second: {fileID: 2100000, guid: 33fb7677034704f43afab18e446390cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity fuel _ InspectionLens
+    second: {fileID: 2100000, guid: 6c02c473d17badc4e97e0412d692dcc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity fuel _ SafetyYellow
+    second: {fileID: 2100000, guid: 15a574d95b914df4f9a407303d76436d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity fuel _ SupplyDark
+    second: {fileID: 2100000, guid: a287de1ad3d6aea42997019a9b93918a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity fuel _ SupplySteel
+    second: {fileID: 2100000, guid: 37eb1f50afa34bf4c82c5af345487009, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity_fuel___FuelGreen
+    second: {fileID: 2100000, guid: 33fb7677034704f43afab18e446390cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity_fuel___InspectionLens
+    second: {fileID: 2100000, guid: 6c02c473d17badc4e97e0412d692dcc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity_fuel___SafetyYellow
+    second: {fileID: 2100000, guid: 15a574d95b914df4f9a407303d76436d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity_fuel___SupplyDark
+    second: {fileID: 2100000, guid: a287de1ad3d6aea42997019a9b93918a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Unity_fuel___SupplySteel
+    second: {fileID: 2100000, guid: 37eb1f50afa34bf4c82c5af345487009, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V32 _ Printed factory sign and ID atlas
+    second: {fileID: 2100000, guid: c3867a61728c5b647829f602db5fea41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V32___Printed_factory_sign_and_ID_atlas
+    second: {fileID: 2100000, guid: c3867a61728c5b647829f602db5fea41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Belt, elastomer and roller coating
+    second: {fileID: 2100000, guid: 9c23a282f010f5c43b1e561ad47292c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Hardened guide and roller ends
+    second: {fileID: 2100000, guid: e4bc0b4255a0e4f498e444c952d46692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Machined plate with dark green status
+    second: {fileID: 2100000, guid: c8da9418a6619564280a726d6f192ff0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Belt__elastomer_and_roller_coating
+    second: {fileID: 2100000, guid: 9c23a282f010f5c43b1e561ad47292c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Hardened_guide_and_roller_ends
+    second: {fileID: 2100000, guid: e4bc0b4255a0e4f498e444c952d46692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Machined_plate_with_dark_green_status
+    second: {fileID: 2100000, guid: c8da9418a6619564280a726d6f192ff0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ anti-slip carriage pad
+    second: {fileID: 2100000, guid: 17ae207f754f3d04aa40777e4138854a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ service yellow satin enamel
+    second: {fileID: 2100000, guid: 3354cf5d3ab6ba4439e75a567283ec77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ shafts and polished rail steel
+    second: {fileID: 2100000, guid: 6894d6e45a9aee6429751704dae3f19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___anti-slip_carriage_pad
+    second: {fileID: 2100000, guid: 17ae207f754f3d04aa40777e4138854a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___service_yellow_satin_enamel
+    second: {fileID: 2100000, guid: 3354cf5d3ab6ba4439e75a567283ec77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___shafts_and_polished_rail_steel
+    second: {fileID: 2100000, guid: 6894d6e45a9aee6429751704dae3f19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_Cream
+    second: {fileID: 2100000, guid: 6594f2df5a1792a4caaf34ec2b73bc3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Amber carriage enamel
+    second: {fileID: 2100000, guid: 52a07ab1efc11b44592d223578270d26, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Amber carriage enamel.001
+    second: {fileID: 2100000, guid: 18013cc8a55bd994abf8d153799d96e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Chassis head contact pads
+    second: {fileID: 2100000, guid: e45117bbdce1b094987a7966b9815260, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Chassis head contact pads.001
+    second: {fileID: 2100000, guid: 6f5bf9541ae5dee40bae7f47123db3d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Machined guide steel
+    second: {fileID: 2100000, guid: f02c7c1070b27034290cefa929cd24d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Machined guide steel.001
+    second: {fileID: 2100000, guid: 39bf3e824faa541458e854658ef7ffc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Slate structural paint
+    second: {fileID: 2100000, guid: 14aff68ba374e2348b726a8e7ccba6a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Slate structural paint.001
+    second: {fileID: 2100000, guid: 4fe65331d29d3a047a09a1e8780919be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Amber_carriage_enamel
+    second: {fileID: 2100000, guid: 52a07ab1efc11b44592d223578270d26, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Amber_carriage_enamel.001
+    second: {fileID: 2100000, guid: 18013cc8a55bd994abf8d153799d96e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Chassis_head_contact_pads
+    second: {fileID: 2100000, guid: e45117bbdce1b094987a7966b9815260, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Chassis_head_contact_pads.001
+    second: {fileID: 2100000, guid: 6f5bf9541ae5dee40bae7f47123db3d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Machined_guide_steel
+    second: {fileID: 2100000, guid: f02c7c1070b27034290cefa929cd24d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Machined_guide_steel.001
+    second: {fileID: 2100000, guid: 39bf3e824faa541458e854658ef7ffc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Slate_structural_paint
+    second: {fileID: 2100000, guid: 14aff68ba374e2348b726a8e7ccba6a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Slate_structural_paint.001
+    second: {fileID: 2100000, guid: 4fe65331d29d3a047a09a1e8780919be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: White_Label
+    second: {fileID: 2100000, guid: feb982f14b77a5241bedbc960e96e225, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

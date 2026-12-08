@@ -1,0 +1,356 @@
+fileFormatVersion: 2
+guid: 61d60302f82c59b4aa6006e5142e4fd4
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly _ dark lower running rails
+    second: {fileID: 2100000, guid: 8ef6836b786790345a646a23d52f4c09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly _ quiet grey steel with UV markings
+    second: {fileID: 2100000, guid: 67e3dd07b22b9d846a742b43293d8828, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly saddle _ Bonded rectangle contact surface
+    second: {fileID: 2100000, guid: bb0815ccdc6863c4288d4841fe1b6248, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly saddle _ Graphite cast-steel body
+    second: {fileID: 2100000, guid: cf51805845fb5fd4681030e48430ba86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly saddle _ Machined steel perimeter
+    second: {fileID: 2100000, guid: 66513e9da5570ec4a81adfac9f990dc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly___dark_lower_running_rails
+    second: {fileID: 2100000, guid: 8ef6836b786790345a646a23d52f4c09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly___quiet_grey_steel_with_UV_markings
+    second: {fileID: 2100000, guid: 67e3dd07b22b9d846a742b43293d8828, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly_saddle___Bonded_rectangle_contact_surface
+    second: {fileID: 2100000, guid: bb0815ccdc6863c4288d4841fe1b6248, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly_saddle___Graphite_cast-steel_body
+    second: {fileID: 2100000, guid: cf51805845fb5fd4681030e48430ba86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dolly_saddle___Machined_steel_perimeter
+    second: {fileID: 2100000, guid: 66513e9da5570ec4a81adfac9f990dc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Photo_Concrete_PolyHaven
+    second: {fileID: 2100000, guid: 88eadfee2b09b414a90637fcaa0b05d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Satin blue-black mechanical frame
+    second: {fileID: 2100000, guid: 87c52a6519014dc40837aaf687675890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Zinc fork pads and tubular stock
+    second: {fileID: 2100000, guid: 7bba98043ef96fb4f803cc31af66e7b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Satin_blue-black_mechanical_frame
+    second: {fileID: 2100000, guid: 87c52a6519014dc40837aaf687675890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Zinc_fork_pads_and_tubular_stock
+    second: {fileID: 2100000, guid: 7bba98043ef96fb4f803cc31af66e7b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Belt, elastomer and roller coating
+    second: {fileID: 2100000, guid: 9c23a282f010f5c43b1e561ad47292c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Hardened guide and roller ends
+    second: {fileID: 2100000, guid: e4bc0b4255a0e4f498e444c952d46692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Machined plate with dark green status
+    second: {fileID: 2100000, guid: c8da9418a6619564280a726d6f192ff0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Warm safety enamel on forks and pit
+    second: {fileID: 2100000, guid: a1a18840a2273c14a9f720af0d70a8f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Belt__elastomer_and_roller_coating
+    second: {fileID: 2100000, guid: 9c23a282f010f5c43b1e561ad47292c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Hardened_guide_and_roller_ends
+    second: {fileID: 2100000, guid: e4bc0b4255a0e4f498e444c952d46692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Machined_plate_with_dark_green_status
+    second: {fileID: 2100000, guid: c8da9418a6619564280a726d6f192ff0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Warm_safety_enamel_on_forks_and_pit
+    second: {fileID: 2100000, guid: a1a18840a2273c14a9f720af0d70a8f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ anti-slip carriage pad
+    second: {fileID: 2100000, guid: 17ae207f754f3d04aa40777e4138854a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ equipment grey textured powder
+    second: {fileID: 2100000, guid: 73c6aab442a426948a168c97d44bab7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ service yellow satin enamel
+    second: {fileID: 2100000, guid: 3354cf5d3ab6ba4439e75a567283ec77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ shafts and polished rail steel
+    second: {fileID: 2100000, guid: 6894d6e45a9aee6429751704dae3f19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___anti-slip_carriage_pad
+    second: {fileID: 2100000, guid: 17ae207f754f3d04aa40777e4138854a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___equipment_grey_textured_powder
+    second: {fileID: 2100000, guid: 73c6aab442a426948a168c97d44bab7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___service_yellow_satin_enamel
+    second: {fileID: 2100000, guid: 3354cf5d3ab6ba4439e75a567283ec77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___shafts_and_polished_rail_steel
+    second: {fileID: 2100000, guid: 6894d6e45a9aee6429751704dae3f19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43 _ Black vestibule recess, coarse charcoal
+    second: {fileID: 2100000, guid: b90b13a4070910d4d970ed96f32132ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43___Black_vestibule_recess__coarse_charcoal
+    second: {fileID: 2100000, guid: b90b13a4070910d4d970ed96f32132ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44 _ Dark blue powder coat on powered picker frame
+    second: {fileID: 2100000, guid: 12fdc898e4bf7eb4dbcc449f1b07e32b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44 _ Matte shadow lining
+    second: {fileID: 2100000, guid: b3cf5cb96f895ed4bb9f2b7f37d88596, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44 _ Neutral grey formed deck track
+    second: {fileID: 2100000, guid: 511dc7da5bf70f943b421560c0e77ff7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44 _ Warm safety enamel identification
+    second: {fileID: 2100000, guid: 894cb4968a26d4243bfb70d27502f4d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44 _ Zinc-turned powered rollers
+    second: {fileID: 2100000, guid: d2eeff06efe9b25479089d9e700cb32e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44___Dark_blue_powder_coat_on_powered_picker_frame
+    second: {fileID: 2100000, guid: 12fdc898e4bf7eb4dbcc449f1b07e32b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44___Matte_shadow_lining
+    second: {fileID: 2100000, guid: b3cf5cb96f895ed4bb9f2b7f37d88596, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44___Neutral_grey_formed_deck_track
+    second: {fileID: 2100000, guid: 511dc7da5bf70f943b421560c0e77ff7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44___Warm_safety_enamel_identification
+    second: {fileID: 2100000, guid: 894cb4968a26d4243bfb70d27502f4d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V44___Zinc-turned_powered_rollers
+    second: {fileID: 2100000, guid: d2eeff06efe9b25479089d9e700cb32e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Amber carriage enamel.001
+    second: {fileID: 2100000, guid: 18013cc8a55bd994abf8d153799d96e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Machined guide steel.001
+    second: {fileID: 2100000, guid: 39bf3e824faa541458e854658ef7ffc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel test _ Slate structural paint.001
+    second: {fileID: 2100000, guid: 4fe65331d29d3a047a09a1e8780919be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Amber_carriage_enamel.001
+    second: {fileID: 2100000, guid: 18013cc8a55bd994abf8d153799d96e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Machined_guide_steel.001
+    second: {fileID: 2100000, guid: 39bf3e824faa541458e854658ef7ffc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel_test___Slate_structural_paint.001
+    second: {fileID: 2100000, guid: 4fe65331d29d3a047a09a1e8780919be, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

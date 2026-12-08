@@ -1,0 +1,251 @@
+fileFormatVersion: 2
+guid: 3457fb71b7a36c84d9529492f4b6d426
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Desaturated blue guide housings
+    second: {fileID: 2100000, guid: 0311f3bb67d6d4348af978b610f9e1c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Industrial ochre carriage steel
+    second: {fileID: 2100000, guid: e00775f4f02c7ea438bdeab0a8209c84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Mechanical walk deck and painted checker tread
+    second: {fileID: 2100000, guid: 5a94bb5b788b0274bba121e05be816ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Satin blue-black mechanical frame
+    second: {fileID: 2100000, guid: 87c52a6519014dc40837aaf687675890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Zinc fork pads and tubular stock
+    second: {fileID: 2100000, guid: 7bba98043ef96fb4f803cc31af66e7b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Desaturated_blue_guide_housings
+    second: {fileID: 2100000, guid: 0311f3bb67d6d4348af978b610f9e1c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Industrial_ochre_carriage_steel
+    second: {fileID: 2100000, guid: e00775f4f02c7ea438bdeab0a8209c84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Mechanical_walk_deck_and_painted_checker_tread
+    second: {fileID: 2100000, guid: 5a94bb5b788b0274bba121e05be816ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Satin_blue-black_mechanical_frame
+    second: {fileID: 2100000, guid: 87c52a6519014dc40837aaf687675890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Zinc_fork_pads_and_tubular_stock
+    second: {fileID: 2100000, guid: 7bba98043ef96fb4f803cc31af66e7b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Belt, elastomer and roller coating
+    second: {fileID: 2100000, guid: 9c23a282f010f5c43b1e561ad47292c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Hardened guide and roller ends
+    second: {fileID: 2100000, guid: e4bc0b4255a0e4f498e444c952d46692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Satin lift chassis
+    second: {fileID: 2100000, guid: dc373094d7d647a41801a5e4ea3aaf20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Slate blue cover and bearing housings
+    second: {fileID: 2100000, guid: aee1cba5e1f825d4f92cf0c696f1eaf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41 _ Warm safety enamel on forks and pit
+    second: {fileID: 2100000, guid: a1a18840a2273c14a9f720af0d70a8f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Belt__elastomer_and_roller_coating
+    second: {fileID: 2100000, guid: 9c23a282f010f5c43b1e561ad47292c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Hardened_guide_and_roller_ends
+    second: {fileID: 2100000, guid: e4bc0b4255a0e4f498e444c952d46692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Satin_lift_chassis
+    second: {fileID: 2100000, guid: dc373094d7d647a41801a5e4ea3aaf20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Slate_blue_cover_and_bearing_housings
+    second: {fileID: 2100000, guid: aee1cba5e1f825d4f92cf0c696f1eaf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V41___Warm_safety_enamel_on_forks_and_pit
+    second: {fileID: 2100000, guid: a1a18840a2273c14a9f720af0d70a8f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42 _ shafts and polished rail steel
+    second: {fileID: 2100000, guid: 6894d6e45a9aee6429751704dae3f19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V42___shafts_and_polished_rail_steel
+    second: {fileID: 2100000, guid: 6894d6e45a9aee6429751704dae3f19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43 _ Serrated galvanized grating, cutout
+    second: {fileID: 2100000, guid: 087365708deb072468d08af8394f18bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43 _ Smooth galvanized structural steel
+    second: {fileID: 2100000, guid: c00552e5f76230a418e6de21cbba6c5f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43 _ Zinc pressed checker plate catch deck
+    second: {fileID: 2100000, guid: 74fedb9c3e61bd549b16e5ee64850720, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43___Serrated_galvanized_grating__cutout
+    second: {fileID: 2100000, guid: 087365708deb072468d08af8394f18bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43___Smooth_galvanized_structural_steel
+    second: {fileID: 2100000, guid: c00552e5f76230a418e6de21cbba6c5f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V43___Zinc_pressed_checker_plate_catch_deck
+    second: {fileID: 2100000, guid: 74fedb9c3e61bd549b16e5ee64850720, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,651 @@
+fileFormatVersion: 2
+guid: f899cc01e5aa679428c7e4c6b60945d8
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete
+    second: {fileID: 2100000, guid: e946de518952a6f49a7f0e5a039368f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dark_Brown
+    second: {fileID: 2100000, guid: e5f67e71de07c9e4685a9d3dd57ff2ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dispatch annex silver cladding
+    second: {fileID: 2100000, guid: 8ce802fe723ab1a449ccd5b7767ae68e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dispatch markings navy blue
+    second: {fileID: 2100000, guid: edd3ee02c08de4544a8bb2f4dd08ebba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dispatch_annex_silver_cladding
+    second: {fileID: 2100000, guid: 8ce802fe723ab1a449ccd5b7767ae68e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dispatch_markings_navy_blue
+    second: {fileID: 2100000, guid: edd3ee02c08de4544a8bb2f4dd08ebba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EPDM seals.001
+    second: {fileID: 2100000, guid: 8f13cbfcebe4dac4daaa76de85f1afb1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EPDM_seals.001
+    second: {fileID: 2100000, guid: 8f13cbfcebe4dac4daaa76de85f1afb1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fine galvanized wire _ binary opacity
+    second: {fileID: 2100000, guid: 3d2aef83a5c068749ab36df52f0cff82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fine_galvanized_wire___binary_opacity
+    second: {fileID: 2100000, guid: 3d2aef83a5c068749ab36df52f0cff82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fire_Red
+    second: {fileID: 2100000, guid: c7fed6fe88f2f6243a511fcb21a5128c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor paint _ Crosswalk ivory
+    second: {fileID: 2100000, guid: 8f6821a32a4af6048972d08bd4ba7b09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor paint _ Pedestrian green
+    second: {fileID: 2100000, guid: bf642225f0a7e3144812e844578812d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor paint _ Safety yellow
+    second: {fileID: 2100000, guid: 0c7731568586ba746b696f5847054be1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor_paint___Crosswalk_ivory
+    second: {fileID: 2100000, guid: 8f6821a32a4af6048972d08bd4ba7b09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor_paint___Pedestrian_green
+    second: {fileID: 2100000, guid: bf642225f0a7e3144812e844578812d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor_paint___Safety_yellow
+    second: {fileID: 2100000, guid: 0c7731568586ba746b696f5847054be1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Galvanized yard fixtures
+    second: {fileID: 2100000, guid: d496d928a5a9a014c93630ce57955cec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Galvanized_yard_fixtures
+    second: {fileID: 2100000, guid: d496d928a5a9a014c93630ce57955cec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Graphite leather.001
+    second: {fileID: 2100000, guid: 32b36bd43f104bd4192def572e122d76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Graphite_leather.001
+    second: {fileID: 2100000, guid: 32b36bd43f104bd4192def572e122d76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Machine_Sage
+    second: {fileID: 2100000, guid: 68fd67c123573464a8a1ab240901f64d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Machine_Sage.001
+    second: {fileID: 2100000, guid: a3ce72cb8526a56469b5c89f492a81be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mesh_Dark
+    second: {fileID: 2100000, guid: d278d1015e29bfc42b2ef45e2ac65d1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mineral silver metallic.001
+    second: {fileID: 2100000, guid: b571483f3b15f614aa3255e7fdcdd43d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mineral_silver_metallic.001
+    second: {fileID: 2100000, guid: b571483f3b15f614aa3255e7fdcdd43d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Monitor
+    second: {fileID: 2100000, guid: 0b17107d5e174bf4091b0cfe073f7d72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Neutral automotive glass.001
+    second: {fileID: 2100000, guid: 0decaba2074d1dd4c86969ca3b4dbe27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Neutral_automotive_glass.001
+    second: {fileID: 2100000, guid: 0decaba2074d1dd4c86969ca3b4dbe27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North Site _ Compacted gray aggregate
+    second: {fileID: 2100000, guid: 2edd1f83a3acdd44286dce4422bf7370, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North Site _ Mown muted verge
+    second: {fileID: 2100000, guid: a4bd78c8a22cd364b98285625c5ab003, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North Site _ Rubber wheel stop
+    second: {fileID: 2100000, guid: 3a0cb72d6e5992d4083e8fb34151f808, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North Site _ Utility concrete
+    second: {fileID: 2100000, guid: 0db83b7090075614fbae77bc3e32f639, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North_Site___Compacted_gray_aggregate
+    second: {fileID: 2100000, guid: 2edd1f83a3acdd44286dce4422bf7370, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North_Site___Mown_muted_verge
+    second: {fileID: 2100000, guid: a4bd78c8a22cd364b98285625c5ab003, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North_Site___Rubber_wheel_stop
+    second: {fileID: 2100000, guid: 3a0cb72d6e5992d4083e8fb34151f808, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: North_Site___Utility_concrete
+    second: {fileID: 2100000, guid: 0db83b7090075614fbae77bc3e32f639, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ochre
+    second: {fileID: 2100000, guid: 5bbda4e3f680e6540aa1dd941c5f0901, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ochre.001
+    second: {fileID: 2100000, guid: 847fa25f244897243be8fd7d9ef2fbad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Orange
+    second: {fileID: 2100000, guid: 67275cb496eb3974787314f85af82ba9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Photo_Concrete_PolyHaven
+    second: {fileID: 2100000, guid: 88eadfee2b09b414a90637fcaa0b05d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pipe
+    second: {fileID: 2100000, guid: b2f61441711ef1e45aa5e6f7dba2f269, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rubber
+    second: {fileID: 2100000, guid: cb96c3bea500c8b4d8be208d41e7814a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Satin black polymer.001
+    second: {fileID: 2100000, guid: 81be71716f15cbc4b83efcba4533c9d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Satin_black_polymer.001
+    second: {fileID: 2100000, guid: 81be71716f15cbc4b83efcba4533c9d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Signal_Green
+    second: {fileID: 2100000, guid: 6801cdf30a37bad4cb4ad788784e15eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel_Blue
+    second: {fileID: 2100000, guid: 6562bed574dc1a04dac9cba93b816ccd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel_Blue.001
+    second: {fileID: 2100000, guid: 6eb9a86e6798502428ad24ab8bb5b6e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel_Light
+    second: {fileID: 2100000, guid: 61aaffb565224e342b5b51603ac84d36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Storage _ Blue tote interior
+    second: {fileID: 2100000, guid: a6764b02db6737046998bd35222cd1c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Storage _ Molded blue tote with stock label
+    second: {fileID: 2100000, guid: 4fc063cb4fa0a894b95f31581fcec474, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Storage___Blue_tote_interior
+    second: {fileID: 2100000, guid: a6764b02db6737046998bd35222cd1c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Storage___Molded_blue_tote_with_stock_label
+    second: {fileID: 2100000, guid: 4fc063cb4fa0a894b95f31581fcec474, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V30 _ Black coated architectural steel
+    second: {fileID: 2100000, guid: c199b6c2cd6bd754f9996077b3d9fdd2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V30 _ Cool low-tint glazing
+    second: {fileID: 2100000, guid: a165e7be62a96fe4aa53b4e0588eeb15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V30 _ Galvanized roller profile
+    second: {fileID: 2100000, guid: b47d1b00987c54f499a7a39d9b8a0618, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V30___Black_coated_architectural_steel
+    second: {fileID: 2100000, guid: c199b6c2cd6bd754f9996077b3d9fdd2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V30___Cool_low-tint_glazing
+    second: {fileID: 2100000, guid: a165e7be62a96fe4aa53b4e0588eeb15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V30___Galvanized_roller_profile
+    second: {fileID: 2100000, guid: b47d1b00987c54f499a7a39d9b8a0618, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V31 _ Frosted LED strip
+    second: {fileID: 2100000, guid: cd27f98dc2c5e8846b91fb65edf36045, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V31 _ Powder coated fixture body
+    second: {fileID: 2100000, guid: 4c5217b83cbfe314dba5415b337daf65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V31 _ Structural galvanized steel
+    second: {fileID: 2100000, guid: e7b7aa596fdab2b489ebaba05d59e03f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V31___Frosted_LED_strip
+    second: {fileID: 2100000, guid: cd27f98dc2c5e8846b91fb65edf36045, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V31___Powder_coated_fixture_body
+    second: {fileID: 2100000, guid: 4c5217b83cbfe314dba5415b337daf65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V31___Structural_galvanized_steel
+    second: {fileID: 2100000, guid: e7b7aa596fdab2b489ebaba05d59e03f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V32 _ Printed factory sign and ID atlas
+    second: {fileID: 2100000, guid: c3867a61728c5b647829f602db5fea41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V32 _ Warm-neutral painted wall
+    second: {fileID: 2100000, guid: fcae0f0cc117fbf4dacb08532139000f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V32___Printed_factory_sign_and_ID_atlas
+    second: {fileID: 2100000, guid: c3867a61728c5b647829f602db5fea41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V32___Warm-neutral_painted_wall
+    second: {fileID: 2100000, guid: fcae0f0cc117fbf4dacb08532139000f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V34 _ Neutral skylight glass
+    second: {fileID: 2100000, guid: a97189c5da85177499ce0a1b838e787c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V34 _ Ribbed roof sheet, opaque to shadow
+    second: {fileID: 2100000, guid: 601fa81d30f43f0498ad8ec84cb1942f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V34___Neutral_skylight_glass
+    second: {fileID: 2100000, guid: a97189c5da85177499ce0a1b838e787c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V34___Ribbed_roof_sheet__opaque_to_shadow
+    second: {fileID: 2100000, guid: 601fa81d30f43f0498ad8ec84cb1942f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V35 _ Cementitious foundation grout
+    second: {fileID: 2100000, guid: ed9fb0e6c09f95946a7ceefd6c26898f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V35 _ Hot-dipped anchor zinc
+    second: {fileID: 2100000, guid: b47d496c9f9220f48a3d03b7d99b962f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V35___Cementitious_foundation_grout
+    second: {fileID: 2100000, guid: ed9fb0e6c09f95946a7ceefd6c26898f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V35___Hot-dipped_anchor_zinc
+    second: {fileID: 2100000, guid: b47d496c9f9220f48a3d03b7d99b962f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V36 _ Warm-neutral raised-crown wall steel
+    second: {fileID: 2100000, guid: 6e3814560d4305a4db9e32f520291678, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V36___Warm-neutral_raised-crown_wall_steel
+    second: {fileID: 2100000, guid: 6e3814560d4305a4db9e32f520291678, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Concrete saw-cut fill
+    second: {fileID: 2100000, guid: 2f4d02d5f69e1ed47a9215fecbd89978, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Galvanized EMT
+    second: {fileID: 2100000, guid: c0f5a6dafffa7d14b825b4b610f11f40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Graphite gray painted roof steel
+    second: {fileID: 2100000, guid: 10e16bf761c9a50408928853b32a27dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Ivory hardware pictogram
+    second: {fileID: 2100000, guid: 8c0f955cb6cc6fc4d9177b1b17c96963, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Neutral gray painted H columns
+    second: {fileID: 2100000, guid: fc41b74263ec7de4a9faf625b0ece208, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Neutral junction enclosure
+    second: {fileID: 2100000, guid: 82e1921075302144698dd54e01e11bb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Rubber line and socket inserts
+    second: {fileID: 2100000, guid: 2ee3d817e32592743aed3ed331f9976e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Vermilion fire equipment enclosure
+    second: {fileID: 2100000, guid: f6b5f54eea85a8f4eae74e9ffb564af7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Yellow powdercoat on impact guards
+    second: {fileID: 2100000, guid: d61db920670b138498fe1fdcb859a1d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37 _ Zinc pipe straps
+    second: {fileID: 2100000, guid: 891dad7e38d386b4ba1dd1f7b62030f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Concrete_saw-cut_fill
+    second: {fileID: 2100000, guid: 2f4d02d5f69e1ed47a9215fecbd89978, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Galvanized_EMT
+    second: {fileID: 2100000, guid: c0f5a6dafffa7d14b825b4b610f11f40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Graphite_gray_painted_roof_steel
+    second: {fileID: 2100000, guid: 10e16bf761c9a50408928853b32a27dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Ivory_hardware_pictogram
+    second: {fileID: 2100000, guid: 8c0f955cb6cc6fc4d9177b1b17c96963, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Neutral_gray_painted_H_columns
+    second: {fileID: 2100000, guid: fc41b74263ec7de4a9faf625b0ece208, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Neutral_junction_enclosure
+    second: {fileID: 2100000, guid: 82e1921075302144698dd54e01e11bb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Rubber_line_and_socket_inserts
+    second: {fileID: 2100000, guid: 2ee3d817e32592743aed3ed331f9976e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Vermilion_fire_equipment_enclosure
+    second: {fileID: 2100000, guid: f6b5f54eea85a8f4eae74e9ffb564af7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Yellow_powdercoat_on_impact_guards
+    second: {fileID: 2100000, guid: d61db920670b138498fe1fdcb859a1d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V37___Zinc_pipe_straps
+    second: {fileID: 2100000, guid: 891dad7e38d386b4ba1dd1f7b62030f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Desaturated blue guide housings
+    second: {fileID: 2100000, guid: 0311f3bb67d6d4348af978b610f9e1c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40 _ Satin blue-black mechanical frame
+    second: {fileID: 2100000, guid: 87c52a6519014dc40837aaf687675890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Desaturated_blue_guide_housings
+    second: {fileID: 2100000, guid: 0311f3bb67d6d4348af978b610f9e1c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V40___Satin_blue-black_mechanical_frame
+    second: {fileID: 2100000, guid: 87c52a6519014dc40837aaf687675890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: White_Label
+    second: {fileID: 2100000, guid: feb982f14b77a5241bedbc960e96e225, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Worn traffic white
+    second: {fileID: 2100000, guid: 1ad417eb90411f94a902e6848efbe1b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Worn_traffic_white
+    second: {fileID: 2100000, guid: 1ad417eb90411f94a902e6848efbe1b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yard weathered asphalt
+    second: {fileID: 2100000, guid: 44376d3d9c5529342a4a573b8f570406, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yard_weathered_asphalt
+    second: {fileID: 2100000, guid: 44376d3d9c5529342a4a573b8f570406, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
