@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Holds a newer contract at its endpoint while older vehicles finish using the previous outlet.</summary>
+/// <summary>Holds newer contracts before a deferred physical row until the previous outlet clears.</summary>
 public sealed class PendingProductionOutletGate:MonoBehaviour,ILineGate,ITargetedLineGate
 {
     FirstProductionLoop loop;
@@ -8,10 +8,10 @@ public sealed class PendingProductionOutletGate:MonoBehaviour,ILineGate,ITargete
     ProductionContract contract;
     LineTrafficManager traffic;
     int version;
-    public float GateProgress=>contract!=null?contract.endProgress:1f;
+    public float GateProgress=>contract!=null&&loop!=null?loop.PendingOutletProgress(contract):1f;
     public bool GateEnabled=>isActiveAndEnabled&&loop!=null&&loop.isActiveAndEnabled&&car!=null&&
-        car.gameObject.activeInHierarchy&&car.LifeVersion==version&&contract!=null&&!contract.isCompleteVehicle&&!contract.settled&&
-        contract.processCount>loop.OutletPrefix;
+        car.gameObject.activeInHierarchy&&car.LifeVersion==version&&contract!=null&&!contract.settled&&
+        contract.processCount>loop.OutletPrefix&&(!contract.isCompleteVehicle||contract.processCount>loop.VisibleProcesses);
     public bool Blocks(CarController candidate)=>GateEnabled&&candidate==car;
     public void Initialize(FirstProductionLoop owner,CarController vehicle,ProductionContract promise)
     {

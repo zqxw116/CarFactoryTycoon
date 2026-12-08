@@ -37,11 +37,23 @@ public sealed partial class FirstProductionLoop
     {
         saveWallet = EconomyManager.Instance;
         saveWallet.currentMoney = 0;
-        if (!PlayerPrefs.HasKey(StorageKey)) return false;
+        string raw;
+#if UNITY_EDITOR
+        if (UnityEditor.SessionState.GetBool("FirstProduction.RuntimeQa", false))
+            raw = UnityEditor.SessionState.GetString("FirstProduction.RuntimeQaRecord", "");
+        else
+#endif
+        {
+            if (!PlayerPrefs.HasKey(StorageKey)) return false;
+            raw = PlayerPrefs.GetString(StorageKey);
+        }
+#if UNITY_EDITOR
+        if (raw.Length == 0 && UnityEditor.SessionState.GetBool("FirstProduction.RuntimeQa", false)) return false;
+#endif
         FactoryRecord record;
         try
         {
-            record = JsonUtility.FromJson<FactoryRecord>(PlayerPrefs.GetString(StorageKey));
+            record = JsonUtility.FromJson<FactoryRecord>(raw);
             if (record == null || record.version != 1 || record.openCount < 1 ||
                 record.staffed == null || record.robots == null || record.supplyStaff < 0)
                 throw new ArgumentException("저장 형식 또는 필수 값이 유효하지 않습니다.");
@@ -87,7 +99,7 @@ public sealed partial class FirstProductionLoop
 
     void CheckpointIfDue()
     {
-        if (!ready || AdminSession || unreadableSave) return;
+        if (!ready || IsScenario || AdminSession || unreadableSave) return;
         if (savePending || Time.unscaledTime >= nextCheckpoint) SaveFactory();
     }
 
@@ -103,7 +115,10 @@ public sealed partial class FirstProductionLoop
 
     void SaveFactory()
     {
-        if (!ready || AdminSession || unreadableSave || progression == null || saveWallet == null) return;
+#if UNITY_EDITOR
+        if (UnityEditor.SessionState.GetBool("FirstProduction.RuntimeQa", false)) return;
+#endif
+        if (!ready || IsScenario || AdminSession || unreadableSave || progression == null || saveWallet == null) return;
         var staffed = new List<string>();
         var robots = new List<string>();
         for (int i = 0; i < OpenedProcesses; i++)

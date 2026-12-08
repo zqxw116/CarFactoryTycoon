@@ -20,7 +20,21 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
     public int LastDeliveryAmount {get;private set;}
     public string LastResult {get;private set;}="";
     public bool FirstWorkerHired=>progression!=null&&progression.processes[0].hired;
-    public float WashProgress=>Mathf.Max(.008f,progression.processes[0].gateProgress-settings.washDistanceBeforeDashboard/Mathf.Max(.1f,length));
+    public float WashProgress
+    {
+        get
+        {
+            float trackLength = Mathf.Max(.1f, length);
+            float firstGate = progression.processes[0].gateProgress;
+            float washStop = Mathf.Max(.008f, firstGate - settings.washDistanceBeforeDashboard / trackLength);
+            if (v46 == null) return washStop;
+
+            // Leave the NorthDrop lift pit and its guards behind before pedestrians walk the shell.
+            // This span keeps a full car and exterior stances clear of the lift at the v46 infeed.
+            float clearOfLift = v46.IncomingProgress + 6.00f / trackLength;
+            return Mathf.Clamp(clearOfLift, washStop, Mathf.Max(washStop, firstGate - 2f / trackLength));
+        }
+    }
     public CarController FirstCar {get;private set;}
     public CarController LatestCar {get;private set;}
     public float GateProgress
@@ -28,7 +42,7 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
         get
         {
             var wash=firstEntry!=null?firstEntry.wash:null;
-            return wash==null||!wash.IsClean?WashProgress:Mathf.Max(progression.processes[0].gateProgress,DeliveryEnd(1)-.35f/progression.mainSpline.CalculateLength());
+            return wash==null||!wash.IsClean?WashProgress:Mathf.Max(progression.processes[0].gateProgress, progression.processes[0].gateProgress + .5f / Mathf.Max(.1f,length));
         }
     }
     public bool GateEnabled=>tutorialGate&&isActiveAndEnabled&&FirstCar!=null&&FirstCar.gameObject.activeInHierarchy&&firstEntry!=null&&!firstEntry.returned&&FirstCar.LifeVersion==firstEntry.version&&FirstCar.CanRepair&&!FirstWorkComplete();
@@ -43,24 +57,38 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
     readonly HashSet<PartStack> stacks=new HashSet<PartStack>();
     Entry firstEntry;
     bool ready,ownsSettings;
+    internal bool SimulationRunning { get; set; }
+    internal void RestoreAdminWash(bool enabled) => AdminWashVehicles = enabled;
+    internal CarController OldestUnsettledCar()
+    {
+        foreach (var entry in entries)
+            if (!entry.returned && !entry.contract.settled && entry.car && entry.car.gameObject.activeInHierarchy && entry.car.LifeVersion == entry.version)
+                return entry.car;
+        return null;
+    }
+
     public bool AutomaticInputPurchased { get; private set; }
     float nextAutomaticRequest;
     LineTrafficManager traffic;
     FinalInspectionLane inspection;
+    FactoryV46Production v46;
     bool FullLine => OpenedProcesses == progression.processes.Length;
     float length;
     FactoryExpansion expansion;
+    FactoryForkliftTransport forklifts;
     PrototypeServicesInteraction services;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Bootstrap()
     {
-        if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="Car_Factory 3")return;
+        string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        bool scenario = IsScenarioName(scene);
+        if (scene != "Car_Factory 3" && !scenario) return;
 #if UNITY_EDITOR
-        if(UnityEditor.SessionState.GetBool("FirstProduction.LegacyChecks",false))return;
+        if (!scenario && UnityEditor.SessionState.GetBool("FirstProduction.LegacyChecks", false)) return;
 #endif
         var p=FindFirstObjectByType<ProductionProgression>();if(p==null||!p.prototypeMode)return;
         var config=Resources.Load<FirstProductionSettings>("FirstProductionSettings");
-        if(config!=null&&!config.enabledInMain)return;
+        if (!scenario && config != null && !config.enabledInMain) return;
         var root=new GameObject("FirstProductionLoop · Runtime"); // Ordinary Play-scene lifetime; DontSave leaves orphan geometry after stopping.
         var loop=root.AddComponent<FirstProductionLoop>();loop.progression=p;loop.settings=config;
     }
@@ -75,6 +103,13 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
         foreach(var p in progression.processes){p.hired=false;p.automated=false;}
         expansion = progression.GetComponent<FactoryExpansion>();
         services = progression.GetComponent<PrototypeServicesInteraction>();
+        var art = FindFirstObjectByType<FactoryInteriorArt>();
+        forklifts = FactoryForkliftTransport.Install(art);
+        if (art != null && art.TryGetComponent(out v46))
+        {
+            v46.ConfigureInfeed(progression.mainSpline, progression.authoringProfile, IsScenario);
+            spawner.v46 = v46;
+        }
         DisableLegacyPanels();
         if (services != null) services.EnableWarehouseOnly();
         foreach(var e in progression.processes)
@@ -82,7 +117,7 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
             var parts=e.humanStation!=null?e.humanStation.partStacks:e.wheel!=null?e.wheel.humanPartStacks:null;
             if(parts!=null)foreach(var stack in parts)if(stack!=null)stacks.Add(stack);
         }
-        bool resumed = RestoreFactory();
+        bool resumed = IsScenario ? OpenScenario() : RestoreFactory();
         tutorialGate = OpenedProcesses == 1 && SuccessfulDeliveries == 0;
         ApplyOpenProcesses();
         if (FullLine && services != null && services.fuel != null && resumed)
@@ -95,6 +130,7 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
         spawner.manualInput = true;
         if (tutorialGate) spawner.RequestVehicle();
         LastResult=resumed ? "공장 운영 기록을 불러왔습니다." : "첫 차는 전체 세척과 대시보드 체결을 마칠 때까지 기다립니다.";
+        if (IsScenario) BeginScenario();
     }
     void DisableLegacyPanels()
     {
@@ -111,7 +147,7 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
         var c=car.GetComponent<ProductionContract>();if(c==null)c=car.gameObject.AddComponent<ProductionContract>();
         bool final = FullLine;
         c.ResetContract(required.ToArray(),final ? 1f : DeliveryEnd(prefix),settings.DeliveryPrice(prefix),final,prefix,final ? null : EnsureOutlet(prefix));
-        car.SetFinalInspection(final ? inspection : null, c);
+        car.SetFinalInspection(final ? inspection : null, c, v46);
         var wait=car.GetComponent<PendingProductionOutletGate>();
         if(wait==null)wait=car.gameObject.AddComponent<PendingProductionOutletGate>();
         wait.Initialize(this,car,c);
@@ -121,6 +157,7 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
         wash.Initialize(car);wash.ResetWash();
         if (AdminWashVehicles) wash.CompleteForAdmin();
         int sequence=++AcceptedVehicles;
+        if (IsScenario) c.ScenarioOrderId = sequence;
         var entry=new Entry{car=car,version=car.LifeVersion,sequence=sequence,prefix=prefix,contract=c,wash=wash,parts=car.GetComponentsInChildren<AssemblyPart>(true)};entries.Add(entry);
         if(sequence==1){FirstCar=car;firstEntry=entry;}LatestCar=car;
     }
@@ -141,7 +178,7 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
         CheckpointIfDue();
         if(!ready || PrototypeDayCycle.SettlementOpen)return;
         TickPlayerTool();
-        if (AutomaticInputPurchased && Time.time >= nextAutomaticRequest)
+        if (!SimulationRunning && AutomaticInputPurchased && Time.time >= nextAutomaticRequest)
         {
             spawner.RequestAutomaticVehicle();
             nextAutomaticRequest = Time.time + Mathf.Max(.1f, spawner.spawnInterval);
@@ -171,41 +208,6 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
             break;
         }
     }
-    void AdvanceOutlet()
-    {
-        if(OutletPrefix>=OpenedProcesses)return;
-        foreach(var e in entries)if(!e.returned&&e.prefix<=OutletPrefix)return;
-        foreach(var pair in outlets)if(pair.Key<=OutletPrefix&&pair.Value.IsBusy)return;
-        int next = OpenedProcesses;
-        foreach (var e in entries)
-            if (!e.returned && e.prefix > OutletPrefix) next = Mathf.Min(next, e.prefix);
-        OutletPrefix=next;
-        foreach(var pair in outlets)pair.Value.gameObject.SetActive(pair.Key==OutletPrefix);
-        if (OutletPrefix < progression.processes.Length) EnsureOutlet(OutletPrefix).gameObject.SetActive(true);
-    }
-    float DeliveryEnd(int prefix)
-    {
-        var entry = progression.processes[prefix - 1];
-        float stop = ProcessAuthoringLayout.Record(progression, entry)?.stopOffsetMeters ?? 2f;
-        var profile = progression.authoringProfile;
-        if (profile != null)
-            foreach (var vehicle in profile.vehicles)
-                foreach (var item in vehicle.overrides)
-                    if (item.overrideStop && item.processId == entry.authoringId)
-                        stop = Mathf.Max(stop, item.stopOffsetMeters);
-        float dock = Mathf.Clamp(stop, .1f, Mathf.Max(.1f, progression.prototypeSettings.workZoneMeters - .1f));
-        // Leave room for the worker gate before the dolly can capture this vehicle.
-        return Mathf.Clamp01(Mathf.Max(progression.EndFor(prefix), entry.gateProgress + (dock + .35f) / length));
-    }
-    ProductionDispatch EnsureOutlet(int prefix)
-    {
-        if(outlets.TryGetValue(prefix,out var result))return result;
-        var root=new GameObject("중간 납품 대차 · "+prefix);root.transform.SetParent(transform,false);
-        result=root.AddComponent<ProductionDispatch>();result.simpleHandover=true;
-        result.Initialize(progression.mainSpline,DeliveryEnd(prefix));outlets[prefix]=result;
-        root.SetActive(prefix==OutletPrefix);
-        return result;
-    }
     public bool AdminOpenStaffedLine()
     {
         if (!ready || PrototypeDayCycle.SettlementOpen || player.InteractionUIOpen) return false;
@@ -219,9 +221,28 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
             process.automated = false;
             progression.RefreshProcess(index);
         }
+        // Promote only cars still on the line. Captured cars keep their original handover.
+        var required = new List<PartType>();
+        foreach (var process in progression.processes) required.AddRange(process.parts);
+        foreach (var entry in entries)
+        {
+            if (entry.returned || entry.contract == null || entry.contract.settled || entry.car == null ||
+                !entry.car.gameObject.activeInHierarchy || entry.car.LifeVersion != entry.version || !entry.car.CanRepair)
+                continue;
+            entry.prefix = OpenedProcesses;
+            entry.contract.requiredParts = required.ToArray();
+            entry.contract.endProgress = 1f;
+            entry.contract.payout = settings.DeliveryPrice(OpenedProcesses);
+            entry.contract.isCompleteVehicle = true;
+            entry.contract.processCount = OpenedProcesses;
+            entry.contract.dispatch = null;
+        }
+        tutorialGate = false;
         ApplyOpenProcesses();
         AdvanceOutlet();
-        LastResult = "관리자 · 조립 라인 전체 개방 및 작업자 배치";
+        LastResult = VisibleProcesses < OpenedProcesses
+            ? "관리자 · 기존 차량 운반 완료 후 조립 라인 전체 개방"
+            : "관리자 · 조립 라인 전체 개방 및 작업자 배치";
         return true;
     }
 
@@ -270,23 +291,34 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
     {
         if(!CanInvestAt(investmentProcess)||OpenedProcesses>=progression.processes.Length||!EconomyManager.Instance.TrySpend(settings.UnlockPrice(OpenedProcesses)))return false;
         OpenedProcesses++;if (!FullLine) EnsureOutlet(OpenedProcesses);ApplyOpenProcesses();AdvanceOutlet();
-        LastResult=progression.processes[OpenedProcesses-1].displayName+" 공정 해금 · 새 차량부터 작업량/납품금 증가";return true;
+        LastResult = progression.processes[OpenedProcesses - 1].displayName +
+            (VisibleProcesses < OpenedProcesses ? " 해금 완료 · 기존 차량 인수 후 새 행 개방" : " 공정 해금 · 새 차량부터 작업량/납품금 증가");
+        return true;
     }
     void ApplyOpenProcesses()
     {
-        float assemblyEnd = DeliveryEnd(OpenedProcesses);
-        float end = FullLine ? 1f : assemblyEnd;
+        int visible = VisibleProcesses;
+        bool visibleFullLine = visible == progression.processes.Length;
+        float assemblyEnd = DeliveryEnd(visible);
+        float end = visibleFullLine ? (v46 != null ? v46.DeliveryProgress : 1f) : assemblyEnd;
         if (expansion != null && services != null && services.warehousePost != null && services.supply != null)
-            expansion.ApplyProductionArea(OpenedProcesses, progression.mainSpline.EvaluatePosition(end), services);
+            expansion.ApplyProductionArea(visible, progression.mainSpline.EvaluatePosition(end), services);
         for (int i = 0; i < progression.processes.Length; i++) ApplyProcessVisibility(i);
-        if(progression.finishingRoots!=null)foreach(var root in progression.finishingRoots)if(root!=null && !(FullLine && services != null && services.fuel != null && root == services.fuel.gameObject))root.SetActive(false);
+        if(progression.finishingRoots!=null)foreach(var root in progression.finishingRoots)if(root!=null && !(visibleFullLine && services != null && services.fuel != null && root == services.fuel.gameObject))root.SetActive(false);
         if(progression.constructionRows!=null)foreach(var root in progression.constructionRows)if(root!=null)root.SetActive(false);
-        if (FullLine && inspection == null)
+        if (visibleFullLine && inspection == null)
         {
-            var lane = new GameObject("완성차 검사 · 수밀 / 주행 / 체결");
+            var lane = new GameObject("FinalInspectionLane");
             lane.transform.SetParent(transform, false);
             inspection = lane.AddComponent<FinalInspectionLane>();
-            inspection.Initialize(progression.mainSpline, assemblyEnd);
+            if (v46 != null)
+                v46.ConfigureInspection(inspection, v46.GetComponent<FactoryInteriorArt>(), services.fuel, forklifts);
+            else
+                inspection.Initialize(progression.mainSpline, assemblyEnd);
+            foreach (var entry in entries)
+                if (!entry.returned && entry.contract.isCompleteVehicle && entry.car != null &&
+                    entry.car.LifeVersion == entry.version && entry.car.gameObject.activeInHierarchy)
+                    entry.car.SetFinalInspection(inspection, entry.contract, v46);
             if (services != null) services.OpenFinalFuelStation(inspection);
             var departure = FindFirstObjectByType<DepartureStation>(FindObjectsInactive.Include);
             if (departure == null) departure = lane.AddComponent<DepartureStation>();
@@ -294,11 +326,13 @@ public sealed partial class FirstProductionLoop:MonoBehaviour,ILineGate,ITargete
             departure.enabled = true;
             if (expansion != null) departure.SetFactoryExit(expansion.OpenOutboundDoor());
         }
-        if(progression.conveyor!=null)progression.conveyor.SetProductionEnd(end, FullLine ? assemblyEnd : 1f);
+        if (progression.conveyor != null)
+            progression.conveyor.SetProductionEnd(end, visibleFullLine && v46 == null ? assemblyEnd : 1f,
+                v46 != null ? v46.IncomingProgress : 0f);
     }
     void ApplyProcessVisibility(int i)
     {
-        var e=progression.processes[i];bool open=i<OpenedProcesses;
+        var e=progression.processes[i];bool open=i<VisibleProcesses;
         if(e.humanStation!=null){e.humanStation.gameObject.SetActive(open);if(!e.hired)e.humanStation.enabled=false;}
         if(e.humanRoot!=null)e.humanRoot.SetActive(open);
         if(e.workers!=null)foreach(var w in e.workers)if(w!=null)w.gameObject.SetActive(open&&e.hired&&!e.automated);

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dde6c551b64d8b44b1a46f0c4ac7eda, type: 3}
+  m_Name: ProductionAssets
+  m_EditorClassIdentifier: Assembly-CSharp::FactoryStationAssets
+  arm: {fileID: 5327225188084385732, guid: ce05e32780ac96d489e423532c19482f, type: 3}
+  console: {fileID: 85638927527068494, guid: b024627808080b14ab2c2ffb41e4493c, type: 3}
+  safetyBar: {fileID: 481315798780873566, guid: 1a4cc8138fa40234fa58870e6dfd98a7, type: 3}
+  armPedestal: {fileID: 663083475848227912, guid: b2d1251110c15b74b9e79c55b360157f, type: 3}

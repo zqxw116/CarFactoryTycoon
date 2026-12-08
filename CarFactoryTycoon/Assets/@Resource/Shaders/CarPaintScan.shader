@@ -15,6 +15,10 @@ Shader "CarFactory/CarPaintScan"
         _BaseColor("Base Color", Color) = (1, 1, 1, 1)
         _Smoothness("Smoothness", Range(0, 1)) = 0.0
         _Metallic("Metallic", Range(0, 1)) = 0.0
+
+        _MetallicGlossMap("Metallic (R) Smoothness (A)", 2D) = "white" {}
+        _ClearCoatMask("Clear Coat Mask", Range(0,1)) = 0
+        _ClearCoatSmoothness("Clear Coat Smoothness", Range(0,1)) = 0.9
         _EmissionMap("Emission Map", 2D) = "white" {}
         [HDR] _EmissionColor("Emission Color", Color) = (0, 0, 0, 1)
 
@@ -39,6 +43,8 @@ Shader "CarFactory/CarPaintScan"
             half4 _BaseColor;
             half _Smoothness;
             half _Metallic;
+            half _ClearCoatMask;
+            half _ClearCoatSmoothness;
             half4 _EmissionColor;
             half4 _PaintColor;
             float _PaintMode;
@@ -52,9 +58,10 @@ Shader "CarFactory/CarPaintScan"
         Pass
         {
             Name "ForwardLit"
-            Tags { "LightMode" = "UniversalForward" }
+            Tags { "LightMode" = "UniversalForwardOnly" }
 
             HLSLPROGRAM
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
 
@@ -62,12 +69,23 @@ Shader "CarFactory/CarPaintScan"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+
+            // Runtime shader swaps require these small material variants to survive stripping.
+            #pragma multi_compile_local_fragment _ _METALLICSPECGLOSSMAP
+            #pragma multi_compile_local_fragment _ _CLEARCOAT
+            #pragma multi_compile_local_fragment _ _EMISSION
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceData.hlsl"
 
             TEXTURE2D(_BaseMap);     SAMPLER(sampler_BaseMap);
+            TEXTURE2D(_MetallicGlossMap); SAMPLER(sampler_MetallicGlossMap);
             TEXTURE2D(_EmissionMap); SAMPLER(sampler_EmissionMap);
 
             struct Attributes
@@ -84,6 +102,7 @@ Shader "CarFactory/CarPaintScan"
                 float3 normalWS   : TEXCOORD1;
                 float2 uv         : TEXCOORD2;
                 half fogFactor    : TEXCOORD3;
+                half3 vertexLighting : TEXCOORD4;
             };
 
             Varyings vert(Attributes input)
@@ -97,6 +116,7 @@ Shader "CarFactory/CarPaintScan"
                 output.normalWS = normInputs.normalWS;
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
+                output.vertexLighting = VertexLighting(posInputs.positionWS, normInputs.normalWS);
                 return output;
             }
 
@@ -112,8 +132,10 @@ Shader "CarFactory/CarPaintScan"
                 half3 paintedCol = lerp(baseTex.rgb, _PaintColor.rgb, _PaintColor.a);
                 half3 albedo = lerp(baseTex.rgb, paintedCol, paint);
 
-                half3 emission = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb
-                               * _EmissionColor.rgb;
+                half3 emission = 0;
+                #if defined(_EMISSION)
+                    emission = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb * _EmissionColor.rgb;
+                #endif
 
                 // 컷오프 경계 글로우 밴드 (스캔 진행 중에만)
                 if (_PaintMode >= 0.5 && _PaintMode < 1.5)
@@ -122,20 +144,37 @@ Shader "CarFactory/CarPaintScan"
                     emission += _EdgeColor.rgb * glow * glow;
                 }
 
+
+                half metallic = _Metallic;
+                half smoothness = _Smoothness;
+                #if defined(_METALLICSPECGLOSSMAP)
+                    half4 metallicGloss = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, input.uv);
+                    metallic = metallicGloss.r;
+                    smoothness *= metallicGloss.a;
+                #endif
                 SurfaceData surfaceData = (SurfaceData)0;
                 surfaceData.albedo = albedo;
-                surfaceData.metallic = _Metallic;
-                surfaceData.smoothness = _Smoothness;
+                surfaceData.metallic = metallic;
+                surfaceData.smoothness = smoothness;
                 surfaceData.normalTS = half3(0, 0, 1);
                 surfaceData.emission = emission;
                 surfaceData.occlusion = 1.0h;
                 surfaceData.alpha = 1.0h;
+                #if defined(_CLEARCOAT)
+                    surfaceData.clearCoatMask = _ClearCoatMask * (1.0h - paint);
+                    surfaceData.clearCoatSmoothness = _ClearCoatSmoothness;
+                #endif
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
                 inputData.normalWS = NormalizeNormalPerPixel(input.normalWS);
                 inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
-                inputData.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
+                    inputData.shadowCoord = ComputeScreenPos(TransformWorldToHClip(input.positionWS));
+                #else
+                    inputData.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                #endif
+                inputData.vertexLighting = input.vertexLighting;
                 inputData.fogCoord = input.fogFactor;
                 inputData.bakedGI = SampleSH(inputData.normalWS);
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
@@ -235,6 +274,39 @@ Shader "CarFactory/CarPaintScan"
             half4 DepthOnlyFragment(Varyings input) : SV_Target
             {
                 return 0;
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode"="DepthNormalsOnly" }
+            ZWrite On
+            Cull Back
+            HLSLPROGRAM
+            #pragma vertex DepthNormalsVertex
+            #pragma fragment DepthNormalsFragment
+            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
+            struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; };
+            struct Varyings { float4 positionCS:SV_POSITION; float3 normalWS:TEXCOORD0; };
+            Varyings DepthNormalsVertex(Attributes input)
+            {
+                Varyings output;
+                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                return output;
+            }
+            half4 DepthNormalsFragment(Varyings input):SV_Target
+            {
+                float3 normalWS = normalize(input.normalWS);
+                #if defined(_GBUFFER_NORMALS_OCT)
+                    float2 octNormalWS = PackNormalOctQuadEncode(normalWS);
+                    return half4(PackFloat2To888(saturate(octNormalWS * 0.5 + 0.5)), 0);
+                #else
+                    return half4(normalWS, 0);
+                #endif
             }
             ENDHLSL
         }

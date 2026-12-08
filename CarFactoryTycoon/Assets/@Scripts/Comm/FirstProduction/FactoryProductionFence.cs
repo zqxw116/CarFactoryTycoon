@@ -4,9 +4,10 @@ using UnityEngine.AI;
 /// <summary>Reserves unfinished production bays while keeping the east warehouse aisle open.</summary>
 public sealed class FactoryProductionFence : MonoBehaviour
 {
-    // Allow the car and the full side-transfer deck to clear the last operating station.
-    const float DeliveryClearance = 4.5f;
-    const float RowClearance = 6.5f;
+    // Reserve the end-on forklift approach, loaded reverse and turning apron.
+    // 11m loaded retreat plus room for the crosswise vehicle to turn before the boundary.
+    public const float DeliveryClearance = 15f;
+    const float RowClearance = 12f;
     FactoryExpansion building;
     FenceArea futureRows;
     FenceArea remainingBay;
@@ -16,8 +17,8 @@ public sealed class FactoryProductionFence : MonoBehaviour
         building = expansion;
         var steel = building.walls[0].GetComponent<Renderer>().sharedMaterial;
         var yellow = building.wallCaps[0].GetComponent<Renderer>().sharedMaterial;
-        futureRows = new FenceArea(transform, "미개방 생산 줄", steel, yellow);
-        remainingBay = new FenceArea(transform, "미개방 작업 구역", steel, yellow);
+        futureRows = new FenceArea(transform, "LockedProductionRows", steel, yellow);
+        remainingBay = new FenceArea(transform, "LockedWorkArea", steel, yellow);
     }
 
     int FirstInRow(int index)
@@ -42,8 +43,17 @@ public sealed class FactoryProductionFence : MonoBehaviour
         float east = Mathf.Clamp(aisleX, west, bounds.max.x);
         int last = prefix - 1;
         int first = FirstInRow(last);
-        float south = Mathf.Clamp(RowEdge(last), bounds.min.z, bounds.max.z);
-        float north = first == 0 ? bounds.max.z : RowEdge(first - 1);
+        float south = Mathf.Clamp(Mathf.Min(RowEdge(last), outlet.z - DeliveryClearance), bounds.min.z, bounds.max.z);
+        float rowZ = p.mainSpline.EvaluatePosition(p.processes[first].gateProgress).z;
+        float previousZ = first == 0 ? rowZ : p.mainSpline.EvaluatePosition(p.processes[FirstInRow(first - 1)].gateProgress).z;
+        float north = first == 0 ? bounds.max.z : (previousZ + rowZ) * .5f;
+        int nextRow = last + 1;
+        while (nextRow < p.processes.Length && p.processes[nextRow].row == p.processes[last].row) nextRow++;
+        float baySouth = nextRow < p.processes.Length
+            ? (rowZ + p.mainSpline.EvaluatePosition(p.processes[nextRow].gateProgress).z) * .5f
+            : rowZ - (previousZ - rowZ) * .5f;
+        // Unbuilt cells occupy their own row, not the forklift apron below it.
+        baySouth = Mathf.Max(south, baySouth);
         float floorY = building.floor.transform.position.y;
         bool complete = prefix == p.processes.Length;
         futureRows.Place(west, east, bounds.min.z, south, floorY, !complete);
@@ -52,7 +62,7 @@ public sealed class FactoryProductionFence : MonoBehaviour
         bool travelsEast = p.mainSpline.EvaluateTangent(p.processes[first].gateProgress).x > 0;
         float edge = Mathf.Clamp(outlet.x + (travelsEast ? DeliveryClearance : -DeliveryClearance), west, east);
         bool hasNextInRow = !complete && p.processes[prefix].row == p.processes[last].row;
-        remainingBay.Place(travelsEast ? edge : west, travelsEast ? east : edge, south, north, floorY, hasNextInRow);
+        remainingBay.Place(travelsEast ? edge : west, travelsEast ? east : edge, baySouth, north, floorY, hasNextInRow);
     }
 
     sealed class FenceArea
@@ -73,12 +83,12 @@ public sealed class FactoryProductionFence : MonoBehaviour
             for (int i = 0; i < panels.Length; i++)
             {
                 var panel = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                panel.name = "안전 펜스";
+                panel.name = "SafetyFence";
                 panels[i] = panel.transform;
                 panels[i].SetParent(root, false);
                 panel.GetComponent<Renderer>().sharedMaterial = steel;
                 var cap = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                cap.name = "안전 황색 띠";
+                cap.name = "SafetyStripe";
                 cap.transform.SetParent(panels[i], false);
                 cap.transform.localPosition = Vector3.up * .42f;
                 cap.transform.localScale = new Vector3(1.005f, .09f, 1.015f);
